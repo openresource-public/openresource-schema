@@ -1,0 +1,204 @@
+{
+  "clause": "blocks/tiles.md, marking: a tick-only cell keys true (ticked) or false (left blank)",
+  "reason": "a tick-only cell is keyed with the mark, not true or false, so a ticked box could never match it",
+  "schemaDetectable": false,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.1"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Put a tick in the box to show where each exchange started from."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "table": {
+                "hasHeaderRow": true,
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "Exchanged item"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "West Africa"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "North Africa"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "gold"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "gold-west",
+                        "gap": true,
+                        "choice": "tick"
+                      },
+                      {
+                        "id": "gold-north",
+                        "gap": true,
+                        "choice": "tick"
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "salt"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "salt-west",
+                        "gap": true,
+                        "choice": "tick"
+                      },
+                      {
+                        "id": "salt-north",
+                        "gap": true,
+                        "choice": "tick"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "gold-west": true,
+                  "gold-north": false,
+                  "salt-west": false,
+                  "salt-north": "✓"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

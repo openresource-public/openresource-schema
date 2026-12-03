@@ -1,4 +1,4 @@
-# Open Resource schema v0.14.0
+# Open Resource schema v0.14.1
 
 A data model for educational resources.
 
@@ -22,7 +22,7 @@ A data model for educational resources.
   teacherTips:      TeacherTip[],
 
   meta: {
-    schemaVersion: '0.14.0',
+    schemaVersion: '0.14.1',
     credits?: string,       // optional provenance line for the resource as a whole
     version?: number,       // the resource's own edition, from 1 — see Editions
     status?: 'draft' | 'published' | 'retired',

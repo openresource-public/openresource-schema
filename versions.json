@@ -1,11 +1,22 @@
 {
-  "current": "0.14.0",
+  "current": "0.14.1",
   "policy": "VERSIONING.md",
   "versions": [
     {
+      "version": "0.14.1",
+      "date": "2026-12-03",
+      "status": "current",
+      "breaking": false,
+      "tag": "v0.14.1",
+      "schemas": "schemas/0.14.1/",
+      "migration": null,
+      "summary": "A table cell may be answered with ticks alone. VERSIONING.md records that 0.13.0 was never tagged.",
+      "tagged": "2026-12-03"
+    },
+    {
       "version": "0.14.0",
       "date": "2026-12-02",
-      "status": "current",
+      "status": "supported",
       "breaking": true,
       "tag": "v0.14.0",
       "schemas": "schemas/0.14.0/",

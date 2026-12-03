@@ -2,6 +2,11 @@
 
 Every schema version, newest first, with whether it breaks documents of the previous version ([VERSIONING.md](VERSIONING.md), OR-VER-010). The date is when the version became current in Open Resource. The same list is machine-readable in [versions.json](versions.json).
 
+## 0.14.1 (2026-12-03, tagged 2026-12-03)
+
+- A table cell may be answered with ticks alone: `{ "id", "gap": true, "choice": "tick" }`, a box the pupil ticks or leaves blank, keyed `true` (ticked) or `false` (left blank). A blank box is an answer, so a task that asks only for ticks marks a box rightly left blank as right. Additive: a new value of the cell's `choice`, with conformance documents for the cell and for a key that is not a boolean.
+- OR-VER-071 records that 0.13.0 was current in Open Resource but never tagged: its schemas and changelog entry were first published with 0.14.0.
+
 ## 0.14.0 (2026-12-02, tagged 2026-12-03) · breaking
 
 - Breaking: the one block type is `tiles`; it was `bento`. The content schema is `tiles-content.schema.json` and the block is documented in `blocks/tiles.md`. Earlier versions keep their file names under `schemas/<version>/`.

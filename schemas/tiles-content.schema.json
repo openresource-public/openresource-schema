@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.14.0/tiles-content.schema.json",
+  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.14.1/tiles-content.schema.json",
   "title": "block content",
   "description": "The `content` object of a block (`type: 'tiles'`, the fixed discriminator): an optional stem, a list of tiles, the layout that arranges them, and an optional beat timeline. Generated from the runtime validator — regenerate rather than edit. Prose documentation: blocks/tiles.md.",
   "type": "object",
@@ -879,7 +879,8 @@
                           "choice": {
                             "type": "string",
                             "enum": [
-                              "tick-cross"
+                              "tick-cross",
+                              "tick"
                             ],
                             "description": "A gap cell the pupil answers by choosing rather than typing; it needs gap and an id. tick-cross is a tick or a cross in each row, keyed true for a tick and false for a cross. On paper the cell is an empty box for the pupil to mark."
                           },

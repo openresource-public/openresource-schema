@@ -27,7 +27,7 @@ import { migrateLessonTo012 } from './migrate_0_12_projectionCollapse.mjs';
 import { migrateLessonTo013 } from './migrate_0_13_gapsDoc.mjs';
 import { migrateLessonTo014 } from './migrate_0_14_tilesLayout.mjs';
 
-export const CURRENT = '0.14.0';
+export const CURRENT = '0.14.1';
 
 export function parseVersion(value) {
   if (typeof value !== 'string') return null;
