@@ -4,7 +4,9 @@
   "name": "similar-shapes",
   "version": 3,
   "title": "Similar shapes",
-  "responseModes": [],
+  "responseModes": [
+    "place-pieces"
+  ],
   "interface": {
     "type": "object",
     "additionalProperties": false,
@@ -75,6 +77,18 @@
           },
           "rotate": {
             "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nameB": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "noteB": {
+            "type": "string"
           }
         },
         "required": [
@@ -126,6 +140,9 @@
                 "b",
                 "both"
               ]
+            },
+            "arrow": {
+              "type": "boolean"
             }
           },
           "required": [
@@ -355,6 +372,39 @@
             "type": "boolean"
           }
         }
+      },
+      "tiling": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "copies": {
+            "type": "string",
+            "enum": [
+              "all",
+              "diagonal",
+              "none"
+            ]
+          },
+          "shadeInverted": {
+            "type": "boolean"
+          },
+          "baseArrows": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "copies"
+        ]
+      },
+      "dimensionArrows": {
+        "type": "boolean"
+      },
+      "fill": {
+        "type": "string",
+        "enum": [
+          "accent",
+          "neutral"
+        ]
       },
       "unit": {
         "type": "string"
@@ -969,6 +1019,164 @@
           "linear": "show"
         },
         "caption": "The rectangles are similar but drawn at an angle. Find B′C′."
+      }
+    },
+    {
+      "params": {
+        "shape": {
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              3.2,
+              2.6
+            ]
+          ],
+          "note": "shape E",
+          "noteB": "shape F"
+        },
+        "scale": {
+          "factor": 3
+        },
+        "tiling": {
+          "copies": "all"
+        },
+        "scaleArrow": {
+          "show": false
+        },
+        "show": {
+          "vertexLabels": false
+        },
+        "fill": "neutral"
+      }
+    },
+    {
+      "params": {
+        "shape": {
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1.5
+            ]
+          ],
+          "note": "triangle A\n(area of 7 cm²)",
+          "noteB": "triangle B"
+        },
+        "scale": {
+          "factor": 4
+        },
+        "tiling": {
+          "copies": "all",
+          "shadeInverted": true
+        },
+        "scaleArrow": {
+          "show": false
+        },
+        "show": {
+          "vertexLabels": false
+        }
+      }
+    },
+    {
+      "params": {
+        "shape": {
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "note": "rectangle C",
+          "noteB": "rectangle D"
+        },
+        "scale": {
+          "factor": 4
+        },
+        "tiling": {
+          "copies": "diagonal",
+          "baseArrows": true
+        },
+        "scaleArrow": {
+          "show": false
+        },
+        "show": {
+          "vertexLabels": false
+        },
+        "fill": "neutral"
+      }
+    },
+    {
+      "params": {
+        "shape": {
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "name": "P",
+          "nameB": "Q"
+        },
+        "sides": [
+          {
+            "between": [
+              0,
+              1
+            ],
+            "length": 6,
+            "arrow": true
+          }
+        ],
+        "unit": "cm",
+        "scale": {
+          "factor": 3
+        },
+        "scaleArrow": {
+          "show": false
+        },
+        "show": {
+          "vertexLabels": false,
+          "notToScale": false
+        },
+        "fill": "neutral"
       }
     }
   ]

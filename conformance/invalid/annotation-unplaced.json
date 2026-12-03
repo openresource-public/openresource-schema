@@ -1,0 +1,151 @@
+{
+  "clause": "blocks/bento.md, annotations: every note of a text tile is named by at least one mark in its text",
+  "reason": "a note that no mark names, so no surface can say which words it is about",
+  "schemaDetectable": false,
+  "path": "blocks.b1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "b1": {
+        "id": "b1",
+        "type": "tiles",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "The lamps along the quay had "
+                      },
+                      {
+                        "type": "text",
+                        "text": "gone out one by one",
+                        "marks": [
+                          {
+                            "type": "highlight",
+                            "attrs": {
+                              "color": "yellow",
+                              "annotation": "a1"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and the tide lay "
+                      },
+                      {
+                        "type": "text",
+                        "text": "black and still",
+                        "marks": [
+                          {
+                            "type": "underline",
+                            "attrs": {
+                              "color": "green",
+                              "annotation": "a2"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " under the wall."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "annotations": [
+                {
+                  "id": "a1",
+                  "text": {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "The dark arrives in stages."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "a2",
+                  "text": {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "The water is given no movement."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "a3",
+                  "text": {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "A note on no words."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "layout": {
+            "slide": {
+              "t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Reading",
+        "sequence": [
+          "b1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ]
+  }
+}

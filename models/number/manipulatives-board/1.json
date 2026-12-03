@@ -1,0 +1,337 @@
+{
+  "ref": "number/manipulatives-board@1",
+  "family": "number",
+  "name": "manipulatives-board",
+  "version": 1,
+  "title": "Manipulatives board",
+  "responseModes": [
+    "run-value"
+  ],
+  "interface": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 60
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "grey",
+          "white",
+          "grey-bold",
+          "white-bold"
+        ]
+      },
+      "editable": {
+        "enum": [
+          true,
+          "data",
+          false
+        ]
+      },
+      "kits": {
+        "type": "array",
+        "uniqueItems": true,
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "enum": [
+            "base-ten",
+            "counters",
+            "rods",
+            "fraction-bars",
+            "algebra-tiles"
+          ]
+        }
+      },
+      "piles": {
+        "type": "array",
+        "maxItems": 24,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pieces"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "maxLength": 40
+            },
+            "pieces": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 40,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "piece"
+                ],
+                "properties": {
+                  "piece": {
+                    "type": "string",
+                    "enum": [
+                      "hundred",
+                      "ten",
+                      "one",
+                      "counter",
+                      "ten-frame",
+                      "rod",
+                      "bar",
+                      "tile"
+                    ]
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "color": {
+                    "type": "string",
+                    "enum": [
+                      "red",
+                      "yellow"
+                    ]
+                  },
+                  "counters": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "count"
+                      ],
+                      "properties": {
+                        "count": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10
+                        },
+                        "color": {
+                          "type": "string",
+                          "enum": [
+                            "red",
+                            "yellow"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "length": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "of": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      8,
+                      10,
+                      12
+                    ]
+                  },
+                  "term": {
+                    "type": "string",
+                    "enum": [
+                      "x2",
+                      "x",
+                      "1"
+                    ]
+                  },
+                  "negative": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "at": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "highlight": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "arrange": {
+        "type": "string",
+        "enum": [
+          "row",
+          "column"
+        ]
+      },
+      "showTotal": {
+        "type": "boolean"
+      },
+      "showGroups": {
+        "type": "boolean"
+      },
+      "showTray": {
+        "type": "boolean"
+      },
+      "rodNumbers": {
+        "type": "boolean"
+      },
+      "show": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "window": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "params": {
+        "title": "Make it",
+        "kits": [
+          "base-ten"
+        ],
+        "piles": []
+      }
+    },
+    {
+      "params": {
+        "title": "Tens and ones",
+        "piles": [
+          {
+            "id": "number",
+            "pieces": [
+              {
+                "piece": "ten",
+                "count": 3
+              },
+              {
+                "piece": "one",
+                "count": 4
+              }
+            ]
+          }
+        ],
+        "showTotal": true
+      }
+    },
+    {
+      "params": {
+        "theme": "white",
+        "editable": "data",
+        "piles": [
+          {
+            "pieces": [
+              {
+                "piece": "counter",
+                "count": 12,
+                "color": "yellow"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "kits": [
+          "counters"
+        ],
+        "piles": [
+          {
+            "pieces": [
+              {
+                "piece": "ten-frame",
+                "counters": [
+                  {
+                    "count": 4,
+                    "color": "red"
+                  },
+                  {
+                    "count": 3,
+                    "color": "yellow"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Halves and sixths",
+        "kits": [
+          "fraction-bars"
+        ],
+        "arrange": "column",
+        "piles": [
+          {
+            "id": "whole",
+            "pieces": [
+              {
+                "piece": "bar",
+                "of": 1
+              }
+            ]
+          },
+          {
+            "id": "half",
+            "pieces": [
+              {
+                "piece": "bar",
+                "of": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "theme": "white-bold",
+        "kits": [
+          "algebra-tiles"
+        ],
+        "piles": [
+          {
+            "pieces": [
+              {
+                "piece": "tile",
+                "term": "x",
+                "count": 2
+              },
+              {
+                "piece": "tile",
+                "term": "1",
+                "count": 4
+              },
+              {
+                "piece": "tile",
+                "term": "1",
+                "negative": true
+              }
+            ]
+          }
+        ],
+        "showGroups": true
+      }
+    }
+  ]
+}

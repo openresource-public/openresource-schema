@@ -11,6 +11,50 @@
   ],
   "interface": {
     "type": "object",
+    "$defs": {
+      "placeLineTarget": {
+        "type": "object",
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "m"
+            ]
+          },
+          {
+            "required": [
+              "x"
+            ]
+          },
+          {
+            "required": [
+              "y"
+            ]
+          }
+        ],
+        "properties": {
+          "m": {
+            "type": "number"
+          },
+          "c": {
+            "type": "number"
+          },
+          "anyC": {
+            "type": "boolean"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^(?:accent|accent-[2-5]|ink|muted|scaffold|#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(?:rgb|rgba|hsl|hsla)\\(\\s*[0-9.,%\\s/]+\\)|[a-zA-Z]{3,20})$"
+          }
+        }
+      }
+    },
     "additionalProperties": false,
     "properties": {
       "axes": {
@@ -65,6 +109,12 @@
           },
           "majorGrid": {
             "type": "boolean"
+          },
+          "arrows": {
+            "type": "boolean"
+          },
+          "show": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -73,6 +123,9 @@
         ]
       },
       "grid": {
+        "type": "boolean"
+      },
+      "frame": {
         "type": "boolean"
       },
       "points": {
@@ -229,39 +282,18 @@
         }
       },
       "placeLine": {
-        "type": "object",
-        "additionalProperties": false,
         "oneOf": [
           {
-            "required": [
-              "m"
-            ]
+            "$ref": "#/$defs/placeLineTarget"
           },
           {
-            "required": [
-              "x"
-            ]
-          },
-          {
-            "required": [
-              "y"
-            ]
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/placeLineTarget"
+            }
           }
-        ],
-        "properties": {
-          "m": {
-            "type": "number"
-          },
-          "c": {
-            "type": "number"
-          },
-          "x": {
-            "type": "number"
-          },
-          "y": {
-            "type": "number"
-          }
-        }
+        ]
       },
       "highlight": {
         "type": "array",
@@ -623,6 +655,77 @@
         },
         "placeLine": {
           "x": -2
+        }
+      }
+    },
+    {
+      "params": {
+        "axes": {
+          "x": [
+            -2,
+            6
+          ],
+          "y": [
+            -4,
+            8
+          ]
+        },
+        "placeLine": [
+          {
+            "m": 2,
+            "c": -1
+          },
+          {
+            "m": -1,
+            "c": 5
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "axes": {
+          "x": [
+            0,
+            8
+          ],
+          "y": [
+            0,
+            8
+          ],
+          "show": false
+        },
+        "frame": true,
+        "lines": [
+          {
+            "m": 2,
+            "c": -3,
+            "label": "A"
+          },
+          {
+            "m": -0.5,
+            "c": 6,
+            "label": "B",
+            "color": "accent-2"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "axes": {
+          "x": [
+            -4,
+            4
+          ],
+          "y": [
+            -6,
+            6
+          ]
+        },
+        "placeLine": {
+          "m": 3,
+          "anyC": true
         }
       }
     },

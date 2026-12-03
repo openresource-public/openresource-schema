@@ -19,6 +19,11 @@
             "label": {
               "type": "string"
             },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
             "segments": {
               "type": "array",
               "maxItems": 16,
@@ -45,6 +50,21 @@
                   },
                   "highlight": {
                     "type": "boolean"
+                  },
+                  "glyph": {
+                    "type": "string",
+                    "enum": [
+                      "square",
+                      "circle",
+                      "triangle",
+                      "heart",
+                      "star",
+                      "cloud",
+                      "face",
+                      "person",
+                      "apple",
+                      "flower"
+                    ]
                   }
                 },
                 "allOf": [
@@ -53,6 +73,30 @@
                       "required": [
                         "value",
                         "units"
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "required": [
+                        "glyph",
+                        "value"
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "required": [
+                        "glyph",
+                        "units"
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "required": [
+                        "glyph",
+                        "label"
                       ]
                     }
                   }
@@ -356,6 +400,54 @@
         "show": {
           "values": false
         }
+      }
+    },
+    {
+      "params": {
+        "bars": [
+          {
+            "segments": [
+              {
+                "glyph": "star"
+              },
+              {
+                "glyph": "star"
+              },
+              {
+                "glyph": "star"
+              },
+              {
+                "glyph": "star"
+              },
+              {
+                "glyph": "heart"
+              },
+              {
+                "glyph": "heart"
+              }
+            ]
+          },
+          {
+            "offset": 4,
+            "segments": [
+              {
+                "glyph": "heart"
+              },
+              {
+                "glyph": "heart"
+              },
+              {
+                "glyph": "apple"
+              },
+              {
+                "glyph": "apple"
+              },
+              {
+                "glyph": "apple"
+              }
+            ]
+          }
+        ]
       }
     },
     {

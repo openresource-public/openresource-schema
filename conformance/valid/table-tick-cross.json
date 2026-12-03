@@ -1,0 +1,263 @@
+{
+  "reason": "a table answered by a tick or a cross in each row: each choice cell is a gap cell with an id, keyed true for a tick and false for a cross",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Tick each lower bound that is right and cross each that is wrong."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "table": {
+                "hasHeaderRow": true,
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "Calculation"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "Lower bound"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "Correct?"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "3.5 × 2.5"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "8.75"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "r1",
+                        "gap": true,
+                        "choice": "tick-cross"
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "4.5 × 1.5"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "6.75"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "r2",
+                        "gap": true,
+                        "choice": "tick-cross"
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "8 ÷ 2.5"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "3.2"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "r3",
+                        "gap": true,
+                        "choice": "tick-cross"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "r1": true,
+                  "r2": true,
+                  "r3": false
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

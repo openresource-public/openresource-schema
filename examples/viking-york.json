@@ -3,7 +3,7 @@
   "type": "resource",
   "title": "How we know so much about Viking York",
   "meta": {
-    "schemaVersion": "0.12.4",
+    "schemaVersion": "0.14.0",
     "credits": "© Oak National Academy 2024. Produced in partnership with Pearson. Licensed on the Open Government Licence v3.0, except where otherwise stated. See Oak terms and conditions."
   },
   "sequence": [
@@ -75,17 +75,11 @@
   "blocks": {
     "blk-title": {
       "id": "blk-title",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "title",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 4
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -106,12 +100,6 @@
           },
           {
             "id": "subtitle",
-            "cell": {
-              "col": 1,
-              "row": 5,
-              "w": 12,
-              "h": 2
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -132,22 +120,32 @@
               ]
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "title": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 4
+            },
+            "subtitle": {
+              "col": 1,
+              "row": 5,
+              "w": 12,
+              "h": 2
+            }
+          }
+        }
       }
     },
     "blk-outcome": {
       "id": "blk-outcome",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "outcome",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 6
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -168,22 +166,26 @@
               ]
             }
           }
-        ]
-      }
-    },
-    "blk-keywords-list": {
-      "id": "blk-keywords-list",
-      "type": "bento",
-      "content": {
-        "tiles": [
-          {
-            "id": "kw",
-            "cell": {
+        ],
+        "layout": {
+          "slide": {
+            "outcome": {
               "col": 1,
               "row": 1,
               "w": 12,
               "h": 6
-            },
+            }
+          }
+        }
+      }
+    },
+    "blk-keywords-list": {
+      "id": "blk-keywords-list",
+      "type": "tiles",
+      "content": {
+        "tiles": [
+          {
+            "id": "kw",
             "items": {
               "items": [
                 {
@@ -264,22 +266,26 @@
               ]
             }
           }
-        ]
-      }
-    },
-    "blk-glossary": {
-      "id": "blk-glossary",
-      "type": "bento",
-      "content": {
-        "tiles": [
-          {
-            "id": "gloss",
-            "cell": {
+        ],
+        "layout": {
+          "slide": {
+            "kw": {
               "col": 1,
               "row": 1,
               "w": 12,
               "h": 6
-            },
+            }
+          }
+        }
+      }
+    },
+    "blk-glossary": {
+      "id": "blk-glossary",
+      "type": "tiles",
+      "content": {
+        "tiles": [
+          {
+            "id": "gloss",
             "glossary": {
               "items": [
                 {
@@ -418,12 +424,22 @@
               ]
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "gloss": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 6
+            }
+          }
+        }
       }
     },
     "blk-lc1-outline": {
       "id": "blk-lc1-outline",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "stem": {
           "text": {
@@ -447,12 +463,6 @@
         "tiles": [
           {
             "id": "outline",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 6
-            },
             "items": {
               "items": [
                 {
@@ -498,22 +508,26 @@
               ]
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "outline": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 6
+            }
+          }
+        }
       }
     },
     "blk-s7": {
       "id": "blk-s7",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "body",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 2
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -549,12 +563,6 @@
           },
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 3,
-              "w": 6,
-              "h": 4
-            },
             "image": {
               "src": "PLACEHOLDER",
               "altText": "Photograph of the Coppergate excavation site in York, an open dig below street level.",
@@ -638,12 +646,28 @@
               }
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "body": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 2
+            },
+            "fig": {
+              "col": 1,
+              "row": 3,
+              "w": 6,
+              "h": 4
+            }
+          }
+        }
       }
     },
     "blk-s8": {
       "id": "blk-s8",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
@@ -715,12 +739,6 @@
                   }
                 }
               ]
-            },
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 6,
-              "h": 6
             }
           },
           {
@@ -793,20 +811,30 @@
                   }
                 ]
               }
+            }
+          }
+        ],
+        "layout": {
+          "slide": {
+            "body": {
+              "col": 1,
+              "row": 1,
+              "w": 6,
+              "h": 6
             },
-            "cell": {
+            "fig": {
               "col": 7,
               "row": 1,
               "w": 6,
               "h": 6
             }
           }
-        ]
+        }
       }
     },
     "blk-s9": {
       "id": "blk-s9",
-      "type": "bento",
+      "type": "tiles",
       "role": "question",
       "content": {
         "stem": {
@@ -931,30 +959,28 @@
             "marking": {
               "mode": "auto",
               "correctAnswer": "b"
-            },
-            "cell": {
+            }
+          }
+        ],
+        "layout": {
+          "slide": {
+            "q": {
               "col": 1,
               "row": 1,
               "w": 12,
               "h": 6
             }
           }
-        ]
+        }
       }
     },
     "blk-s10": {
       "id": "blk-s10",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "intro",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 2
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -990,12 +1016,6 @@
           },
           {
             "id": "list",
-            "cell": {
-              "col": 1,
-              "row": 3,
-              "w": 12,
-              "h": 4
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -1144,12 +1164,28 @@
               ]
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "intro": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 2
+            },
+            "list": {
+              "col": 1,
+              "row": 3,
+              "w": 12,
+              "h": 4
+            }
+          }
+        }
       }
     },
     "blk-s11": {
       "id": "blk-s11",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
@@ -1212,12 +1248,6 @@
                   }
                 }
               ]
-            },
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 6,
-              "h": 6
             }
           },
           {
@@ -1267,12 +1297,6 @@
                   }
                 }
               ]
-            },
-            "cell": {
-              "col": 7,
-              "row": 1,
-              "w": 6,
-              "h": 6
             }
           }
         ],
@@ -1283,23 +1307,33 @@
               "op": "reveal"
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "sam": {
+              "col": 1,
+              "row": 1,
+              "w": 6,
+              "h": 6
+            },
+            "jacob": {
+              "col": 7,
+              "row": 1,
+              "w": 6,
+              "h": 6
+            }
+          }
+        }
       }
     },
     "blk-s12": {
       "id": "blk-s12",
-      "type": "bento",
+      "type": "tiles",
       "role": "question",
       "content": {
         "tiles": [
           {
             "id": "prompt",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 2
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -1358,12 +1392,6 @@
           },
           {
             "id": "answer",
-            "cell": {
-              "col": 1,
-              "row": 3,
-              "w": 12,
-              "h": 4
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -1443,22 +1471,32 @@
               "answer": true
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "prompt": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 2
+            },
+            "answer": {
+              "col": 1,
+              "row": 3,
+              "w": 12,
+              "h": 4
+            }
+          }
+        }
       }
     },
     "blk-s13": {
       "id": "blk-s13",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "aisha",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 6,
-              "h": 6
-            },
             "dialogue": {
               "speakers": [
                 {
@@ -1529,12 +1567,6 @@
           },
           {
             "id": "prompt",
-            "cell": {
-              "col": 7,
-              "row": 1,
-              "w": 6,
-              "h": 6
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -1598,23 +1630,33 @@
               ]
             }
           }
-        ]
-      }
-    },
-    "blk-s14": {
-      "id": "blk-s14",
-      "type": "bento",
-      "role": "question",
-      "content": {
-        "tiles": [
-          {
-            "id": "aisha",
-            "cell": {
+        ],
+        "layout": {
+          "slide": {
+            "aisha": {
               "col": 1,
               "row": 1,
               "w": 6,
               "h": 6
             },
+            "prompt": {
+              "col": 7,
+              "row": 1,
+              "w": 6,
+              "h": 6
+            }
+          }
+        }
+      }
+    },
+    "blk-s14": {
+      "id": "blk-s14",
+      "type": "tiles",
+      "role": "question",
+      "content": {
+        "tiles": [
+          {
+            "id": "aisha",
             "dialogue": {
               "speakers": [
                 {
@@ -1685,12 +1727,6 @@
           },
           {
             "id": "prompt",
-            "cell": {
-              "col": 7,
-              "row": 1,
-              "w": 6,
-              "h": 3
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -1733,12 +1769,6 @@
           },
           {
             "id": "answer",
-            "cell": {
-              "col": 7,
-              "row": 4,
-              "w": 6,
-              "h": 3
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -1812,12 +1842,34 @@
               "answer": true
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "aisha": {
+              "col": 1,
+              "row": 1,
+              "w": 6,
+              "h": 6
+            },
+            "prompt": {
+              "col": 7,
+              "row": 1,
+              "w": 6,
+              "h": 3
+            },
+            "answer": {
+              "col": 7,
+              "row": 4,
+              "w": 6,
+              "h": 3
+            }
+          }
+        }
       }
     },
     "blk-lc2-outline": {
       "id": "blk-lc2-outline",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "stem": {
           "text": {
@@ -1841,12 +1893,6 @@
         "tiles": [
           {
             "id": "outline",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 6
-            },
             "items": {
               "items": [
                 {
@@ -1892,22 +1938,26 @@
               ]
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "outline": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 6
+            }
+          }
+        }
       }
     },
     "blk-s16": {
       "id": "blk-s16",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "body",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 2
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -1943,12 +1993,6 @@
           },
           {
             "id": "left",
-            "cell": {
-              "col": 1,
-              "row": 3,
-              "w": 6,
-              "h": 4
-            },
             "dialogue": {
               "speakers": [
                 {
@@ -2004,12 +2048,6 @@
           },
           {
             "id": "right",
-            "cell": {
-              "col": 7,
-              "row": 3,
-              "w": 6,
-              "h": 4
-            },
             "dialogue": {
               "speakers": [
                 {
@@ -2077,22 +2115,38 @@
               "op": "reveal"
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "body": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 2
+            },
+            "left": {
+              "col": 1,
+              "row": 3,
+              "w": 6,
+              "h": 4
+            },
+            "right": {
+              "col": 7,
+              "row": 3,
+              "w": 6,
+              "h": 4
+            }
+          }
+        }
       }
     },
     "blk-s17": {
       "id": "blk-s17",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "list",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 7,
-              "h": 6
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -2227,12 +2281,6 @@
           },
           {
             "id": "aisha",
-            "cell": {
-              "col": 8,
-              "row": 1,
-              "w": 5,
-              "h": 6
-            },
             "dialogue": {
               "speakers": [
                 {
@@ -2287,12 +2335,28 @@
               ]
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "list": {
+              "col": 1,
+              "row": 1,
+              "w": 7,
+              "h": 6
+            },
+            "aisha": {
+              "col": 8,
+              "row": 1,
+              "w": 5,
+              "h": 6
+            }
+          }
+        }
       }
     },
     "blk-s18": {
       "id": "blk-s18",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
@@ -2434,12 +2498,6 @@
                   }
                 }
               ]
-            },
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 6,
-              "h": 6
             }
           },
           {
@@ -2477,20 +2535,30 @@
                   }
                 ]
               }
+            }
+          }
+        ],
+        "layout": {
+          "slide": {
+            "body": {
+              "col": 1,
+              "row": 1,
+              "w": 6,
+              "h": 6
             },
-            "cell": {
+            "fig": {
               "col": 7,
               "row": 1,
               "w": 6,
               "h": 6
             }
           }
-        ]
+        }
       }
     },
     "blk-s19": {
       "id": "blk-s19",
-      "type": "bento",
+      "type": "tiles",
       "role": "question",
       "content": {
         "stem": {
@@ -2605,30 +2673,28 @@
             "marking": {
               "mode": "auto",
               "correctAnswer": "c"
-            },
-            "cell": {
+            }
+          }
+        ],
+        "layout": {
+          "slide": {
+            "q": {
               "col": 1,
               "row": 1,
               "w": 12,
               "h": 6
             }
           }
-        ]
+        }
       }
     },
     "blk-s20": {
       "id": "blk-s20",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "fig-top",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 4,
-              "h": 3
-            },
             "image": {
               "src": "PLACEHOLDER",
               "altText": "Illustration of iron tools similar to those found at the Coppergate excavation.",
@@ -2665,12 +2731,6 @@
           },
           {
             "id": "fig-bot",
-            "cell": {
-              "col": 1,
-              "row": 4,
-              "w": 4,
-              "h": 3
-            },
             "image": {
               "src": "PLACEHOLDER",
               "altText": "Photograph of a wooden bowl found at the Coppergate excavation.",
@@ -2749,12 +2809,6 @@
           },
           {
             "id": "body",
-            "cell": {
-              "col": 5,
-              "row": 1,
-              "w": 8,
-              "h": 6
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -2817,22 +2871,38 @@
               ]
             }
           }
-        ]
-      }
-    },
-    "blk-s21": {
-      "id": "blk-s21",
-      "type": "bento",
-      "content": {
-        "tiles": [
-          {
-            "id": "fig-top",
-            "cell": {
+        ],
+        "layout": {
+          "slide": {
+            "fig-top": {
               "col": 1,
               "row": 1,
               "w": 4,
               "h": 3
             },
+            "fig-bot": {
+              "col": 1,
+              "row": 4,
+              "w": 4,
+              "h": 3
+            },
+            "body": {
+              "col": 5,
+              "row": 1,
+              "w": 8,
+              "h": 6
+            }
+          }
+        }
+      }
+    },
+    "blk-s21": {
+      "id": "blk-s21",
+      "type": "tiles",
+      "content": {
+        "tiles": [
+          {
+            "id": "fig-top",
             "image": {
               "src": "PLACEHOLDER",
               "srcRect": {
@@ -2893,12 +2963,6 @@
           },
           {
             "id": "fig-bot",
-            "cell": {
-              "col": 1,
-              "row": 4,
-              "w": 4,
-              "h": 3
-            },
             "image": {
               "src": "PLACEHOLDER",
               "srcRect": {
@@ -2959,12 +3023,6 @@
           },
           {
             "id": "body",
-            "cell": {
-              "col": 5,
-              "row": 1,
-              "w": 8,
-              "h": 6
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -3030,22 +3088,38 @@
               ]
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig-top": {
+              "col": 1,
+              "row": 1,
+              "w": 4,
+              "h": 3
+            },
+            "fig-bot": {
+              "col": 1,
+              "row": 4,
+              "w": 4,
+              "h": 3
+            },
+            "body": {
+              "col": 5,
+              "row": 1,
+              "w": 8,
+              "h": 6
+            }
+          }
+        }
       }
     },
     "blk-s22": {
       "id": "blk-s22",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "laura",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 6,
-              "h": 6
-            },
             "dialogue": {
               "speakers": [
                 {
@@ -3086,12 +3160,6 @@
           },
           {
             "id": "prompt",
-            "cell": {
-              "col": 7,
-              "row": 1,
-              "w": 6,
-              "h": 3
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -3127,12 +3195,6 @@
           },
           {
             "id": "hint",
-            "cell": {
-              "col": 7,
-              "row": 4,
-              "w": 6,
-              "h": 3
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -3182,23 +3244,39 @@
               ]
             }
           }
-        ]
-      }
-    },
-    "blk-s23": {
-      "id": "blk-s23",
-      "type": "bento",
-      "role": "question",
-      "content": {
-        "tiles": [
-          {
-            "id": "laura",
-            "cell": {
+        ],
+        "layout": {
+          "slide": {
+            "laura": {
               "col": 1,
               "row": 1,
               "w": 6,
               "h": 6
             },
+            "prompt": {
+              "col": 7,
+              "row": 1,
+              "w": 6,
+              "h": 3
+            },
+            "hint": {
+              "col": 7,
+              "row": 4,
+              "w": 6,
+              "h": 3
+            }
+          }
+        }
+      }
+    },
+    "blk-s23": {
+      "id": "blk-s23",
+      "type": "tiles",
+      "role": "question",
+      "content": {
+        "tiles": [
+          {
+            "id": "laura",
             "dialogue": {
               "speakers": [
                 {
@@ -3239,12 +3317,6 @@
           },
           {
             "id": "prompt",
-            "cell": {
-              "col": 7,
-              "row": 1,
-              "w": 6,
-              "h": 2
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -3280,12 +3352,6 @@
           },
           {
             "id": "answer",
-            "cell": {
-              "col": 7,
-              "row": 3,
-              "w": 6,
-              "h": 4
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -3376,12 +3442,34 @@
               "answer": true
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "laura": {
+              "col": 1,
+              "row": 1,
+              "w": 6,
+              "h": 6
+            },
+            "prompt": {
+              "col": 7,
+              "row": 1,
+              "w": 6,
+              "h": 2
+            },
+            "answer": {
+              "col": 7,
+              "row": 3,
+              "w": 6,
+              "h": 4
+            }
+          }
+        }
       }
     },
     "blk-s24": {
       "id": "blk-s24",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
@@ -3431,12 +3519,6 @@
                   }
                 ]
               }
-            },
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 6,
-              "h": 6
             }
           },
           {
@@ -3486,20 +3568,30 @@
                   }
                 }
               ]
+            }
+          }
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 6,
+              "h": 6
             },
-            "cell": {
+            "body": {
               "col": 7,
               "row": 1,
               "w": 6,
               "h": 6
             }
           }
-        ]
+        }
       }
     },
     "blk-s25": {
       "id": "blk-s25",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
@@ -3571,12 +3663,6 @@
                   }
                 }
               ]
-            },
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 6,
-              "h": 6
             }
           },
           {
@@ -3613,20 +3699,30 @@
                   }
                 ]
               }
+            }
+          }
+        ],
+        "layout": {
+          "slide": {
+            "body": {
+              "col": 1,
+              "row": 1,
+              "w": 6,
+              "h": 6
             },
-            "cell": {
+            "fig": {
               "col": 7,
               "row": 1,
               "w": 6,
               "h": 6
             }
           }
-        ]
+        }
       }
     },
     "blk-s26": {
       "id": "blk-s26",
-      "type": "bento",
+      "type": "tiles",
       "role": "question",
       "content": {
         "stem": {
@@ -3790,20 +3886,24 @@
             "marking": {
               "mode": "auto",
               "correctAnswer": "coin"
-            },
-            "cell": {
+            }
+          }
+        ],
+        "layout": {
+          "slide": {
+            "q": {
               "col": 1,
               "row": 1,
               "w": 12,
               "h": 6
             }
           }
-        ]
+        }
       }
     },
     "blk-s27": {
       "id": "blk-s27",
-      "type": "bento",
+      "type": "tiles",
       "role": "question",
       "content": {
         "stem": {
@@ -3967,20 +4067,24 @@
             "marking": {
               "mode": "auto",
               "correctAnswer": "amber"
-            },
-            "cell": {
+            }
+          }
+        ],
+        "layout": {
+          "slide": {
+            "q": {
               "col": 1,
               "row": 1,
               "w": 12,
               "h": 6
             }
           }
-        ]
+        }
       }
     },
     "blk-s28": {
       "id": "blk-s28",
-      "type": "bento",
+      "type": "tiles",
       "role": "question",
       "content": {
         "stem": {
@@ -4144,30 +4248,28 @@
             "marking": {
               "mode": "auto",
               "correctAnswer": "board"
-            },
-            "cell": {
+            }
+          }
+        ],
+        "layout": {
+          "slide": {
+            "q": {
               "col": 1,
               "row": 1,
               "w": 12,
               "h": 6
             }
           }
-        ]
+        }
       }
     },
     "blk-s29": {
       "id": "blk-s29",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "prompt",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 6
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -4296,23 +4398,27 @@
               ]
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "prompt": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 6
+            }
+          }
+        }
       }
     },
     "blk-s30": {
       "id": "blk-s30",
-      "type": "bento",
+      "type": "tiles",
       "role": "question",
       "content": {
         "tiles": [
           {
             "id": "prompt",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 2
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -4351,12 +4457,6 @@
           },
           {
             "id": "answer",
-            "cell": {
-              "col": 1,
-              "row": 3,
-              "w": 12,
-              "h": 4
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -4512,22 +4612,32 @@
               "answer": true
             }
           ]
-        ]
-      }
-    },
-    "blk-summary": {
-      "id": "blk-summary",
-      "type": "bento",
-      "content": {
-        "tiles": [
-          {
-            "id": "lead",
-            "cell": {
+        ],
+        "layout": {
+          "slide": {
+            "prompt": {
               "col": 1,
               "row": 1,
               "w": 12,
               "h": 2
             },
+            "answer": {
+              "col": 1,
+              "row": 3,
+              "w": 12,
+              "h": 4
+            }
+          }
+        }
+      }
+    },
+    "blk-summary": {
+      "id": "blk-summary",
+      "type": "tiles",
+      "content": {
+        "tiles": [
+          {
+            "id": "lead",
             "text": {
               "type": "doc",
               "content": [
@@ -4563,12 +4673,6 @@
           },
           {
             "id": "body",
-            "cell": {
-              "col": 1,
-              "row": 3,
-              "w": 12,
-              "h": 4
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -4682,7 +4786,23 @@
               ]
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "lead": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 2
+            },
+            "body": {
+              "col": 1,
+              "row": 3,
+              "w": 12,
+              "h": 4
+            }
+          }
+        }
       }
     }
   },

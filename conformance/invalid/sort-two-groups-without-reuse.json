@@ -1,0 +1,174 @@
+{
+  "clause": "SCHEMA.md, marking: a categorise tile keys an item to more than one group only with matching.reuse",
+  "reason": "the key puts one item in two groups but the tile does not allow reuse, so the pupil could never place it twice",
+  "schemaDetectable": false,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Place the statements in the correct column."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "matching": {
+                "variant": "categorise",
+                "leftColumn": [
+                  {
+                    "id": "medicine",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "medicine"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "jade",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "jade"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "power",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "power"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rightColumn": [
+                  {
+                    "id": "china",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "traded from China"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "west",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "traded from the West"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "medicine": "china",
+                  "jade": "china",
+                  "power": [
+                    "china",
+                    "west"
+                  ]
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

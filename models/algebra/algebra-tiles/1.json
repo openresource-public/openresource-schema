@@ -4,7 +4,9 @@
   "name": "algebra-tiles",
   "version": 1,
   "title": "Algebra tiles",
-  "responseModes": [],
+  "responseModes": [
+    "place-pieces"
+  ],
   "interface": {
     "type": "object",
     "additionalProperties": false,

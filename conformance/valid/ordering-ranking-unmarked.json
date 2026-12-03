@@ -1,0 +1,181 @@
+{
+  "reason": "a ranking that asks for a judgement: an ordering marked mode \"none\", so the pupil makes their own ranking and nothing marks it, with the source's ranking as the explanation",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "explanation": [
+          "q1-sol"
+        ],
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Order the issues he faced, with his biggest problem at the top and his smallest problem at the bottom."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "ordering": {
+                "items": [
+                  {
+                    "id": "a",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "French lords fighting"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "b",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "Holy Roman Empire rebellion"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "c",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "religious wars in Spain"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "d",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "two popes"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "none"
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 3
+              }
+            }
+          }
+        }
+      },
+      "q1-sol": {
+        "id": "q1-sol",
+        "type": "tiles",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-sol-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "One possible ranking: two popes, Holy Roman Empire rebellion, religious wars in Spain, French lords fighting."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-sol-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

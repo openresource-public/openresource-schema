@@ -1,6 +1,6 @@
 {
   "about": "Every published model, its current version and every version it has had. A pin on a superseded version keeps resolving through Open Resource where a snapshot exists; only the current version's interface is published here.",
-  "count": 168,
+  "count": 178,
   "models": [
     {
       "ref": "algebra/algebra-tiles@1",
@@ -13,7 +13,7 @@
           "version": 1,
           "status": "current",
           "interface": "models/algebra/algebra-tiles/1.json",
-          "sha256": "661dc4f1e0dd2d3c8260ee4a468f29f616fc83699e2f27935b6b714e3e231f54"
+          "sha256": "4f8199ff553126cdf565db7351be1b64ab0f6f8e7011d6615d44400dace5200e"
         }
       ]
     },
@@ -170,6 +170,21 @@
       ]
     },
     {
+      "ref": "audio/speech@1",
+      "family": "audio",
+      "name": "speech",
+      "title": "Spoken recording",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/audio/speech/1.json",
+          "sha256": "cc17c08feeeed44177761706af4f8a8889a25333bff92b083aab4dadf049304b"
+        }
+      ]
+    },
+    {
       "ref": "biology/food-web@1",
       "family": "biology",
       "name": "food-web",
@@ -230,6 +245,21 @@
       ]
     },
     {
+      "ref": "chemistry/molecule-builder@1",
+      "family": "chemistry",
+      "name": "molecule-builder",
+      "title": "Molecule builder",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/chemistry/molecule-builder/1.json",
+          "sha256": "702882120b5b18a40a1fd4fc6ac4de7438f0eab99d19ec39ab8518c65125b22e"
+        }
+      ]
+    },
+    {
       "ref": "chemistry/particle-model@1",
       "family": "chemistry",
       "name": "particle-model",
@@ -270,7 +300,7 @@
           "version": 3,
           "status": "current",
           "interface": "models/cs/blocks-editor/3.json",
-          "sha256": "c35f6d7c55af001e24984203a4e0c1cb787569d8437c272f230e5268badea271"
+          "sha256": "7e580e94cb43f905b88db15c94620fb76e835af5788b73a66a99ffeaeab90407"
         },
         {
           "version": 2,
@@ -330,7 +360,7 @@
           "version": 4,
           "status": "current",
           "interface": "models/cs/code-editor/4.json",
-          "sha256": "ba76d7b58e4caf17664887bed04765e39b0b7490c724f9f57b7fa534719382a9"
+          "sha256": "6056c7422a2501cdf05993528ac457202e0b2e4de40703992d67ecbffd07608e"
         },
         {
           "version": 3,
@@ -427,7 +457,7 @@
           "version": 1,
           "status": "current",
           "interface": "models/cs/pseudocode-editor/1.json",
-          "sha256": "1905a4f876c77930a8267679719909b24c12107461f51ece045a8faa079204f9"
+          "sha256": "ed8cce890cfb7016b9214232999c633cdad98a2a4c62441e8fbb27d111a3e86b"
         }
       ]
     },
@@ -457,7 +487,7 @@
           "version": 2,
           "status": "current",
           "interface": "models/cs/spreadsheet/2.json",
-          "sha256": "51a73c7196c3c5e2f05c946a2e3b17eaf779b87732f866ae9a2ff41ad60d84df"
+          "sha256": "522ded3af464695571808c3901040ee47aa5035a326dee77e18ce2bc2d06fa63"
         },
         {
           "version": 1,
@@ -477,7 +507,7 @@
           "version": 6,
           "status": "current",
           "interface": "models/cs/sql-playground/6.json",
-          "sha256": "baab1b2391a6d8062d495c65276c4ee47a16012a5c893cfbe044608c64746339"
+          "sha256": "7d3a852874631e3d6150d6baf0783cdb1f5469be97eb1b5f201b880f1fce5759"
         },
         {
           "version": 5,
@@ -550,7 +580,7 @@
           "version": 3,
           "status": "current",
           "interface": "models/cs/turtle/3.json",
-          "sha256": "246f9bd55468381d4a13eb5dcc92b2d9fa78fbc4a801b38b0509bebaab726f48"
+          "sha256": "56fd4177920a45a9f1a2e546a1e3fe22310f19158fce6fe6b2374b87338f10b0"
         },
         {
           "version": 2,
@@ -561,6 +591,21 @@
           "version": 1,
           "status": "superseded",
           "snapshot": true
+        }
+      ]
+    },
+    {
+      "ref": "cs/web-editor@1",
+      "family": "cs",
+      "name": "web-editor",
+      "title": "Web editor",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/cs/web-editor/1.json",
+          "sha256": "ac9f35e28c8ad64b8e030b0b93319bc576fe63645c53f9ee19aab5140d2dbcfe"
         }
       ]
     },
@@ -715,6 +760,21 @@
       ]
     },
     {
+      "ref": "economics/supply-demand@1",
+      "family": "economics",
+      "name": "supply-demand",
+      "title": "Supply and demand diagram",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/economics/supply-demand/1.json",
+          "sha256": "1134044c27a995ccc02cf85b1d0308658a3018157d35f2fa678f66e869b4cfaf"
+        }
+      ]
+    },
+    {
       "ref": "geography/choropleth@1",
       "family": "geography",
       "name": "choropleth",
@@ -790,7 +850,7 @@
           "version": 1,
           "status": "current",
           "interface": "models/geometry/area-grid/1.json",
-          "sha256": "6899b4f502d0c01b9eb7194412937eab6c1bf89defd32264cd740e0f419743fd"
+          "sha256": "32bb777deaac3abe9b06d0fec083d953620ef2f46765d9b4ed1a721b9f490e52"
         }
       ]
     },
@@ -832,7 +892,7 @@
           "version": 3,
           "status": "current",
           "interface": "models/geometry/circle-parts/3.json",
-          "sha256": "8057c7f4e4e10b1130587c5e9669660d0154ff4683b49cd574c5f08033a6b4f7"
+          "sha256": "ca858b5f157ca98820e9d246892241e0af4b8adcf50c2be1a91e53ec87b3e74c"
         },
         {
           "version": 2,
@@ -976,7 +1036,7 @@
           "version": 3,
           "status": "current",
           "interface": "models/geometry/construction/3.json",
-          "sha256": "af15ef4d99e9e2dc497d7be0d30f937fb23eee7b7ad47c96b16af9a576ef1aca"
+          "sha256": "4a38140b02cae7076af2e0d421acda2246aea2d41497983a7ec3e3425014b61f"
         },
         {
           "version": 2,
@@ -1004,6 +1064,21 @@
           "status": "current",
           "interface": "models/geometry/digital-clock/1.json",
           "sha256": "10e4382d6935a0be33b08c05cb1c524130c75502faf19ab9da04b6f7af93fcae"
+        }
+      ]
+    },
+    {
+      "ref": "geometry/dynamic-geometry@1",
+      "family": "geometry",
+      "name": "dynamic-geometry",
+      "title": "Dynamic geometry",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/geometry/dynamic-geometry/1.json",
+          "sha256": "2432d3e524990a5b304de35b6a0b0a983ecc6e90839c57ba1b0cae439caa108c"
         }
       ]
     },
@@ -1246,7 +1321,7 @@
           "version": 5,
           "status": "current",
           "interface": "models/geometry/prism/5.json",
-          "sha256": "0bd56eb369ee84eacd3203fb075ed120f1963d9bf3b08201586a91944926a65a"
+          "sha256": "16e85bc6374eba787dc19bc03863b4322182b167bee6285875084a7490c4f3cf"
         },
         {
           "version": 4,
@@ -1402,7 +1477,7 @@
           "version": 3,
           "status": "current",
           "interface": "models/geometry/similar-shapes/3.json",
-          "sha256": "5da412e33ba99efff06c4ef484d807cfdf2b91916ccc66b79941c29a5be87188"
+          "sha256": "8052e7eb6abbdf496d459ccfb7325877904fafe4b3228bb9ef7ca3df4dc81a35"
         },
         {
           "version": 2,
@@ -1474,7 +1549,7 @@
           "version": 4,
           "status": "current",
           "interface": "models/geometry/solid/4.json",
-          "sha256": "7fdee7d4e128129a3c0b1898c5a3f7b219d3e226366b055b7dce334223aaa796"
+          "sha256": "24e785a3d3c13f5c7501a5a3fa248ef38f8acdc0f391bbc74d33de77f8a906dc"
         },
         {
           "version": 3,
@@ -1552,7 +1627,7 @@
           "version": 4,
           "status": "current",
           "interface": "models/geometry/transformations/4.json",
-          "sha256": "13ed74a716e707aed1c01b0af7ea1ecb251d22b190738c171687076c261613ec"
+          "sha256": "b70498a457aef1576d6bc93d39372eb90a5fade34d4cb300d175081d00288440"
         },
         {
           "version": 3,
@@ -1747,7 +1822,7 @@
           "version": 4,
           "status": "current",
           "interface": "models/graphing/coordinate-grid/4.json",
-          "sha256": "cb33502703678ff71aabe4001906426345f9b8f392ef59bbef0e401bb7ee45c0"
+          "sha256": "c2e48f7e8cfbc08a699712f9a279c0c80fc53e5cb7e98d6f8fbdaf7bf771c940"
         },
         {
           "version": 3,
@@ -1801,7 +1876,7 @@
           "version": 6,
           "status": "current",
           "interface": "models/graphing/function-graph/6.json",
-          "sha256": "0f257e1d50ec6bf9f30d5f90083897fce96bb9427df6c23c7a83506ba05d2d3c"
+          "sha256": "5394a6df9b7b2e33835116ff32709ce68994658e97f1648fdd14248b558c2ae2"
         },
         {
           "version": 5,
@@ -1831,6 +1906,21 @@
           "status": "superseded",
           "snapshot": false,
           "beforeSnapshots": true
+        }
+      ]
+    },
+    {
+      "ref": "graphing/graph-engine@1",
+      "family": "graphing",
+      "name": "graph-engine",
+      "title": "Graphing tool",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/graphing/graph-engine/1.json",
+          "sha256": "87eebbe60f297e9a157ede272d21ff282cbb0045cef97306354ac88a866d1d26"
         }
       ]
     },
@@ -1957,6 +2047,21 @@
       ]
     },
     {
+      "ref": "mechanics/motion-lab@1",
+      "family": "mechanics",
+      "name": "motion-lab",
+      "title": "Mechanics lab",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/mechanics/motion-lab/1.json",
+          "sha256": "cbe77d40d40f4f2ba365700138f4ddf7c037a8d60159fa6e7d3be648b5b69ea5"
+        }
+      ]
+    },
+    {
       "ref": "mechanics/pulley-system@1",
       "family": "mechanics",
       "name": "pulley-system",
@@ -2032,7 +2137,7 @@
           "version": 1,
           "status": "current",
           "interface": "models/number/bar-model/1.json",
-          "sha256": "53be5cc99d700f1da6aae60bb8b079fccd5835bbfbe7bb704c6916eb555ad2e2"
+          "sha256": "cb6ab61d87004b6c3aea1812db342b6074ec311a23d79ff34e65f140d9b815d8"
         }
       ]
     },
@@ -2048,6 +2153,21 @@
           "status": "current",
           "interface": "models/number/bead-string/1.json",
           "sha256": "1de60a89909e0a0f1cb75c83379bc2839de4b3cccf0d0b480f114fba5e0cfbf7"
+        }
+      ]
+    },
+    {
+      "ref": "number/calculator@1",
+      "family": "number",
+      "name": "calculator",
+      "title": "Calculator",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/number/calculator/1.json",
+          "sha256": "9d1c39e259f693114f022823385fb18cab68d42f7599a964bd834aefbf9f390f"
         }
       ]
     },
@@ -2172,6 +2292,21 @@
       ]
     },
     {
+      "ref": "number/manipulatives-board@1",
+      "family": "number",
+      "name": "manipulatives-board",
+      "title": "Manipulatives board",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/number/manipulatives-board/1.json",
+          "sha256": "d042ff3913ae14d3c01337527dae99874d6534ac6764b9e14abd90ee86fdd877"
+        }
+      ]
+    },
+    {
       "ref": "number/metric-ladder@1",
       "family": "number",
       "name": "metric-ladder",
@@ -2227,7 +2362,7 @@
           "version": 1,
           "status": "current",
           "interface": "models/number/number-grid/1.json",
-          "sha256": "21149877ae7f8de36b01fdd7e0a4723c6eb3dcafa5296689861306b46caa6781"
+          "sha256": "90d362a457692832ef8aa4450c383101d2a3c2b3d26b914641e18e8a0a64b74f"
         }
       ]
     },
@@ -2486,6 +2621,21 @@
           "status": "current",
           "interface": "models/physics/circuit/1.json",
           "sha256": "e3825ef742ae60c5828c9a6fdaf9b0a809e2b0837dad05d4c76e67cf2ab3f5c0"
+        }
+      ]
+    },
+    {
+      "ref": "physics/circuit-lab@1",
+      "family": "physics",
+      "name": "circuit-lab",
+      "title": "Circuit lab",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/physics/circuit-lab/1.json",
+          "sha256": "9fb61fda8f03b399dc285b3f585fa4f041aee45954a29c96dfb215e83f4cfbbe"
         }
       ]
     },
@@ -2816,7 +2966,7 @@
           "version": 2,
           "status": "current",
           "interface": "models/statistics/frequency-polygon/2.json",
-          "sha256": "e78699983b4dabec15f4053f20b91553508dde444b6016408003f9b6d0f1b528"
+          "sha256": "22583a4841aa3d0eed3d5ff738a1d0f230761d4a894029fd813f9b1e63d70a0b"
         },
         {
           "version": 1,
@@ -3031,7 +3181,7 @@
           "version": 1,
           "status": "current",
           "interface": "models/statistics/time-series/1.json",
-          "sha256": "5d6dafc9cf2741d3a28da2bc6e6332f354e2f18d970232c8a8de74db5ef60a8e"
+          "sha256": "96e7dea750b10e17df98965ad3348b208b1929fe8a1d94121f213f8cdbc7693c"
         }
       ]
     },

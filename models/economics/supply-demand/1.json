@@ -1,0 +1,1350 @@
+{
+  "ref": "economics/supply-demand@1",
+  "family": "economics",
+  "name": "supply-demand",
+  "version": 1,
+  "title": "Supply and demand diagram",
+  "responseModes": [
+    "transform-curve"
+  ],
+  "interface": {
+    "type": "object",
+    "additionalProperties": false,
+    "$defs": {
+      "area": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "show": {
+            "type": "boolean"
+          },
+          "occlude": {
+            "type": "boolean"
+          },
+          "highlight": {
+            "type": "boolean"
+          }
+        }
+      },
+      "share": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "occlude": {
+            "type": "boolean"
+          },
+          "highlight": {
+            "type": "boolean"
+          }
+        }
+      },
+      "incidence": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "show": {
+            "type": "boolean"
+          },
+          "buyers": {
+            "$ref": "#/$defs/share"
+          },
+          "sellers": {
+            "$ref": "#/$defs/share"
+          }
+        }
+      }
+    },
+    "properties": {
+      "curves": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "demand",
+                "supply"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "through": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "shift": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "of": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "number"
+                },
+                "price": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "of"
+              ]
+            },
+            "show": {
+              "type": "boolean"
+            },
+            "highlight": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "kind"
+          ]
+        }
+      },
+      "price": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "max": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "step": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "quantity": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "max": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "step": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "numbered": {
+        "type": "boolean"
+      },
+      "equilibria": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "show": {
+              "type": "boolean"
+            },
+            "highlight": {
+              "type": "boolean"
+            },
+            "price": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "occlude": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "quantity": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "occlude": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "priceControl": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "price": {
+            "type": "number"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "maximum",
+              "minimum"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "highlight": {
+            "type": "boolean"
+          },
+          "demanded": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "occlude": {
+                "type": "boolean"
+              },
+              "highlight": {
+                "type": "boolean"
+              }
+            }
+          },
+          "supplied": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "occlude": {
+                "type": "boolean"
+              },
+              "highlight": {
+                "type": "boolean"
+              }
+            }
+          },
+          "excess": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "occlude": {
+                "type": "boolean"
+              },
+              "highlight": {
+                "type": "boolean"
+              }
+            }
+          },
+          "verdict": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "occlude": {
+                "type": "boolean"
+              },
+              "highlight": {
+                "type": "boolean"
+              }
+            }
+          },
+          "excessNames": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "demand": {
+                "type": "string"
+              },
+              "supply": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "price"
+        ]
+      },
+      "surplus": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "consumer": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "occlude": {
+                "type": "boolean"
+              },
+              "highlight": {
+                "type": "boolean"
+              }
+            }
+          },
+          "producer": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "occlude": {
+                "type": "boolean"
+              },
+              "highlight": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "points": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "curve": {
+              "type": "string"
+            },
+            "price": {
+              "type": "number"
+            },
+            "quantity": {
+              "type": "number"
+            },
+            "show": {
+              "type": "boolean"
+            },
+            "occlude": {
+              "type": "boolean"
+            },
+            "highlight": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "curve"
+          ]
+        }
+      },
+      "revenue": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "at": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "label": {
+              "type": "string"
+            },
+            "show": {
+              "type": "boolean"
+            },
+            "occlude": {
+              "type": "boolean"
+            },
+            "highlight": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "elasticity": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "between": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "initial",
+              "midpoint"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "show": {
+            "type": "boolean"
+          },
+          "occlude": {
+            "type": "boolean"
+          },
+          "highlight": {
+            "type": "boolean"
+          }
+        }
+      },
+      "tax": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "perUnit": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "label": {
+            "type": "string"
+          },
+          "show": {
+            "type": "boolean"
+          },
+          "highlight": {
+            "type": "boolean"
+          },
+          "sellerPrice": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "show": {
+                "type": "boolean"
+              },
+              "occlude": {
+                "type": "boolean"
+              },
+              "highlight": {
+                "type": "boolean"
+              }
+            }
+          },
+          "revenue": {
+            "$ref": "#/$defs/area"
+          },
+          "incidence": {
+            "$ref": "#/$defs/incidence"
+          },
+          "welfareLoss": {
+            "$ref": "#/$defs/area"
+          }
+        },
+        "required": [
+          "perUnit"
+        ]
+      },
+      "subsidy": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "perUnit": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "label": {
+            "type": "string"
+          },
+          "show": {
+            "type": "boolean"
+          },
+          "highlight": {
+            "type": "boolean"
+          },
+          "sellerPrice": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "show": {
+                "type": "boolean"
+              },
+              "occlude": {
+                "type": "boolean"
+              },
+              "highlight": {
+                "type": "boolean"
+              }
+            }
+          },
+          "cost": {
+            "$ref": "#/$defs/area"
+          },
+          "incidence": {
+            "$ref": "#/$defs/incidence"
+          },
+          "welfareLoss": {
+            "$ref": "#/$defs/area"
+          }
+        },
+        "required": [
+          "perUnit"
+        ]
+      },
+      "externality": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "side": {
+            "type": "string",
+            "enum": [
+              "production",
+              "consumption"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "negative",
+              "positive"
+            ]
+          },
+          "perUnit": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "label": {
+            "type": "string"
+          },
+          "show": {
+            "type": "boolean"
+          },
+          "highlight": {
+            "type": "boolean"
+          },
+          "welfareLoss": {
+            "$ref": "#/$defs/area"
+          }
+        },
+        "required": [
+          "side",
+          "kind",
+          "perUnit"
+        ]
+      },
+      "show": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "equilibria": {
+            "type": "boolean"
+          },
+          "shiftArrows": {
+            "type": "boolean"
+          },
+          "changes": {
+            "type": "boolean"
+          },
+          "priceControl": {
+            "type": "boolean"
+          },
+          "controlQuantities": {
+            "type": "boolean"
+          },
+          "excess": {
+            "type": "boolean"
+          },
+          "consumerSurplus": {
+            "type": "boolean"
+          },
+          "producerSurplus": {
+            "type": "boolean"
+          },
+          "grid": {
+            "type": "boolean"
+          },
+          "axisTitles": {
+            "type": "boolean"
+          }
+        }
+      },
+      "draggable": {
+        "type": "boolean"
+      },
+      "transformCurve": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "curve": {
+                "type": "string"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "increase",
+                  "decrease"
+                ]
+              }
+            },
+            "required": [
+              "curve",
+              "direction"
+            ]
+          }
+        },
+        "required": [
+          "target"
+        ]
+      },
+      "header": {
+        "type": "string"
+      },
+      "caption": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "curves"
+    ]
+  },
+  "examples": [
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d1",
+            "kind": "demand",
+            "label": "D₁",
+            "through": [
+              [
+                0,
+                80
+              ],
+              [
+                80,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "s1",
+            "kind": "supply",
+            "label": "S",
+            "through": [
+              [
+                0,
+                20
+              ],
+              [
+                60,
+                80
+              ]
+            ]
+          },
+          {
+            "id": "d2",
+            "kind": "demand",
+            "label": "D₂",
+            "shift": {
+              "of": "d1",
+              "quantity": 20
+            }
+          }
+        ],
+        "header": "A rise in demand"
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d",
+            "kind": "demand",
+            "label": "D",
+            "through": [
+              [
+                0,
+                90
+              ],
+              [
+                90,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "s",
+            "kind": "supply",
+            "label": "S",
+            "through": [
+              [
+                0,
+                15
+              ],
+              [
+                75,
+                90
+              ]
+            ]
+          }
+        ],
+        "show": {
+          "equilibria": false
+        }
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d",
+            "kind": "demand",
+            "label": "D",
+            "through": [
+              [
+                140,
+                2
+              ],
+              [
+                20,
+                8
+              ]
+            ]
+          },
+          {
+            "id": "s",
+            "kind": "supply",
+            "label": "S",
+            "through": [
+              [
+                20,
+                2
+              ],
+              [
+                140,
+                8
+              ]
+            ]
+          }
+        ],
+        "numbered": true,
+        "price": {
+          "title": "Price (£)",
+          "max": 10,
+          "step": 1
+        },
+        "quantity": {
+          "title": "Quantity (thousands)",
+          "max": 160,
+          "step": 20
+        },
+        "equilibria": [
+          {
+            "price": {
+              "occlude": true
+            },
+            "quantity": {
+              "occlude": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d1",
+            "kind": "demand",
+            "label": "D₁",
+            "through": [
+              [
+                0,
+                80
+              ],
+              [
+                80,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "s1",
+            "kind": "supply",
+            "label": "S₁",
+            "through": [
+              [
+                0,
+                20
+              ],
+              [
+                60,
+                80
+              ]
+            ]
+          },
+          {
+            "id": "d2",
+            "kind": "demand",
+            "label": "D₂",
+            "shift": {
+              "of": "d1",
+              "quantity": 20
+            }
+          },
+          {
+            "id": "s2",
+            "kind": "supply",
+            "label": "S₂",
+            "shift": {
+              "of": "s1",
+              "quantity": 20
+            }
+          }
+        ],
+        "show": {
+          "changes": true
+        }
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d",
+            "kind": "demand",
+            "label": "D",
+            "through": [
+              [
+                0,
+                12
+              ],
+              [
+                120,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "s",
+            "kind": "supply",
+            "label": "S",
+            "through": [
+              [
+                0,
+                2
+              ],
+              [
+                100,
+                12
+              ]
+            ]
+          }
+        ],
+        "numbered": true,
+        "price": {
+          "title": "Rent (£ hundreds a month)",
+          "max": 14,
+          "step": 2
+        },
+        "quantity": {
+          "title": "Flats (thousands)",
+          "max": 120,
+          "step": 20
+        },
+        "priceControl": {
+          "kind": "maximum",
+          "price": 5,
+          "label": "Rent cap",
+          "excess": {
+            "occlude": true
+          },
+          "verdict": {
+            "occlude": true
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d",
+            "kind": "demand",
+            "label": "D",
+            "through": [
+              [
+                0,
+                10
+              ],
+              [
+                100,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "s",
+            "kind": "supply",
+            "label": "S",
+            "through": [
+              [
+                0,
+                1
+              ],
+              [
+                80,
+                11
+              ]
+            ]
+          }
+        ],
+        "numbered": true,
+        "price": {
+          "title": "Price (£)",
+          "max": 12,
+          "step": 2
+        },
+        "quantity": {
+          "title": "Quantity",
+          "max": 100,
+          "step": 20
+        },
+        "surplus": {
+          "consumer": {},
+          "producer": {}
+        }
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d",
+            "kind": "demand",
+            "label": "D",
+            "through": [
+              [
+                0,
+                18
+              ],
+              [
+                90,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "s",
+            "kind": "supply",
+            "label": "S",
+            "through": [
+              [
+                0,
+                3
+              ],
+              [
+                90,
+                12
+              ]
+            ]
+          }
+        ],
+        "numbered": true,
+        "price": {
+          "title": "Wage rate (£ an hour)",
+          "symbol": "W",
+          "max": 18,
+          "step": 2
+        },
+        "quantity": {
+          "title": "Quantity of labour (thousands of workers)",
+          "symbol": "L",
+          "max": 90,
+          "step": 10
+        },
+        "priceControl": {
+          "kind": "minimum",
+          "price": 10,
+          "label": "Minimum wage",
+          "excessNames": {
+            "demand": "Labour shortage",
+            "supply": "Unemployment"
+          }
+        },
+        "header": "The market for labour"
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d1",
+            "kind": "demand",
+            "label": "D₁",
+            "through": [
+              [
+                0,
+                75
+              ],
+              [
+                75,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "s",
+            "kind": "supply",
+            "label": "S",
+            "through": [
+              [
+                0,
+                15
+              ],
+              [
+                70,
+                85
+              ]
+            ]
+          },
+          {
+            "id": "d2",
+            "kind": "demand",
+            "label": "D₂",
+            "shift": {
+              "of": "d1",
+              "quantity": 20
+            }
+          }
+        ],
+        "price": {
+          "title": "Price of £ in $"
+        },
+        "quantity": {
+          "title": "Quantity of £"
+        },
+        "show": {
+          "changes": true
+        }
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "ad1",
+            "kind": "demand",
+            "label": "AD₁",
+            "through": [
+              [
+                0,
+                90
+              ],
+              [
+                90,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "as",
+            "kind": "supply",
+            "label": "AS",
+            "through": [
+              [
+                0,
+                10
+              ],
+              [
+                80,
+                90
+              ]
+            ]
+          },
+          {
+            "id": "ad2",
+            "kind": "demand",
+            "label": "AD₂",
+            "shift": {
+              "of": "ad1",
+              "quantity": 20
+            }
+          }
+        ],
+        "price": {
+          "title": "Price level"
+        },
+        "quantity": {
+          "title": "Real GDP",
+          "symbol": "Y"
+        }
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d",
+            "kind": "demand",
+            "label": "D",
+            "through": [
+              [
+                0,
+                20
+              ],
+              [
+                100,
+                0
+              ]
+            ]
+          }
+        ],
+        "numbered": true,
+        "price": {
+          "title": "Price (£)",
+          "max": 20,
+          "step": 2
+        },
+        "quantity": {
+          "title": "Quantity (thousands)",
+          "max": 100,
+          "step": 10
+        },
+        "points": [
+          {
+            "curve": "d",
+            "price": 12
+          },
+          {
+            "curve": "d",
+            "price": 10
+          }
+        ],
+        "revenue": [
+          {
+            "at": 1,
+            "label": "Revenue at £12"
+          },
+          {
+            "at": 2,
+            "label": "Revenue at £10"
+          }
+        ],
+        "elasticity": {},
+        "show": {
+          "changes": true
+        }
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d",
+            "kind": "demand",
+            "label": "D",
+            "through": [
+              [
+                0,
+                12
+              ],
+              [
+                100,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "s",
+            "kind": "supply",
+            "label": "S",
+            "through": [
+              [
+                0,
+                3
+              ],
+              [
+                100,
+                9
+              ]
+            ]
+          }
+        ],
+        "numbered": true,
+        "price": {
+          "title": "Price (£)",
+          "max": 12,
+          "step": 2
+        },
+        "quantity": {
+          "title": "Quantity (thousands)",
+          "max": 100,
+          "step": 10
+        },
+        "tax": {
+          "perUnit": 4.5,
+          "revenue": {},
+          "incidence": {},
+          "welfareLoss": {}
+        }
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d",
+            "kind": "demand",
+            "label": "D",
+            "through": [
+              [
+                0,
+                12
+              ],
+              [
+                100,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "s",
+            "kind": "supply",
+            "label": "S",
+            "through": [
+              [
+                0,
+                3
+              ],
+              [
+                100,
+                9
+              ]
+            ]
+          }
+        ],
+        "numbered": true,
+        "price": {
+          "title": "Price (£)",
+          "max": 12,
+          "step": 2
+        },
+        "quantity": {
+          "title": "Quantity (thousands)",
+          "max": 100,
+          "step": 10
+        },
+        "tax": {
+          "perUnit": 4.5,
+          "sellerPrice": {
+            "occlude": true
+          },
+          "revenue": {
+            "occlude": true
+          },
+          "welfareLoss": {
+            "occlude": true
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d",
+            "kind": "demand",
+            "label": "D",
+            "through": [
+              [
+                0,
+                90
+              ],
+              [
+                90,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "s",
+            "kind": "supply",
+            "label": "S",
+            "through": [
+              [
+                0,
+                15
+              ],
+              [
+                75,
+                90
+              ]
+            ]
+          }
+        ],
+        "subsidy": {
+          "perUnit": 20,
+          "cost": {},
+          "welfareLoss": {}
+        },
+        "header": "A subsidy to producers"
+      }
+    },
+    {
+      "params": {
+        "curves": [
+          {
+            "id": "d",
+            "kind": "demand",
+            "label": "MPB = MSB",
+            "through": [
+              [
+                0,
+                90
+              ],
+              [
+                90,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "s",
+            "kind": "supply",
+            "label": "MPC",
+            "through": [
+              [
+                0,
+                15
+              ],
+              [
+                75,
+                90
+              ]
+            ]
+          }
+        ],
+        "price": {
+          "title": "Price, costs and benefits"
+        },
+        "externality": {
+          "side": "production",
+          "kind": "negative",
+          "perUnit": 25,
+          "welfareLoss": {}
+        }
+      }
+    }
+  ]
+}

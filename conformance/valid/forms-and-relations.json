@@ -1,0 +1,536 @@
+{
+  "reason": "answer keys for forms: a number template read structurally with the pattern key's equals (in the form a(b√3 + c)), relations over {id} slots on a blanks group ((2√2 + 7)(b1) = b2 = b3), and relations with strict hole bounds on a pairs group (three different rate and years pairs whose product is 100)",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Rationalise the denominator of "
+                      },
+                      {
+                        "type": "math",
+                        "attrs": {
+                          "latex": "\\frac{4}{2\\sqrt{3}-4}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ". Give your answer in the form "
+                      },
+                      {
+                        "type": "math",
+                        "attrs": {
+                          "latex": "a(b\\sqrt{3}+c)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Answer: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "match": "latex",
+                "correctAnswer": {
+                  "b1": {
+                    "pattern": "a(b\\sqrt{3}+c)",
+                    "holes": {
+                      "a": {
+                        "neq": 0
+                      },
+                      "b": {
+                        "neq": 0
+                      },
+                      "c": {}
+                    },
+                    "equals": "-2\\sqrt{3}-4",
+                    "exemplar": "-2(\\sqrt{3}+2)"
+                  }
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      },
+      "q2": {
+        "id": "q2",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q2-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Fill in the boxes so that the product is a whole number."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q2-t2",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  },
+                  {
+                    "id": "b2"
+                  },
+                  {
+                    "id": "b3"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "math",
+                          "attrs": {
+                            "latex": "(2\\sqrt{2}+7)"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "("
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ") = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b2"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b3"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "match": "latex",
+                "correctAnswer": {
+                  "b1": {
+                    "pattern": "a+b\\sqrt{2}",
+                    "holes": {
+                      "a": {
+                        "integer": true
+                      },
+                      "b": {
+                        "integer": true
+                      }
+                    },
+                    "exemplar": "7-2\\sqrt{2}"
+                  },
+                  "b2": {
+                    "pattern": "p-q",
+                    "holes": {
+                      "p": {
+                        "integer": true
+                      },
+                      "q": {
+                        "integer": true
+                      }
+                    },
+                    "exemplar": "49-8"
+                  },
+                  "b3": {
+                    "pattern": "n",
+                    "holes": {
+                      "n": {
+                        "integer": true
+                      }
+                    },
+                    "exemplar": "41"
+                  }
+                },
+                "groups": [
+                  {
+                    "blanks": [
+                      "b1",
+                      "b2",
+                      "b3"
+                    ],
+                    "relations": [
+                      "(2\\sqrt{2}+7)({b1})={b3}",
+                      "{b2}={b3}"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q2-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q2-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      },
+      "q3": {
+        "id": "q3",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q3-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "£500 000 is invested with simple interest. Find three different interest rates below 6% and time periods that make it grow to £1 million."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q3-t2",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "r1"
+                  },
+                  {
+                    "id": "t1"
+                  },
+                  {
+                    "id": "r2"
+                  },
+                  {
+                    "id": "t2"
+                  },
+                  {
+                    "id": "r3"
+                  },
+                  {
+                    "id": "t3"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Rate = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "r1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " %, time = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "t1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " years. "
+                        },
+                        {
+                          "type": "text",
+                          "text": "Rate = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "r2"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " %, time = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "t2"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " years. "
+                        },
+                        {
+                          "type": "text",
+                          "text": "Rate = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "r3"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " %, time = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "t3"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " years. "
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "r1": {
+                    "pattern": "r",
+                    "holes": {
+                      "r": {
+                        "gt": 0,
+                        "lt": 6
+                      }
+                    },
+                    "exemplar": "5"
+                  },
+                  "t1": {
+                    "pattern": "t",
+                    "holes": {
+                      "t": {
+                        "gt": 0
+                      }
+                    },
+                    "exemplar": "20"
+                  },
+                  "r2": {
+                    "pattern": "r",
+                    "holes": {
+                      "r": {
+                        "gt": 0,
+                        "lt": 6
+                      }
+                    },
+                    "exemplar": "4"
+                  },
+                  "t2": {
+                    "pattern": "t",
+                    "holes": {
+                      "t": {
+                        "gt": 0
+                      }
+                    },
+                    "exemplar": "25"
+                  },
+                  "r3": {
+                    "pattern": "r",
+                    "holes": {
+                      "r": {
+                        "gt": 0,
+                        "lt": 6
+                      }
+                    },
+                    "exemplar": "2"
+                  },
+                  "t3": {
+                    "pattern": "t",
+                    "holes": {
+                      "t": {
+                        "gt": 0
+                      }
+                    },
+                    "exemplar": "50"
+                  }
+                },
+                "groups": [
+                  {
+                    "pairs": [
+                      [
+                        "r1",
+                        "t1"
+                      ],
+                      [
+                        "r2",
+                        "t2"
+                      ],
+                      [
+                        "r3",
+                        "t3"
+                      ]
+                    ],
+                    "anyOrder": true,
+                    "distinct": true,
+                    "relations": [
+                      "{r1}\\times{t1}=100",
+                      "{r2}\\times{t2}=100",
+                      "{r3}\\times{t3}=100"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q3-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q3-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1",
+          "q2",
+          "q3"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

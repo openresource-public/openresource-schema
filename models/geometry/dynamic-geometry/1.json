@@ -1,0 +1,1963 @@
+{
+  "ref": "geometry/dynamic-geometry@1",
+  "family": "geometry",
+  "name": "dynamic-geometry",
+  "version": 1,
+  "title": "Dynamic geometry",
+  "responseModes": [
+    "goal-seek",
+    "place-point"
+  ],
+  "interface": {
+    "type": "object",
+    "additionalProperties": false,
+    "$defs": {
+      "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}(_[0-9]{1,2})?'{0,2}$"
+      },
+      "color": {
+        "type": "string",
+        "enum": [
+          "black",
+          "blue",
+          "red",
+          "green",
+          "purple",
+          "orange",
+          "grey"
+        ]
+      },
+      "hidden": {
+        "type": "boolean"
+      }
+    },
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 60
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "grey",
+          "white",
+          "chalkboard",
+          "terminal",
+          "grey-bold",
+          "white-bold",
+          "chalkboard-bold",
+          "terminal-bold"
+        ]
+      },
+      "editable": {
+        "oneOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "data"
+            ]
+          }
+        ]
+      },
+      "tools": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "point",
+            "intersect",
+            "midpoint",
+            "segment",
+            "segment-length",
+            "line",
+            "ray",
+            "polygon",
+            "perpendicular",
+            "parallel",
+            "bisector",
+            "angle-bisector",
+            "tangent",
+            "locus",
+            "circle",
+            "compass",
+            "circle-through",
+            "semicircle",
+            "arc",
+            "sector",
+            "length",
+            "angle",
+            "angle-size",
+            "area",
+            "slider",
+            "reflect",
+            "rotate",
+            "translate",
+            "enlarge"
+          ]
+        },
+        "maxItems": 29
+      },
+      "view": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "y": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "settings": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "grid": {
+            "type": "boolean"
+          },
+          "axes": {
+            "type": "boolean"
+          },
+          "snap": {
+            "type": "boolean"
+          },
+          "labels": {
+            "type": "boolean"
+          },
+          "decimals": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          }
+        }
+      },
+      "objects": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "at"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "point"
+                  ]
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "on": {
+                  "type": "string"
+                },
+                "fixed": {
+                  "type": "boolean"
+                },
+                "animate": {
+                  "type": "boolean"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "of"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "intersection"
+                  ]
+                },
+                "of": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "near": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "of"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "midpoint"
+                  ]
+                },
+                "of": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "maxItems": 2
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "through"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "segment",
+                    "line",
+                    "ray"
+                  ]
+                },
+                "through": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "through"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "polygon"
+                  ]
+                },
+                "through": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 3,
+                  "maxItems": 12
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "centre"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "circle"
+                  ]
+                },
+                "centre": {
+                  "type": "string"
+                },
+                "through": {
+                  "type": "string"
+                },
+                "radius": {
+                  "oneOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "radiusOf": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "maxItems": 2
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "through"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "circle-through"
+                  ]
+                },
+                "through": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "through"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "semicircle"
+                  ]
+                },
+                "through": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "centre",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "arc",
+                    "sector"
+                  ]
+                },
+                "centre": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "through",
+                "to"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "perpendicular",
+                    "parallel"
+                  ]
+                },
+                "through": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "of"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "bisector"
+                  ]
+                },
+                "of": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "maxItems": 2
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "of"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "angle-bisector"
+                  ]
+                },
+                "of": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "tangent"
+                  ]
+                },
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "near": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "of"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "locus"
+                  ]
+                },
+                "of": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "of"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "reflect",
+                    "rotate",
+                    "translate",
+                    "enlarge"
+                  ]
+                },
+                "of": {
+                  "type": "string"
+                },
+                "in": {
+                  "type": "string"
+                },
+                "about": {
+                  "type": "string"
+                },
+                "angle": {
+                  "oneOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "factor": {
+                  "oneOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "of"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "length"
+                  ]
+                },
+                "of": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "maxItems": 2
+                },
+                "occlude": {
+                  "type": "boolean"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "of"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "angle"
+                  ]
+                },
+                "of": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "reflex": {
+                  "type": "boolean"
+                },
+                "occlude": {
+                  "type": "boolean"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "of"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "area"
+                  ]
+                },
+                "of": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "maxItems": 1
+                },
+                "occlude": {
+                  "type": "boolean"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "value",
+                "min",
+                "max"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "color": {
+                  "$ref": "#/$defs/color"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed"
+                  ]
+                },
+                "hidden": {
+                  "$ref": "#/$defs/hidden"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "boolean"
+                },
+                "trace": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "slider"
+                  ]
+                },
+                "value": {
+                  "type": "number"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "step": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      "show": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "list": {
+            "type": "boolean"
+          },
+          "window": {
+            "type": "boolean"
+          }
+        }
+      },
+      "markGoal": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "measures": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "of"
+              ],
+              "properties": {
+                "of": {
+                  "type": "string"
+                },
+                "equals": {
+                  "type": "number"
+                },
+                "equalsMeasure": {
+                  "type": "string"
+                },
+                "tolerance": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          },
+          "through": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "avoid": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "object": {
+            "type": "string"
+          },
+          "tolerance": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "markPoint": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "of"
+        ],
+        "properties": {
+          "of": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 2
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "point",
+              "intersection",
+              "midpoint",
+              "centre"
+            ]
+          },
+          "tolerance": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "params": {
+        "title": "Angle in a semicircle",
+        "editable": "data",
+        "view": {
+          "x": [
+            -6,
+            6
+          ]
+        },
+        "objects": [
+          {
+            "id": "O",
+            "type": "point",
+            "at": [
+              0,
+              0
+            ],
+            "fixed": true,
+            "color": "black"
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "at": [
+              -4,
+              0
+            ]
+          },
+          {
+            "id": "c",
+            "type": "circle",
+            "centre": "O",
+            "through": "A"
+          },
+          {
+            "id": "d",
+            "type": "line",
+            "through": [
+              "A",
+              "O"
+            ],
+            "hidden": true
+          },
+          {
+            "id": "B",
+            "type": "intersection",
+            "of": [
+              "c",
+              "d"
+            ],
+            "near": [
+              4,
+              0
+            ]
+          },
+          {
+            "id": "AB",
+            "type": "segment",
+            "through": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "C",
+            "type": "point",
+            "on": "c",
+            "at": [
+              1.5,
+              3.7
+            ]
+          },
+          {
+            "id": "AC",
+            "type": "segment",
+            "through": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "BC",
+            "type": "segment",
+            "through": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "acb",
+            "type": "angle",
+            "of": [
+              "A",
+              "C",
+              "B"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Construction",
+        "view": {
+          "x": [
+            -1,
+            11
+          ]
+        },
+        "objects": []
+      }
+    },
+    {
+      "params": {
+        "theme": "white",
+        "view": {
+          "x": [
+            -1,
+            9
+          ]
+        },
+        "objects": [
+          {
+            "id": "A",
+            "type": "point",
+            "at": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "at": [
+              8,
+              2
+            ]
+          },
+          {
+            "id": "f",
+            "type": "line",
+            "through": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "C",
+            "type": "point",
+            "at": [
+              3,
+              5
+            ]
+          },
+          {
+            "id": "p",
+            "type": "perpendicular",
+            "through": "C",
+            "to": "f",
+            "color": "red"
+          },
+          {
+            "id": "F",
+            "type": "intersection",
+            "of": [
+              "f",
+              "p"
+            ],
+            "color": "red",
+            "label": "foot"
+          },
+          {
+            "id": "cf",
+            "type": "length",
+            "of": [
+              "C",
+              "F"
+            ]
+          },
+          {
+            "id": "cfb",
+            "type": "angle",
+            "of": [
+              "C",
+              "F",
+              "B"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "theme": "chalkboard",
+        "editable": "data",
+        "view": {
+          "x": [
+            -1,
+            9
+          ]
+        },
+        "objects": [
+          {
+            "id": "A",
+            "type": "point",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "at": [
+              7,
+              0
+            ]
+          },
+          {
+            "id": "C",
+            "type": "point",
+            "at": [
+              2,
+              4
+            ]
+          },
+          {
+            "id": "a",
+            "type": "segment",
+            "through": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "b",
+            "type": "segment",
+            "through": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "c",
+            "type": "segment",
+            "through": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "angle-a",
+            "type": "angle",
+            "of": [
+              "C",
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "angle-b",
+            "type": "angle",
+            "of": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "angle-c",
+            "type": "angle",
+            "of": [
+              "B",
+              "C",
+              "A"
+            ],
+            "occlude": true
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "editable": "data",
+        "view": {
+          "x": [
+            -1,
+            9
+          ]
+        },
+        "objects": [
+          {
+            "id": "A",
+            "type": "point",
+            "at": [
+              0,
+              0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "at": [
+              8,
+              0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "C",
+            "type": "point",
+            "at": [
+              6,
+              5
+            ]
+          },
+          {
+            "id": "AC",
+            "type": "segment",
+            "through": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "BC",
+            "type": "segment",
+            "through": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "AB",
+            "type": "segment",
+            "through": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "angle-c",
+            "type": "angle",
+            "of": [
+              "A",
+              "C",
+              "B"
+            ]
+          }
+        ],
+        "markGoal": {
+          "measures": [
+            {
+              "of": "angle-c",
+              "equals": 90
+            }
+          ]
+        }
+      }
+    },
+    {
+      "params": {
+        "title": "Circumcircle",
+        "view": {
+          "x": [
+            -2,
+            10
+          ]
+        },
+        "objects": [
+          {
+            "id": "A",
+            "type": "point",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "at": [
+              8,
+              1
+            ]
+          },
+          {
+            "id": "C",
+            "type": "point",
+            "at": [
+              3,
+              6
+            ]
+          },
+          {
+            "id": "AB",
+            "type": "segment",
+            "through": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "BC",
+            "type": "segment",
+            "through": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "CA",
+            "type": "segment",
+            "through": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "M",
+            "type": "midpoint",
+            "of": [
+              "AB"
+            ],
+            "color": "grey"
+          },
+          {
+            "id": "N",
+            "type": "midpoint",
+            "of": [
+              "BC"
+            ],
+            "color": "grey"
+          },
+          {
+            "id": "f",
+            "type": "perpendicular",
+            "through": "M",
+            "to": "AB",
+            "style": "dashed",
+            "color": "grey"
+          },
+          {
+            "id": "g",
+            "type": "perpendicular",
+            "through": "N",
+            "to": "BC",
+            "style": "dashed",
+            "color": "grey"
+          },
+          {
+            "id": "O",
+            "type": "intersection",
+            "of": [
+              "f",
+              "g"
+            ],
+            "color": "red"
+          },
+          {
+            "id": "k",
+            "type": "circle",
+            "centre": "O",
+            "through": "A",
+            "color": "red"
+          },
+          {
+            "id": "oa",
+            "type": "length",
+            "of": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "ob",
+            "type": "length",
+            "of": [
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "oc",
+            "type": "length",
+            "of": [
+              "O",
+              "C"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Enlargement",
+        "editable": "data",
+        "view": {
+          "x": [
+            -7,
+            10
+          ],
+          "y": [
+            -5,
+            7
+          ]
+        },
+        "objects": [
+          {
+            "id": "k",
+            "type": "slider",
+            "value": 2,
+            "min": -2,
+            "max": 3,
+            "step": 0.5
+          },
+          {
+            "id": "O",
+            "type": "point",
+            "at": [
+              0,
+              0
+            ],
+            "fixed": true,
+            "color": "black"
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "at": [
+              1,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "at": [
+              3,
+              1
+            ]
+          },
+          {
+            "id": "C",
+            "type": "point",
+            "at": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "tri",
+            "type": "polygon",
+            "through": [
+              "A",
+              "B",
+              "C"
+            ],
+            "color": "blue"
+          },
+          {
+            "id": "tri'",
+            "type": "enlarge",
+            "of": "tri",
+            "about": "O",
+            "factor": "k",
+            "color": "red"
+          }
+        ]
+      }
+    }
+  ]
+}

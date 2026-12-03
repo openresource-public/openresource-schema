@@ -1,0 +1,173 @@
+{
+  "reason": "a gaps tile whose cloze is rich text: maths as math nodes around two placed blanks, a bold word, and a word bank",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "A rectangle is 3 cm by 4 cm."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "area"
+                  },
+                  {
+                    "id": "x"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Area",
+                          "marks": [
+                            {
+                              "type": "bold"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "area"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " "
+                        },
+                        {
+                          "type": "math",
+                          "attrs": {
+                            "latex": "\\text{cm}^2"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "math",
+                          "attrs": {
+                            "latex": "x ="
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "x"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "wordBank": [
+                  {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "12"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "math",
+                            "attrs": {
+                              "latex": "\\pi"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "area": "12",
+                  "x": "4"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "assessment",
+        "heading": "Questions",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ]
+  }
+}

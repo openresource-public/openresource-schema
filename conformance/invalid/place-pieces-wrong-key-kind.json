@@ -1,0 +1,243 @@
+{
+  "clause": "blocks/tiles.md, response modes: the kind of key follows the gesture, so placing algebra tiles takes { derived: true }",
+  "reason": "the algebra tiles are keyed with an authored map of tiles to gaps, but the figure holds its own truth: a gesture that places the model's own pieces takes { derived: true }",
+  "schemaDetectable": false,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "explanation": [
+          "q1-sol"
+        ],
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Use zero pairs to complete the diagram."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "math",
+                        "attrs": {
+                          "latex": "x^2 + 2x - 3",
+                          "display": false
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-fig",
+              "model": {
+                "ref": "algebra/algebra-tiles@1",
+                "params": {
+                  "mode": "rectangle",
+                  "tileStyle": "classroom",
+                  "mat": "axes",
+                  "factors": {
+                    "top": [
+                      {
+                        "coeff": 1,
+                        "x": true
+                      },
+                      {
+                        "coeff": 3
+                      }
+                    ],
+                    "side": [
+                      {
+                        "coeff": 1,
+                        "x": true
+                      },
+                      {
+                        "coeff": -1
+                      }
+                    ]
+                  },
+                  "show": {
+                    "collected": false,
+                    "factorLabels": false
+                  },
+                  "occlude": "factors",
+                  "regions": [
+                    {
+                      "top": 1,
+                      "side": 0,
+                      "show": 2
+                    },
+                    {
+                      "top": 0,
+                      "side": 1,
+                      "show": 0
+                    }
+                  ]
+                },
+                "altText": "A product mat: the x-squared tile, two x tiles beside it and three −1 tiles below them; one x tile and the −x tile missing."
+              },
+              "responseMode": "place-pieces",
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "1,0:0,2": "x",
+                  "0,1:0,0": "-x"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 2,
+                "w": 4,
+                "h": 1
+              },
+              "q1-fig": {
+                "col": 5,
+                "row": 2,
+                "w": 8,
+                "h": 5
+              }
+            }
+          }
+        }
+      },
+      "q1-sol": {
+        "id": "q1-sol",
+        "type": "tiles",
+        "heading": "Worked solution",
+        "content": {
+          "tiles": [
+            {
+              "id": "sol-fig",
+              "model": {
+                "ref": "algebra/algebra-tiles@1",
+                "params": {
+                  "mode": "rectangle",
+                  "tileStyle": "classroom",
+                  "mat": "axes",
+                  "factors": {
+                    "top": [
+                      {
+                        "coeff": 1,
+                        "x": true
+                      },
+                      {
+                        "coeff": 3
+                      }
+                    ],
+                    "side": [
+                      {
+                        "coeff": 1,
+                        "x": true
+                      },
+                      {
+                        "coeff": -1
+                      }
+                    ]
+                  },
+                  "show": {
+                    "collected": false,
+                    "factorLabels": false
+                  }
+                },
+                "altText": "The product mat completed with a zero pair: three x tiles beside the x-squared tile, one −x tile below it and three −1 tiles."
+              }
+            },
+            {
+              "id": "sol-t",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "math",
+                        "attrs": {
+                          "latex": "(x + 3)(x - 1)",
+                          "display": false
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "sol-fig": {
+                "col": 1,
+                "row": 1,
+                "w": 8,
+                "h": 6
+              },
+              "sol-t": {
+                "col": 9,
+                "row": 1,
+                "w": 4,
+                "h": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Check",
+        "sequence": [
+          "q1",
+          "q1-sol"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

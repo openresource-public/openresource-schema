@@ -1,0 +1,2213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.14.0/tiles-content.schema.json",
+  "title": "block content",
+  "description": "The `content` object of a block (`type: 'tiles'`, the fixed discriminator): an optional stem, a list of tiles, the layout that arranges them, and an optional beat timeline. Generated from the runtime validator — regenerate rather than edit. Prose documentation: blocks/tiles.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "stem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/richTextDoc"
+        }
+      },
+      "description": "An optional line of text above the grid that frames the block, such as the stem of a question. Figures belong in tiles, not here."
+    },
+    "tiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "An id unique within the block. Beats and dialogue turns refer to a tile by it."
+          },
+          "part": {
+            "type": "string",
+            "description": "Groups tiles into the lettered or numbered parts of a question. The tag is the label, in the numbering the source prints: a lowercase letter or roman numeral, a number from 1 to 99, or a capital letter. A question's parts use one of those schemes throughout. Surfaces render the part label from this field, so the tile text does not repeat it. A part's tiles are contiguous in the list."
+          },
+          "speaker": {
+            "type": "string",
+            "description": "The id of a speaker in a dialogue tile of this block. The tile is shown as that speaker's, with their avatar beside it and no speech bubble."
+          },
+          "marking": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "mode": {
+                    "const": "auto"
+                  },
+                  "correctAnswer": {},
+                  "match": {
+                    "type": "string",
+                    "enum": [
+                      "exact",
+                      "set",
+                      "range",
+                      "tolerance",
+                      "latex",
+                      "value"
+                    ]
+                  },
+                  "intent": {
+                    "type": "string",
+                    "enum": [
+                      "equivalent",
+                      "same-form"
+                    ],
+                    "description": "For LaTeX keys only: \"equivalent\" accepts any algebraically equal form; \"same-form\" compares the written form."
+                  },
+                  "tolerance": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "marks": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "groups": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "blanks": {
+                          "type": "array",
+                          "minItems": 2,
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "pairs": {
+                          "type": "array",
+                          "minItems": 2,
+                          "items": {
+                            "type": "array",
+                            "minItems": 2,
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "anyOrder": {
+                          "type": "boolean"
+                        },
+                        "distinct": {
+                          "type": "boolean"
+                        },
+                        "sum": {
+                          "type": "number"
+                        },
+                        "anyOrderWithin": {
+                          "type": "boolean"
+                        },
+                        "oneOf": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "array",
+                            "minItems": 2,
+                            "items": {
+                              "type": "array",
+                              "minItems": 1,
+                              "items": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            }
+                          }
+                        },
+                        "relations": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "description": "Constraints across several typed answers. A group of blanks with anyOrder is marked by one-to-one assignment, so either order is accepted; distinct requires the entries to differ; sum requires them to total the given number. A group of pairs lists ordered tuples of blank ids and is marked tuple by tuple; with anyOrderWithin the entries of each tuple may also go in any order among its own blanks, as the three angles of a triangle, one blank each. A group of blanks may instead carry oneOf, rows of accepted words with one list per blank: the blanks must match one row together, as a way to split a population and one of its groups; each blank is marked on its own, a leading \"the\", \"a\" or \"by\" and a plural s are forgiven, and the keys of the blanks are the answer shown. A group of blanks or of pairs may carry relations, equations over its blanks written {id}, each true exactly with the values the pupil gives, as ({b1}+{b2})={b3} or {r1}{t1}=100; sum is the relation {b1}+{b2}=n. A related blank is read once, as typed or without the unit the template prints after it, and its own key is marked on that reading. A group carries blanks or pairs, not both."
+                  },
+                  "ties": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "description": "For an ordering only: items that may go in any order among themselves, such as two events on the same day. Each tie lists item ids next to each other in the key; their slots accept any of them, and every other slot is marked exactly. The key stays one sequence, the order every surface shows as the answer."
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "mode": {
+                    "const": "rubric"
+                  },
+                  "scheme": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "type": {
+                            "const": "criteria"
+                          },
+                          "criteria": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "description": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
+                                "marks": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "description",
+                                "marks"
+                              ]
+                            },
+                            "minItems": 1
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "criteria"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "type": {
+                            "const": "levels"
+                          },
+                          "levels": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "range": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "minItems": 2,
+                                  "maxItems": 2
+                                },
+                                "descriptor": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "object"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "range",
+                                "descriptor"
+                              ]
+                            },
+                            "minItems": 1
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "levels"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "type": {
+                            "const": "method-accuracy"
+                          },
+                          "marks": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "method",
+                                    "accuracy"
+                                  ]
+                                },
+                                "description": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
+                                "marks": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "answer": {},
+                                "tolerance": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "description",
+                                "marks"
+                              ]
+                            },
+                            "minItems": 1
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "marks"
+                        ]
+                      }
+                    ]
+                  },
+                  "marks": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "mode",
+                  "scheme",
+                  "marks"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "mode": {
+                    "const": "none"
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              }
+            ],
+            "description": "How the tile is scored. Mode \"auto\" carries a machine-checked key and sits on an options, matching, ordering, gaps, table or model tile. Mode \"rubric\" carries a scheme a person marks against and sits on a text or working tile that states the task. Mode \"none\" is unmarked. A marked tile's block declares role \"question\" or \"worked-example\". Answers are stored against the block id and tile id."
+          },
+          "response": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "free-text",
+                  "working"
+                ],
+                "description": "What the pupil does in the space: \"free-text\" is prose, \"working\" is working out. What the space is drawn on is set by paper."
+              },
+              "lines": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60,
+                "description": "The size of the space in lines, from 1 to 60: a few for a short calculation, about 8 for a paragraph, 25 or more for an essay. When omitted, two lines per mark, between 4 and 12; 4 on a tile with no marks. It is the height whatever the paper."
+              },
+              "paper": {
+                "type": "string",
+                "enum": [
+                  "lines",
+                  "blank",
+                  "squares",
+                  "dots",
+                  "isometric",
+                  "handwriting"
+                ],
+                "description": "What the space is drawn on in print. \"lines\", the default, is ruled lines. \"blank\" is empty space for working, a sketch or a diagram. \"squares\" is squared paper. \"dots\" is a square grid of dots. \"isometric\" is a triangular grid for 3D drawing. \"handwriting\" is guide rows for handwriting practice, a dashed midline between two solid lines, one row to every two lines of height. Graph paper is not a paper: use a blank graphing model."
+              },
+              "grid": {
+                "type": "integer",
+                "enum": [
+                  5,
+                  10
+                ],
+                "description": "For squares, dots and isometric paper: the spacing in millimetres, 5 or 10. 5 when omitted."
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "description": "The space the pupil gets on paper. On a text or working tile that states the task, rubric-marked or carrying no marking, it is the answer space: an input on the web, ruled space after the task in print and in Word export. On a tile the pupil answers on (options, matching, ordering, gaps, table or model) it is room to work the answer out: ruled space set before the tile in print and in Word export, while on the web the tile keeps its own input. A block whose tile carries one declares a role. Nothing marks what is written here by machine."
+          },
+          "responseMode": {
+            "type": "string",
+            "enum": [
+              "place-point",
+              "select-point",
+              "select-region",
+              "run-value",
+              "run-sheet",
+              "run-query",
+              "run-statement",
+              "run-program",
+              "run-figure",
+              "fill-derived",
+              "place-derived",
+              "construct",
+              "place-line",
+              "show-inequality",
+              "mark-cross",
+              "plot-curve",
+              "draw-histogram",
+              "draw-journey",
+              "shade-region",
+              "construct-region",
+              "line-of-best-fit",
+              "read-off",
+              "transform-curve",
+              "sketch-curve",
+              "draw-tangent",
+              "run-graph",
+              "goal-seek",
+              "place-pieces"
+            ],
+            "description": "For a marked model tile: how the answer is given on the figure. Each mode names an interaction and what the key is. place-point: a point is placed; the key is coordinates. select-point: a drawn point is chosen; the key is its label. select-region: an area is chosen; the key is a set of region ids. run-value: the model reports a computed value; the key is a value. run-sheet, run-program, run-query and run-figure: the model runs what was written and marks the result; the key is derived from the model's parameters. fill-derived, place-derived and construct: hidden values are typed, placed or shaped and checked against what the model derives from its own data. place-line, show-inequality, mark-cross, plot-curve, transform-curve, sketch-curve, draw-histogram and draw-tangent: a line, interval, cross, curve, bar or tangent is drawn or moved into place and checked against the target named in the model's parameters. For every derived mode the key is { derived: true } and the model's parameters carry the target. place-pieces: pieces are put from a tray onto named spots on the figure; the model names its gesture, and the gesture fixes the key: copies of a shape and algebra tiles are checked against the figure ({ derived: true }), labels are keyed by target. Nothing may be left loose on the figure. The model must list the mode among those it supports."
+          },
+          "tokens": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 26,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12
+            },
+            "description": "For a place-pieces tile whose model labels regions: the labels the pupil places on the figure, one of each. The key maps each target to the label, or labels, it takes."
+          },
+          "text": {
+            "$ref": "#/$defs/richTextDoc",
+            "description": "Prose: paragraphs and lists as a rich-text document."
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "An id unique within the tile. Marks and beat ops name the note by it."
+                },
+                "text": {
+                  "$ref": "#/$defs/richTextDoc",
+                  "description": "The note, as a rich-text document."
+                }
+              },
+              "required": [
+                "id",
+                "text"
+              ]
+            },
+            "description": "For a text tile: notes on its own words, making an annotated passage. Each note is named by at least one highlight or underline mark in text, through the annotation attribute of the mark, and every note a mark names is listed here. Surfaces list the notes beside the passage, numbered in reading order of the words they are about."
+          },
+          "working": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Stepped written mathematics: equation chains, elimination, proofs with reasons, the balance method. Lines are aligned on their relation automatically from plain equations. Annotations are optional and used sparingly.",
+            "properties": {
+              "lhsAlign": {
+                "enum": [
+                  "right",
+                  "left"
+                ],
+                "description": "How the left-hand side of each line is aligned. \"right\" (the default) suits equation chains; \"left\" suits balance-method layouts."
+              },
+              "align": {
+                "type": "boolean",
+                "description": "Whether the working aligns its lines on their relation. Default true. false sets every line whole, left-aligned: one switch for the working instead of align:false on each line."
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "statement": {
+                      "$ref": "#/$defs/richTextDoc",
+                      "description": "The line: one paragraph of text and mathematics. A mathematical line is usually a single math node."
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "A short lead-in in the gutter, for equation references and operation notes. Parenthesised integers such as \"(1)\" render as circled references; notes such as \"×100\" render as written."
+                    },
+                    "note": {
+                      "$ref": "#/$defs/richTextDoc",
+                      "description": "A reason shown in a right-hand column, smaller and muted; it may contain mathematics."
+                    },
+                    "rule": {
+                      "enum": [
+                        "above",
+                        "below"
+                      ],
+                      "description": "A thick rule: \"above\" sits on a result line, as in column addition; \"below\" underlines the line."
+                    },
+                    "align": {
+                      "type": "boolean",
+                      "description": "Whether the line joins the relation alignment. Default true; false for prose lines and full-width givens. A line holding a list (two relations with a comma or a quad between them) never aligns."
+                    },
+                    "alignAt": {
+                      "type": "integer",
+                      "description": "A manual alignment point, as a character offset into the statement, for the rare case where the derived alignment is wrong."
+                    },
+                    "arcs": {
+                      "type": "array",
+                      "description": "Arcs linking terms in the statement, as in an expansion. Each arc joins two term marks authored in the statement's LaTeX.",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "from": {
+                            "type": "string",
+                            "description": "The mark id of the first term."
+                          },
+                          "to": {
+                            "type": "string",
+                            "description": "The mark id of the second term."
+                          },
+                          "side": {
+                            "enum": [
+                              "above",
+                              "below"
+                            ],
+                            "description": "Whether the arc bows above or below the terms. Default above."
+                          }
+                        },
+                        "required": [
+                          "from",
+                          "to"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "statement"
+                  ]
+                }
+              },
+              "result": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Answer lines: one LaTeX string per line, each shown centred on a dotted answer line beneath the working, revealed last.",
+                "properties": {
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "lines"
+                ]
+              }
+            },
+            "required": [
+              "lines"
+            ]
+          },
+          "image": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "src": {
+                "type": "string"
+              },
+              "srcRect": {
+                "type": "object"
+              },
+              "altText": {
+                "type": "string"
+              },
+              "search": {
+                "type": "string"
+              },
+              "rotation": {
+                "type": "number"
+              },
+              "caption": {
+                "$ref": "#/$defs/richTextDoc"
+              },
+              "attribution": {
+                "$ref": "#/$defs/richTextDoc"
+              },
+              "orientation": {
+                "type": "string",
+                "enum": [
+                  "landscape",
+                  "portrait"
+                ]
+              },
+              "width": {
+                "type": "number"
+              },
+              "slideWidth": {
+                "type": "number"
+              }
+            }
+          },
+          "model": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ref": {
+                "type": "string",
+                "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                "description": "The pinned model reference, family/name@version, such as \"graphing/coordinate-grid@4\". Open Resource also resolves a \"user:<id>\" reference to a model published from its workshop; such references are not part of the public library."
+              },
+              "params": {
+                "type": "object",
+                "description": "The model's parameters, valid against the parameter schema of the version pinned by ref (models/<family>/<name>/<version>.json)."
+              },
+              "altText": {
+                "type": "string",
+                "description": "A description of what the rendered figure shows, written from the parameters. It is the accessibility text, the text that search sees, and what is shown if the figure cannot render."
+              },
+              "caption": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "An optional caption as a rich-text document, shown as a small line beneath the figure."
+              },
+              "width": {
+                "type": "number"
+              },
+              "slideWidth": {
+                "type": "number"
+              },
+              "steps": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                      "description": "The stage's name in kebab case. Stage markers in a text document refer to a step by this id; beat ops refer to it by its zero-based index."
+                    },
+                    "ref": {
+                      "type": "string",
+                      "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                      "description": "Optionally, a different model for this stage, pinned like the slot's ref. When omitted the stage uses the slot's model."
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "The complete parameter set for this stage, not a patch, valid against the stage's model."
+                    },
+                    "altText": {
+                      "type": "string",
+                      "description": "An optional accessibility text for this stage. When omitted the slot's altText applies."
+                    },
+                    "revealAt": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "For a figure on a question: the answer-reveal beat, counting from 1, at which this stage becomes active. Between pegged beats the figure holds. When no step carries revealAt, the figure completes on the final reveal."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "params"
+                  ]
+                },
+                "description": "An optional staged progression of the figure: each entry is a complete parameter set reached in order after the base params, on the same model unless the step names its own ref. On a model tile a beat op of type \"stage\" advances to a step; in a staged text document, stage markers between top-level nodes advance it in step with the prose; on a question, steps advance with the answer reveal, each pegged to a beat by revealAt or, when none is pegged, completing on the final reveal."
+              }
+            },
+            "required": [
+              "ref",
+              "params",
+              "altText"
+            ],
+            "description": "A computed figure from the model library, in the position an image would take. It is generated from params rather than bound to an asset."
+          },
+          "video": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "The video's URL: a YouTube or Vimeo link, a direct video file, or a video uploaded to Open Resource. The renderer chooses the player from the URL."
+              },
+              "altText": {
+                "type": "string",
+                "description": "A description of what the video shows or teaches. It is the accessibility text, the text that search sees, and what is shown where a video cannot play, as in print."
+              },
+              "title": {
+                "type": "string",
+                "description": "An optional short title shown above the player."
+              },
+              "caption": {
+                "$ref": "#/$defs/richTextDoc",
+                "description": "An optional caption as a rich-text document, shown beneath the video, such as a source credit."
+              },
+              "width": {
+                "type": "number"
+              },
+              "slideWidth": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "url",
+              "altText"
+            ],
+            "description": "An embedded video from a URL, in the position an image would take."
+          },
+          "dialogue": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "speakers": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "avatar": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "src": {
+                          "type": "string"
+                        },
+                        "srcRect": {
+                          "type": "object"
+                        },
+                        "altText": {
+                          "type": "string"
+                        },
+                        "search": {
+                          "type": "string"
+                        },
+                        "rotation": {
+                          "type": "number"
+                        },
+                        "caption": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "attribution": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "orientation": {
+                          "type": "string",
+                          "enum": [
+                            "landscape",
+                            "portrait"
+                          ]
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "slideWidth": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "turns": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "speaker": {
+                      "type": "string",
+                      "description": "The id of one of the tile's speakers."
+                    },
+                    "text": {
+                      "$ref": "#/$defs/richTextDoc"
+                    },
+                    "about": {
+                      "type": "string",
+                      "description": "Optionally, the id of another tile in the block this turn comments on; the bubble points at it."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "speaker"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "speakers",
+              "turns"
+            ],
+            "description": "Speech between named speakers, each shown with an avatar, as ordered turns with one bubble per turn."
+          },
+          "table": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rows": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "cells": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "An optional cell id, required on the gap cells of an auto-marked table so that the key can name them."
+                          },
+                          "text": {
+                            "$ref": "#/$defs/richTextDoc"
+                          },
+                          "image": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "src": {
+                                "type": "string"
+                              },
+                              "srcRect": {
+                                "type": "object"
+                              },
+                              "altText": {
+                                "type": "string"
+                              },
+                              "search": {
+                                "type": "string"
+                              },
+                              "rotation": {
+                                "type": "number"
+                              },
+                              "caption": {
+                                "$ref": "#/$defs/richTextDoc"
+                              },
+                              "attribution": {
+                                "$ref": "#/$defs/richTextDoc"
+                              },
+                              "orientation": {
+                                "type": "string",
+                                "enum": [
+                                  "landscape",
+                                  "portrait"
+                                ]
+                              },
+                              "width": {
+                                "type": "number"
+                              },
+                              "slideWidth": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "gap": {
+                            "type": "boolean",
+                            "description": "The cell's content is withheld. On a teaching surface a beat reveals it; on an auto-marked table the pupil types into it."
+                          },
+                          "choice": {
+                            "type": "string",
+                            "enum": [
+                              "tick-cross"
+                            ],
+                            "description": "A gap cell the pupil answers by choosing rather than typing; it needs gap and an id. tick-cross is a tick or a cross in each row, keyed true for a tick and false for a cross. On paper the cell is an empty box for the pupil to mark."
+                          },
+                          "input": {
+                            "type": "string",
+                            "enum": [
+                              "math"
+                            ],
+                            "description": "A gap cell the pupil answers in maths; it needs gap and an id. math gives the cell a math field on the web, and its key is LaTeX, an array of accepted LaTeX forms, or a multiples, point or number-template pattern key, as a math blank of a gaps tile. On paper the cell is an empty box; the reveal typesets the key."
+                          },
+                          "lines": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 60,
+                            "description": "For a cell the pupil writes in on paper: the least height of the cell in ruled lines, one line being about 8 mm, as response.lines sizes an answer space. Print and Word export give the row that height. Without it an empty cell is one line tall."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "cells"
+                  ]
+                }
+              },
+              "hasHeaderRow": {
+                "type": "boolean"
+              },
+              "hasHeaderCol": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "rows"
+            ],
+            "description": "A rectangular grid of cells, every row the same length, with optional header row and column. With marking on the tile, gap cells become typed-answer inputs."
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "single",
+                  "multi",
+                  "boolean"
+                ],
+                "description": "\"single\" has one correct option, \"multi\" several, and \"boolean\" is a fixed true-or-false pair with no authored options."
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "$ref": "#/$defs/richTextDoc"
+                    },
+                    "image": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "src": {
+                          "type": "string"
+                        },
+                        "srcRect": {
+                          "type": "object"
+                        },
+                        "altText": {
+                          "type": "string"
+                        },
+                        "search": {
+                          "type": "string"
+                        },
+                        "rotation": {
+                          "type": "number"
+                        },
+                        "caption": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "attribution": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "orientation": {
+                          "type": "string",
+                          "enum": [
+                            "landscape",
+                            "portrait"
+                          ]
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "slideWidth": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "primitive": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                          "description": "The pinned model reference, family/name@version, such as \"graphing/coordinate-grid@4\". Open Resource also resolves a \"user:<id>\" reference to a model published from its workshop; such references are not part of the public library."
+                        },
+                        "params": {
+                          "type": "object",
+                          "description": "The model's parameters, valid against the parameter schema of the version pinned by ref (models/<family>/<name>/<version>.json)."
+                        },
+                        "altText": {
+                          "type": "string",
+                          "description": "A description of what the rendered figure shows, written from the parameters. It is the accessibility text, the text that search sees, and what is shown if the figure cannot render."
+                        },
+                        "caption": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "description": "An optional caption as a rich-text document, shown as a small line beneath the figure."
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "slideWidth": {
+                          "type": "number"
+                        },
+                        "steps": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                                "description": "The stage's name in kebab case. Stage markers in a text document refer to a step by this id; beat ops refer to it by its zero-based index."
+                              },
+                              "ref": {
+                                "type": "string",
+                                "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                                "description": "Optionally, a different model for this stage, pinned like the slot's ref. When omitted the stage uses the slot's model."
+                              },
+                              "params": {
+                                "type": "object",
+                                "description": "The complete parameter set for this stage, not a patch, valid against the stage's model."
+                              },
+                              "altText": {
+                                "type": "string",
+                                "description": "An optional accessibility text for this stage. When omitted the slot's altText applies."
+                              },
+                              "revealAt": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "description": "For a figure on a question: the answer-reveal beat, counting from 1, at which this stage becomes active. Between pegged beats the figure holds. When no step carries revealAt, the figure completes on the final reveal."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "params"
+                            ]
+                          },
+                          "description": "An optional staged progression of the figure: each entry is a complete parameter set reached in order after the base params, on the same model unless the step names its own ref. On a model tile a beat op of type \"stage\" advances to a step; in a staged text document, stage markers between top-level nodes advance it in step with the prose; on a question, steps advance with the answer reveal, each pegged to a beat by revealAt or, when none is pegged, completing on the final reveal."
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "params",
+                        "altText"
+                      ],
+                      "description": "A computed figure from the model library, in the position an image would take. It is generated from params rather than bound to an asset."
+                    },
+                    "shapeCluster": {
+                      "type": "object"
+                    },
+                    "feedback": {
+                      "$ref": "#/$defs/richTextDoc",
+                      "description": "A note on the item: for a distractor, why it tempts and where it goes wrong; for the right answer, why it is right. It is the record of the item's reasoning and is never shown to the pupil; the worked solution a pupil reads is the block's explanation."
+                    },
+                    "misconceptionId": {
+                      "type": "string",
+                      "description": "The id of the misconception in the resource's registry that this distractor embodies. Never shown to the pupil."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "description": "The options. Omitted for the boolean variant."
+              },
+              "justification": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "options": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "correctWhen": {
+                          "type": "boolean",
+                          "description": "The truth value this justification is correct for."
+                        },
+                        "text": {
+                          "$ref": "#/$defs/richTextDoc"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "correctWhen"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "options"
+                ],
+                "description": "For the boolean variant: the secondary options that justify the answer."
+              }
+            },
+            "description": "A choice question. The key is one option id for \"single\", an array of ids for \"multi\", and a boolean for \"boolean\"."
+          },
+          "matching": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "pairs",
+                  "categorise"
+                ],
+                "description": "\"pairs\" matches one to one between equal columns; \"categorise\" matches many left items to each right item."
+              },
+              "leftColumn": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "$ref": "#/$defs/richTextDoc"
+                    },
+                    "image": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "src": {
+                          "type": "string"
+                        },
+                        "srcRect": {
+                          "type": "object"
+                        },
+                        "altText": {
+                          "type": "string"
+                        },
+                        "search": {
+                          "type": "string"
+                        },
+                        "rotation": {
+                          "type": "number"
+                        },
+                        "caption": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "attribution": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "orientation": {
+                          "type": "string",
+                          "enum": [
+                            "landscape",
+                            "portrait"
+                          ]
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "slideWidth": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "primitive": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                          "description": "The pinned model reference, family/name@version, such as \"graphing/coordinate-grid@4\". Open Resource also resolves a \"user:<id>\" reference to a model published from its workshop; such references are not part of the public library."
+                        },
+                        "params": {
+                          "type": "object",
+                          "description": "The model's parameters, valid against the parameter schema of the version pinned by ref (models/<family>/<name>/<version>.json)."
+                        },
+                        "altText": {
+                          "type": "string",
+                          "description": "A description of what the rendered figure shows, written from the parameters. It is the accessibility text, the text that search sees, and what is shown if the figure cannot render."
+                        },
+                        "caption": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "description": "An optional caption as a rich-text document, shown as a small line beneath the figure."
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "slideWidth": {
+                          "type": "number"
+                        },
+                        "steps": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                                "description": "The stage's name in kebab case. Stage markers in a text document refer to a step by this id; beat ops refer to it by its zero-based index."
+                              },
+                              "ref": {
+                                "type": "string",
+                                "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                                "description": "Optionally, a different model for this stage, pinned like the slot's ref. When omitted the stage uses the slot's model."
+                              },
+                              "params": {
+                                "type": "object",
+                                "description": "The complete parameter set for this stage, not a patch, valid against the stage's model."
+                              },
+                              "altText": {
+                                "type": "string",
+                                "description": "An optional accessibility text for this stage. When omitted the slot's altText applies."
+                              },
+                              "revealAt": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "description": "For a figure on a question: the answer-reveal beat, counting from 1, at which this stage becomes active. Between pegged beats the figure holds. When no step carries revealAt, the figure completes on the final reveal."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "params"
+                            ]
+                          },
+                          "description": "An optional staged progression of the figure: each entry is a complete parameter set reached in order after the base params, on the same model unless the step names its own ref. On a model tile a beat op of type \"stage\" advances to a step; in a staged text document, stage markers between top-level nodes advance it in step with the prose; on a question, steps advance with the answer reveal, each pegged to a beat by revealAt or, when none is pegged, completing on the final reveal."
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "params",
+                        "altText"
+                      ],
+                      "description": "A computed figure from the model library, in the position an image would take. It is generated from params rather than bound to an asset."
+                    },
+                    "shapeCluster": {
+                      "type": "object"
+                    },
+                    "feedback": {
+                      "$ref": "#/$defs/richTextDoc",
+                      "description": "A note on the item: for a distractor, why it tempts and where it goes wrong; for the right answer, why it is right. It is the record of the item's reasoning and is never shown to the pupil; the worked solution a pupil reads is the block's explanation."
+                    },
+                    "misconceptionId": {
+                      "type": "string",
+                      "description": "The id of the misconception in the resource's registry that this distractor embodies. Never shown to the pupil."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "rightColumn": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "$ref": "#/$defs/richTextDoc"
+                    },
+                    "image": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "src": {
+                          "type": "string"
+                        },
+                        "srcRect": {
+                          "type": "object"
+                        },
+                        "altText": {
+                          "type": "string"
+                        },
+                        "search": {
+                          "type": "string"
+                        },
+                        "rotation": {
+                          "type": "number"
+                        },
+                        "caption": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "attribution": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "orientation": {
+                          "type": "string",
+                          "enum": [
+                            "landscape",
+                            "portrait"
+                          ]
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "slideWidth": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "primitive": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                          "description": "The pinned model reference, family/name@version, such as \"graphing/coordinate-grid@4\". Open Resource also resolves a \"user:<id>\" reference to a model published from its workshop; such references are not part of the public library."
+                        },
+                        "params": {
+                          "type": "object",
+                          "description": "The model's parameters, valid against the parameter schema of the version pinned by ref (models/<family>/<name>/<version>.json)."
+                        },
+                        "altText": {
+                          "type": "string",
+                          "description": "A description of what the rendered figure shows, written from the parameters. It is the accessibility text, the text that search sees, and what is shown if the figure cannot render."
+                        },
+                        "caption": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "description": "An optional caption as a rich-text document, shown as a small line beneath the figure."
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "slideWidth": {
+                          "type": "number"
+                        },
+                        "steps": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                                "description": "The stage's name in kebab case. Stage markers in a text document refer to a step by this id; beat ops refer to it by its zero-based index."
+                              },
+                              "ref": {
+                                "type": "string",
+                                "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                                "description": "Optionally, a different model for this stage, pinned like the slot's ref. When omitted the stage uses the slot's model."
+                              },
+                              "params": {
+                                "type": "object",
+                                "description": "The complete parameter set for this stage, not a patch, valid against the stage's model."
+                              },
+                              "altText": {
+                                "type": "string",
+                                "description": "An optional accessibility text for this stage. When omitted the slot's altText applies."
+                              },
+                              "revealAt": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "description": "For a figure on a question: the answer-reveal beat, counting from 1, at which this stage becomes active. Between pegged beats the figure holds. When no step carries revealAt, the figure completes on the final reveal."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "params"
+                            ]
+                          },
+                          "description": "An optional staged progression of the figure: each entry is a complete parameter set reached in order after the base params, on the same model unless the step names its own ref. On a model tile a beat op of type \"stage\" advances to a step; in a staged text document, stage markers between top-level nodes advance it in step with the prose; on a question, steps advance with the answer reveal, each pegged to a beat by revealAt or, when none is pegged, completing on the final reveal."
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "params",
+                        "altText"
+                      ],
+                      "description": "A computed figure from the model library, in the position an image would take. It is generated from params rather than bound to an asset."
+                    },
+                    "shapeCluster": {
+                      "type": "object"
+                    },
+                    "feedback": {
+                      "$ref": "#/$defs/richTextDoc",
+                      "description": "A note on the item: for a distractor, why it tempts and where it goes wrong; for the right answer, why it is right. It is the record of the item's reasoning and is never shown to the pupil; the worked solution a pupil reads is the block's explanation."
+                    },
+                    "misconceptionId": {
+                      "type": "string",
+                      "description": "The id of the misconception in the resource's registry that this distractor embodies. Never shown to the pupil."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "given": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Items the source places for the pupil as a worked example: left item id to right item id. On a categorise tile (\"the first row has been done for you\") every surface shows each in its group; on a pairs tile (\"the first has been completed for you\") every surface shows each pair already made, and no other item may be keyed to its right item. They are fixed and never marked, so the key leaves them out."
+              },
+              "reuse": {
+                "type": "boolean",
+                "description": "Categorise only. An item can go in more than one group. The pupil can place each item in several groups, and the key maps an item that belongs in more than one to an array of right item ids."
+              }
+            },
+            "required": [
+              "leftColumn",
+              "rightColumn"
+            ],
+            "description": "A matching question. The key maps each left item id to a right item id."
+          },
+          "ordering": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "$ref": "#/$defs/richTextDoc"
+                    },
+                    "image": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "src": {
+                          "type": "string"
+                        },
+                        "srcRect": {
+                          "type": "object"
+                        },
+                        "altText": {
+                          "type": "string"
+                        },
+                        "search": {
+                          "type": "string"
+                        },
+                        "rotation": {
+                          "type": "number"
+                        },
+                        "caption": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "attribution": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "orientation": {
+                          "type": "string",
+                          "enum": [
+                            "landscape",
+                            "portrait"
+                          ]
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "slideWidth": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "primitive": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                          "description": "The pinned model reference, family/name@version, such as \"graphing/coordinate-grid@4\". Open Resource also resolves a \"user:<id>\" reference to a model published from its workshop; such references are not part of the public library."
+                        },
+                        "params": {
+                          "type": "object",
+                          "description": "The model's parameters, valid against the parameter schema of the version pinned by ref (models/<family>/<name>/<version>.json)."
+                        },
+                        "altText": {
+                          "type": "string",
+                          "description": "A description of what the rendered figure shows, written from the parameters. It is the accessibility text, the text that search sees, and what is shown if the figure cannot render."
+                        },
+                        "caption": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "description": "An optional caption as a rich-text document, shown as a small line beneath the figure."
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "slideWidth": {
+                          "type": "number"
+                        },
+                        "steps": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                                "description": "The stage's name in kebab case. Stage markers in a text document refer to a step by this id; beat ops refer to it by its zero-based index."
+                              },
+                              "ref": {
+                                "type": "string",
+                                "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                                "description": "Optionally, a different model for this stage, pinned like the slot's ref. When omitted the stage uses the slot's model."
+                              },
+                              "params": {
+                                "type": "object",
+                                "description": "The complete parameter set for this stage, not a patch, valid against the stage's model."
+                              },
+                              "altText": {
+                                "type": "string",
+                                "description": "An optional accessibility text for this stage. When omitted the slot's altText applies."
+                              },
+                              "revealAt": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "description": "For a figure on a question: the answer-reveal beat, counting from 1, at which this stage becomes active. Between pegged beats the figure holds. When no step carries revealAt, the figure completes on the final reveal."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "params"
+                            ]
+                          },
+                          "description": "An optional staged progression of the figure: each entry is a complete parameter set reached in order after the base params, on the same model unless the step names its own ref. On a model tile a beat op of type \"stage\" advances to a step; in a staged text document, stage markers between top-level nodes advance it in step with the prose; on a question, steps advance with the answer reveal, each pegged to a beat by revealAt or, when none is pegged, completing on the final reveal."
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "params",
+                        "altText"
+                      ],
+                      "description": "A computed figure from the model library, in the position an image would take. It is generated from params rather than bound to an asset."
+                    },
+                    "shapeCluster": {
+                      "type": "object"
+                    },
+                    "feedback": {
+                      "$ref": "#/$defs/richTextDoc",
+                      "description": "A note on the item: for a distractor, why it tempts and where it goes wrong; for the right answer, why it is right. It is the record of the item's reasoning and is never shown to the pupil; the worked solution a pupil reads is the block's explanation."
+                    },
+                    "misconceptionId": {
+                      "type": "string",
+                      "description": "The id of the misconception in the resource's registry that this distractor embodies. Never shown to the pupil."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "given": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Items the source places for the pupil as a worked example (\"the first one has been done for you\"): item id to its slot, counted from 0. Every surface shows them in that slot, fixed, and they are never marked, so the key leaves them out and orders the other items into the remaining slots in turn."
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "description": "An ordering question. The key is the item ids in the correct sequence, given items left out; the marking's ties name items that may go in any order among themselves. With marking mode \"none\" it is a ranking the pupil makes and nothing marks."
+          },
+          "gaps": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "blanks": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "input": {
+                      "type": "string",
+                      "enum": [
+                        "math"
+                      ],
+                      "description": "\"math\" makes the blank a mathematics field whose key is a set of LaTeX forms compared structurally, so that notational variants match and a different mathematical form does not. Omitted for a plain typed blank."
+                    },
+                    "intent": {
+                      "type": "string",
+                      "enum": [
+                        "equivalent",
+                        "same-form"
+                      ],
+                      "description": "For mathematics blanks: \"same-form\" (the default) assesses the written form, so an unsimplified or rearranged answer is wrong; \"equivalent\" accepts any algebraically equal answer."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "template": {
+                "$ref": "#/$defs/richTextDoc",
+                "description": "The cloze text as a rich-text document, with an inline node { \"type\": \"gap\", \"attrs\": { \"id\" } } where each blank sits. Every blank in blanks is placed exactly once, inside a paragraph. Mathematics around a blank is a math node, as in any other text."
+              },
+              "wordBank": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/richTextDoc",
+                  "description": "One candidate answer, as a rich-text document."
+                },
+                "description": "Candidate answers printed with the cloze, without saying which blank each fits."
+              }
+            },
+            "required": [
+              "blanks",
+              "template"
+            ],
+            "description": "A cloze: rich text with typed blanks. The key maps each blank id to a string, an array of accepted strings, a set key when one blank takes a collection, a precision key when the written precision is assessed, a multiples key ({ multiples, integer? }) when any non-zero multiple of a stated equation in that same form is right, or a point key ({ satisfies, vars?, exemplar }) when any point whose coordinates satisfy an equation is right. A blank whose answer is mathematical notation declares input \"math\" and its key is a set of LaTeX forms compared structurally. Text printed beside a blank, such as a unit or \"x =\", need not be typed again: an answer that repeats exactly that text is marked as the answer alone."
+          },
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "cols": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 6,
+                "description": "A fixed column count. When omitted the grid balances itself."
+              },
+              "numbered": {
+                "type": "boolean"
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "$ref": "#/$defs/richTextDoc"
+                    },
+                    "image": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "src": {
+                          "type": "string"
+                        },
+                        "srcRect": {
+                          "type": "object"
+                        },
+                        "altText": {
+                          "type": "string"
+                        },
+                        "search": {
+                          "type": "string"
+                        },
+                        "rotation": {
+                          "type": "number"
+                        },
+                        "caption": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "attribution": {
+                          "$ref": "#/$defs/richTextDoc"
+                        },
+                        "orientation": {
+                          "type": "string",
+                          "enum": [
+                            "landscape",
+                            "portrait"
+                          ]
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "slideWidth": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "primitive": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                          "description": "The pinned model reference, family/name@version, such as \"graphing/coordinate-grid@4\". Open Resource also resolves a \"user:<id>\" reference to a model published from its workshop; such references are not part of the public library."
+                        },
+                        "params": {
+                          "type": "object",
+                          "description": "The model's parameters, valid against the parameter schema of the version pinned by ref (models/<family>/<name>/<version>.json)."
+                        },
+                        "altText": {
+                          "type": "string",
+                          "description": "A description of what the rendered figure shows, written from the parameters. It is the accessibility text, the text that search sees, and what is shown if the figure cannot render."
+                        },
+                        "caption": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "description": "An optional caption as a rich-text document, shown as a small line beneath the figure."
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "slideWidth": {
+                          "type": "number"
+                        },
+                        "steps": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                                "description": "The stage's name in kebab case. Stage markers in a text document refer to a step by this id; beat ops refer to it by its zero-based index."
+                              },
+                              "ref": {
+                                "type": "string",
+                                "pattern": "^(?:([a-z0-9]+(?:-[a-z0-9]+)*)\\/([a-z0-9]+(?:-[a-z0-9]+)*)@(\\d+)|user:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))$",
+                                "description": "Optionally, a different model for this stage, pinned like the slot's ref. When omitted the stage uses the slot's model."
+                              },
+                              "params": {
+                                "type": "object",
+                                "description": "The complete parameter set for this stage, not a patch, valid against the stage's model."
+                              },
+                              "altText": {
+                                "type": "string",
+                                "description": "An optional accessibility text for this stage. When omitted the slot's altText applies."
+                              },
+                              "revealAt": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "description": "For a figure on a question: the answer-reveal beat, counting from 1, at which this stage becomes active. Between pegged beats the figure holds. When no step carries revealAt, the figure completes on the final reveal."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "params"
+                            ]
+                          },
+                          "description": "An optional staged progression of the figure: each entry is a complete parameter set reached in order after the base params, on the same model unless the step names its own ref. On a model tile a beat op of type \"stage\" advances to a step; in a staged text document, stage markers between top-level nodes advance it in step with the prose; on a question, steps advance with the answer reveal, each pegged to a beat by revealAt or, when none is pegged, completing on the final reveal."
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "params",
+                        "altText"
+                      ],
+                      "description": "A computed figure from the model library, in the position an image would take. It is generated from params rather than bound to an asset."
+                    },
+                    "shapeCluster": {
+                      "type": "object"
+                    },
+                    "icon": {
+                      "type": "string",
+                      "description": "An icon accent on the card, which may sit beside an image."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "description": "A uniform collection of cards, never marked. Beats can reveal one item at a time."
+          },
+          "glossary": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "term": {
+                      "$ref": "#/$defs/richTextDoc"
+                    },
+                    "definition": {
+                      "$ref": "#/$defs/richTextDoc"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "description": "A list of terms and definitions, never marked."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "description": "One tile. Exactly one payload slot is set, and that slot is the tile's kind: text, working, image, model, video, dialogue, table, options, matching, ordering, gaps, items or glossary. Options, matching, ordering, gaps and table tiles may carry marking; items and glossary never do.",
+        "oneOf": [
+          {
+            "required": [
+              "text"
+            ]
+          },
+          {
+            "required": [
+              "working"
+            ]
+          },
+          {
+            "required": [
+              "image"
+            ]
+          },
+          {
+            "required": [
+              "model"
+            ]
+          },
+          {
+            "required": [
+              "video"
+            ]
+          },
+          {
+            "required": [
+              "dialogue"
+            ]
+          },
+          {
+            "required": [
+              "table"
+            ]
+          },
+          {
+            "required": [
+              "options"
+            ]
+          },
+          {
+            "required": [
+              "matching"
+            ]
+          },
+          {
+            "required": [
+              "ordering"
+            ]
+          },
+          {
+            "required": [
+              "gaps"
+            ]
+          },
+          {
+            "required": [
+              "items"
+            ]
+          },
+          {
+            "required": [
+              "glossary"
+            ]
+          }
+        ]
+      }
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tile": {
+              "type": "string",
+              "description": "The id of the tile the op targets."
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "reveal",
+                "hide",
+                "stage"
+              ],
+              "default": "reveal",
+              "description": "\"reveal\" (the default) shows the target; \"hide\" removes it; \"stage\" advances a model to the step named by stage."
+            },
+            "turn": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For a dialogue tile: the zero-based turn. Omitted to target the whole tile."
+            },
+            "paragraph": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For a text tile: the zero-based paragraph. Omitted to target the whole tile."
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For a working tile: the zero-based statement line. A tile-level op with no line reveals the rest of the working, including the result."
+            },
+            "result": {
+              "type": "boolean",
+              "description": "For a working tile: reveals the result box on its own."
+            },
+            "stage": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For a model tile with op \"stage\": the zero-based index into the model's steps."
+            },
+            "tableRow": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For a table tile: the zero-based row of the target cell, with tableCol."
+            },
+            "tableCol": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For a table tile: the zero-based column of the target cell, with tableRow."
+            },
+            "item": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For an items tile: the zero-based item, so that cards reveal one at a time. Omitted to target the whole tile. Options, ordering and matching tiles reveal as one."
+            },
+            "annotation": {
+              "type": "string",
+              "minLength": 1,
+              "description": "For a text tile: the id of one of its annotations. The note starts hidden and appears on this beat; the marked words are shown throughout."
+            },
+            "answer": {
+              "type": "boolean",
+              "description": "Marks the op as revealing an answer rather than pacing the teaching. Such ops are withheld on pupil-facing surfaces: behind \"Show answer\" in quiz mode and in the answers section of a printed workbook. A block in a sequence with an answer-flagged op is a posed question and carries role \"question\"."
+            }
+          },
+          "required": [
+            "tile"
+          ]
+        }
+      },
+      "description": "The reveal timeline: an ordered list of beats, each a set of ops that happen together on one click. Anything an op targets starts hidden; everything else is visible from the start. Slides play the timeline; the web and print surfaces show it played through, with answer-flagged ops held back for the answers."
+    },
+    "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ids"
+      ],
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The registry entry ids to render. When projection is omitted the whole registry renders."
+        }
+      },
+      "description": "For a projection block (role objectives, glossary, assumed-knowledge, misconceptions or teacher-tips): an optional subset of the registry the block renders."
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "template": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*$",
+              "description": "The template's name, family/name, as in the template library: for example layout/pair or maths/read-the-figure."
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "arrangement": {
+              "type": "string",
+              "enum": [
+                "single",
+                "stack",
+                "pair",
+                "row",
+                "grid",
+                "over"
+              ],
+              "description": "The arrangement the template is built on: single, stack, pair, row, grid or over. It is what a reader draws when it does not know the template."
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "first": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Pair and over: how many tiles sit in the left column. Default 1."
+                },
+                "per": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Row: how many tiles stack in each column. Default 1."
+                },
+                "columns": {
+                  "type": "integer",
+                  "enum": [
+                    2,
+                    3
+                  ],
+                  "description": "Grid: how many columns across, 2 or 3."
+                },
+                "top": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Over: how many tiles sit full width on top. Default 1."
+                },
+                "below": {
+                  "type": "string",
+                  "enum": [
+                    "pair",
+                    "row"
+                  ],
+                  "description": "Over: what sits under the top, a pair or a row."
+                }
+              },
+              "description": "The arrangement's parameters, where it takes any."
+            }
+          },
+          "required": [
+            "id",
+            "version",
+            "arrangement"
+          ],
+          "description": "The layout template the tiles are drawn with. Tiles fill its slots in list order, which is the reading order on every surface, except that a two-slot pair template takes its slots either way round. A reader that does not know the template draws its arrangement."
+        },
+        "slide": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "col": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12,
+                "description": "The leftmost column, counting from 1 of 12."
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "The top band, counting from 1 of 6."
+              },
+              "w": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12,
+                "description": "The width in columns. Spans of 3, 4, 6 and 12 are a quarter, a third, a half and the full width."
+              },
+              "h": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6,
+                "description": "The height in bands, at most 6, so that the block fits one slide."
+              }
+            },
+            "required": [
+              "col",
+              "row",
+              "w",
+              "h"
+            ],
+            "description": "One tile's rectangle on the slide grid. Rectangles do not overlap, except two tiles the beats never show together; empty space is allowed."
+          },
+          "description": "A slide grid placed by hand: each tile's rectangle on the 12-column, 6-band slide, by tile id. It places every tile and wins on slides; web, print and documents read the template."
+        }
+      },
+      "description": "How the tiles are laid out: a template every surface draws them with, a slide grid placed by hand, or both. A block with tiles has at least one."
+    }
+  },
+  "required": [
+    "tiles"
+  ],
+  "$defs": {
+    "richTextDoc": {
+      "description": "A TipTap rich-text document — the shape every text field carries. Full shape: schemas/tiptap-doc-schema.json.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "doc"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/richTextNode"
+          }
+        },
+        "attrs": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "richTextNode": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attrs": {
+          "type": "object"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/richTextNode"
+          }
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "attrs": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  }
+}

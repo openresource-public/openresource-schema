@@ -1,0 +1,139 @@
+{
+  "reason": "a text tile with two notes on its own words, each named by a highlight or underline mark, and a beat that reveals one note",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "b1": {
+        "id": "b1",
+        "type": "tiles",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "The lamps along the quay had "
+                      },
+                      {
+                        "type": "text",
+                        "text": "gone out one by one",
+                        "marks": [
+                          {
+                            "type": "highlight",
+                            "attrs": {
+                              "color": "yellow",
+                              "annotation": "a1"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and the tide lay "
+                      },
+                      {
+                        "type": "text",
+                        "text": "black and still",
+                        "marks": [
+                          {
+                            "type": "underline",
+                            "attrs": {
+                              "color": "green",
+                              "annotation": "a2"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " under the wall."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "annotations": [
+                {
+                  "id": "a1",
+                  "text": {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "The dark arrives in stages."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "a2",
+                  "text": {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "The water is given no movement."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "beats": [
+            [
+              {
+                "tile": "t1",
+                "annotation": "a2"
+              }
+            ]
+          ],
+          "layout": {
+            "slide": {
+              "t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Reading",
+        "sequence": [
+          "b1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ]
+  }
+}

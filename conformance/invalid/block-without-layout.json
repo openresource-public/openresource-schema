@@ -1,0 +1,75 @@
+{
+  "clause": "blocks/tiles.md: a block with tiles has a layout: a template, a pinned slide grid, or both",
+  "reason": "two text tiles and no layout",
+  "schemaDetectable": false,
+  "path": "blocks.b1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "b1": {
+        "id": "b1",
+        "type": "tiles",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "First."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "t2",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Second."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "b1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

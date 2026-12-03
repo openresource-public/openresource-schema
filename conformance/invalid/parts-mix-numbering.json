@@ -1,0 +1,118 @@
+{
+  "clause": "SCHEMA.md, marking: a question's parts use one numbering scheme throughout",
+  "reason": "a question whose first part is numbered and whose second is lettered",
+  "schemaDetectable": false,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Study the sentences below."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "part": "1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Akbar expanded the Mughal Empire."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "response": {
+                "kind": "free-text",
+                "lines": 4
+              }
+            },
+            {
+              "id": "q1-t2",
+              "part": "b",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Akbar tolerated other religions."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "response": {
+                "kind": "free-text",
+                "lines": 4
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        },
+        "role": "question"
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

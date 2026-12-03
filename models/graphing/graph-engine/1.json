@@ -1,0 +1,957 @@
+{
+  "ref": "graphing/graph-engine@1",
+  "family": "graphing",
+  "name": "graph-engine",
+  "version": 1,
+  "title": "Graphing tool",
+  "responseModes": [
+    "run-graph",
+    "goal-seek",
+    "place-point"
+  ],
+  "interface": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 60
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "grey",
+          "white",
+          "chalkboard",
+          "terminal",
+          "grey-bold",
+          "white-bold",
+          "chalkboard-bold",
+          "terminal-bold"
+        ]
+      },
+      "editable": {
+        "oneOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "data"
+            ]
+          }
+        ]
+      },
+      "view": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "y": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "squareScale": {
+            "type": "boolean"
+          },
+          "z": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "camera": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "azimuth": {
+                "type": "number"
+              },
+              "elevation": {
+                "type": "number",
+                "minimum": -89,
+                "maximum": 89
+              }
+            }
+          }
+        }
+      },
+      "settings": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "angle": {
+            "type": "string",
+            "enum": [
+              "radians",
+              "degrees"
+            ]
+          },
+          "grid": {
+            "type": "string",
+            "enum": [
+              "cartesian",
+              "polar",
+              "none"
+            ]
+          },
+          "minorGrid": {
+            "type": "boolean"
+          },
+          "axisNumbers": {
+            "type": "boolean"
+          },
+          "arrows": {
+            "type": "boolean"
+          },
+          "curveLabels": {
+            "type": "boolean"
+          },
+          "labels": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "string",
+                "maxLength": 30
+              },
+              "y": {
+                "type": "string",
+                "maxLength": 30
+              }
+            }
+          },
+          "xStep": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "yStep": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "piTicks": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "on",
+              "off"
+            ]
+          },
+          "pointsOfInterest": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "2d",
+              "3d"
+            ]
+          },
+          "exact": {
+            "type": "boolean"
+          },
+          "complex": {
+            "type": "boolean"
+          }
+        }
+      },
+      "expressions": {
+        "type": "array",
+        "maxItems": 60,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "red",
+                    "blue",
+                    "green",
+                    "purple",
+                    "orange",
+                    "black"
+                  ]
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed",
+                    "dotted"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "showLabel": {
+                  "type": "boolean"
+                },
+                "slider": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "step": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "play": {
+                      "type": "string",
+                      "enum": [
+                        "loop",
+                        "bounce"
+                      ]
+                    },
+                    "playSteps": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "t": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "theta": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "trail": {
+                  "oneOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "string",
+                      "maxLength": 20
+                    }
+                  ]
+                },
+                "fill": {
+                  "type": "boolean"
+                },
+                "draggable": {
+                  "type": "boolean"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "columns"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "table"
+                  ]
+                },
+                "columns": {
+                  "type": "array",
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "values"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 12
+                      },
+                      "values": {
+                        "type": "array",
+                        "maxItems": 200,
+                        "items": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "color": {
+                        "type": "string",
+                        "enum": [
+                          "red",
+                          "blue",
+                          "green",
+                          "purple",
+                          "orange",
+                          "black"
+                        ]
+                      },
+                      "lines": {
+                        "type": "boolean"
+                      },
+                      "points": {
+                        "type": "boolean"
+                      },
+                      "hidden": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "show": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "list": {
+            "type": "boolean"
+          },
+          "window": {
+            "type": "boolean"
+          },
+          "keypad": {
+            "type": "boolean"
+          }
+        }
+      },
+      "markGraph": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target"
+        ],
+        "properties": {
+          "target": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            }
+          },
+          "form": {
+            "type": "string",
+            "enum": [
+              "any",
+              "y="
+            ]
+          },
+          "forbid": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "maxLength": 20
+            }
+          }
+        }
+      },
+      "markGoal": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "through": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "avoid": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "row": {
+            "type": "string"
+          },
+          "tolerance": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "markPoint": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "of": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "at": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "intersection",
+              "root",
+              "max",
+              "min",
+              "y-intercept"
+            ]
+          },
+          "tolerance": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "params": {
+        "title": "A sphere cut by a plane",
+        "settings": {
+          "mode": "3d"
+        },
+        "editable": "data",
+        "view": {
+          "x": [
+            -4,
+            4
+          ],
+          "y": [
+            -4,
+            4
+          ],
+          "z": [
+            -4,
+            4
+          ],
+          "camera": {
+            "azimuth": -50,
+            "elevation": 24
+          }
+        },
+        "expressions": [
+          {
+            "id": "sphere",
+            "text": "x^2 + y^2 + z^2 = 9",
+            "color": "blue"
+          },
+          {
+            "id": "cut",
+            "text": "z = h",
+            "color": "orange"
+          },
+          {
+            "id": "h",
+            "text": "h = 1",
+            "slider": {
+              "min": -3,
+              "max": 3,
+              "step": 0.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Line and plane",
+        "settings": {
+          "mode": "3d"
+        },
+        "view": {
+          "x": [
+            -4,
+            4
+          ],
+          "y": [
+            -4,
+            4
+          ],
+          "z": [
+            -4,
+            4
+          ],
+          "camera": {
+            "azimuth": 25,
+            "elevation": 25
+          }
+        },
+        "expressions": [
+          {
+            "id": "plane",
+            "text": "2x + y - z = 3",
+            "color": "blue"
+          },
+          {
+            "id": "line",
+            "text": "(1, 0, 2) + lambda(2, 1, -1)",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Gradient and intercept",
+        "view": {
+          "x": [
+            -10,
+            10
+          ]
+        },
+        "expressions": [
+          {
+            "id": "line",
+            "text": "y = mx + c",
+            "color": "blue"
+          },
+          {
+            "id": "m",
+            "text": "m = 2",
+            "slider": {
+              "min": -5,
+              "max": 5,
+              "step": 0.5
+            }
+          },
+          {
+            "id": "c",
+            "text": "c = 1",
+            "slider": {
+              "min": -8,
+              "max": 8,
+              "step": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Moving the vertex",
+        "theme": "chalkboard",
+        "editable": "data",
+        "view": {
+          "x": [
+            -8,
+            8
+          ]
+        },
+        "expressions": [
+          {
+            "id": "parabola",
+            "text": "y = (x - h)^2 + k",
+            "color": "red"
+          },
+          {
+            "id": "vertex",
+            "text": "(h, k)",
+            "color": "red",
+            "label": "vertex"
+          },
+          {
+            "id": "h",
+            "text": "h = 2",
+            "slider": {
+              "min": -6,
+              "max": 6,
+              "step": 1
+            }
+          },
+          {
+            "id": "k",
+            "text": "k = -3",
+            "slider": {
+              "min": -6,
+              "max": 6,
+              "step": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "view": {
+          "x": [
+            -6,
+            6
+          ]
+        },
+        "expressions": [
+          {
+            "id": "first",
+            "text": "y = 2x - 1",
+            "color": "red"
+          },
+          {
+            "id": "second",
+            "text": "x + y = 5",
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "view": {
+          "x": [
+            0,
+            360
+          ],
+          "y": [
+            -3,
+            3
+          ]
+        },
+        "settings": {
+          "angle": "degrees",
+          "xStep": 90
+        },
+        "expressions": [
+          {
+            "id": "curve",
+            "text": "y = a sin(bx)",
+            "color": "purple"
+          },
+          {
+            "id": "a",
+            "text": "a = 2",
+            "slider": {
+              "min": -3,
+              "max": 3,
+              "step": 0.5
+            }
+          },
+          {
+            "id": "b",
+            "text": "b = 1",
+            "slider": {
+              "min": 0.5,
+              "max": 4,
+              "step": 0.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "view": {
+          "x": [
+            -4,
+            4
+          ],
+          "y": [
+            -3,
+            8
+          ]
+        },
+        "expressions": [
+          {
+            "id": "values",
+            "type": "table",
+            "columns": [
+              {
+                "name": "x_1",
+                "values": [
+                  -3,
+                  -2,
+                  -1,
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "name": "y_1",
+                "values": [
+                  7,
+                  2,
+                  -1,
+                  -2,
+                  -1,
+                  2,
+                  7
+                ],
+                "color": "green"
+              }
+            ]
+          },
+          {
+            "id": "curve",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Curves of every kind",
+        "view": {
+          "x": [
+            -6,
+            6
+          ]
+        },
+        "settings": {
+          "grid": "polar"
+        },
+        "expressions": [
+          {
+            "id": "circle",
+            "text": "x^2 + y^2 = 16",
+            "color": "black"
+          },
+          {
+            "id": "region",
+            "text": "y > x^2 - 4 {x^2 + y^2 < 16}",
+            "color": "green"
+          },
+          {
+            "id": "rose",
+            "text": "r = 3cos(2theta)",
+            "color": "red"
+          },
+          {
+            "id": "ellipse",
+            "text": "(5cos(t), 2sin(t))",
+            "color": "blue",
+            "style": "dashed"
+          },
+          {
+            "id": "point",
+            "text": "(0, -4)",
+            "color": "black",
+            "label": "P"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Loci in the complex plane",
+        "view": {
+          "x": [
+            -4,
+            6
+          ],
+          "y": [
+            -3,
+            5
+          ],
+          "squareScale": true
+        },
+        "settings": {
+          "complex": true
+        },
+        "expressions": [
+          {
+            "id": "circle",
+            "text": "|z - 2 - i| = 3",
+            "color": "blue"
+          },
+          {
+            "id": "ray",
+            "text": "arg(z + 1) = pi/4",
+            "color": "red"
+          },
+          {
+            "id": "bisector",
+            "text": "|z - 1| = |z + i|",
+            "color": "green",
+            "style": "dashed"
+          },
+          {
+            "id": "centre",
+            "text": "z_1 = 2 + i",
+            "color": "blue",
+            "label": "z₁"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "editable": "data",
+        "view": {
+          "x": [
+            -2,
+            7
+          ],
+          "y": [
+            -2,
+            11
+          ],
+          "squareScale": true
+        },
+        "expressions": [
+          {
+            "id": "line",
+            "text": "y = mx + c",
+            "color": "blue"
+          },
+          {
+            "id": "m",
+            "text": "m = 0",
+            "slider": {
+              "min": -4,
+              "max": 4,
+              "step": 0.5
+            }
+          },
+          {
+            "id": "c",
+            "text": "c = 0",
+            "slider": {
+              "min": -6,
+              "max": 6,
+              "step": 1
+            }
+          }
+        ],
+        "markGoal": {
+          "through": [
+            [
+              1,
+              3
+            ],
+            [
+              4,
+              9
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "params": {
+        "title": "Rotation about a point",
+        "view": {
+          "x": [
+            -6,
+            6
+          ],
+          "y": [
+            -5,
+            5
+          ],
+          "squareScale": true
+        },
+        "settings": {
+          "angle": "degrees"
+        },
+        "editable": "data",
+        "expressions": [
+          {
+            "id": "tri",
+            "text": "T = polygon((1, 1), (4, 1), (1, 3))",
+            "color": "blue"
+          },
+          {
+            "id": "centre",
+            "text": "C = (p, q)",
+            "color": "black"
+          },
+          {
+            "id": "image",
+            "text": "rotate(T, C, k)",
+            "color": "red",
+            "style": "dashed"
+          },
+          {
+            "id": "p",
+            "text": "p = 0",
+            "slider": {
+              "min": -4,
+              "max": 4,
+              "step": 1
+            }
+          },
+          {
+            "id": "q",
+            "text": "q = 0",
+            "slider": {
+              "min": -4,
+              "max": 4,
+              "step": 1
+            }
+          },
+          {
+            "id": "k",
+            "text": "k = 90",
+            "slider": {
+              "min": -180,
+              "max": 180,
+              "step": 15
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

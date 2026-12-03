@@ -54,7 +54,7 @@ This is the worked reference for the model interface — every model is referenc
 
 ### Answering on the model
 
-Hosted on a [`model` tile](../blocks/bento.md) with a `responseMode`, this model supports three response modes:
+Hosted on a [`model` tile](../blocks/tiles.md) with a `responseMode`, this model supports three response modes:
 
 - `place-point` — the student clicks a grid intersection; the answer is `{ x, y }`.
 - `select-point` — the student taps one of the rendered points; the answer is its `label`.

@@ -10,9 +10,9 @@
  * step is idempotent. Fixtures for each step are in ./fixtures/, one file
  * per step: `before` and the `after` this chain must produce.
  *
- * Scope. The chain covers documents whose blocks are all of type `bento`,
- * which is every document written since the block consolidation of July
- * 2026. Earlier documents carry retired block types (`content_text`,
+ * Scope. The chain covers documents whose blocks are all of the one block
+ * type (`bento` before 0.14, `tiles` from it), which is every document
+ * written since the block consolidation of July 2026. Earlier documents carry retired block types (`content_text`,
  * `question_choice`, `primitive_layered` and others); those types have no
  * mechanical mapping to tiles, so such a document is reported as
  * `unsupported`, naming the types found, and returned untouched. The
@@ -24,8 +24,10 @@
 
 import { migrateLessonTo010 } from './migrate_0_10_objectiveBlocks.mjs';
 import { migrateLessonTo012 } from './migrate_0_12_projectionCollapse.mjs';
+import { migrateLessonTo013 } from './migrate_0_13_gapsDoc.mjs';
+import { migrateLessonTo014 } from './migrate_0_14_tilesLayout.mjs';
 
-export const CURRENT = '0.12.4';
+export const CURRENT = '0.14.0';
 
 export function parseVersion(value) {
   if (typeof value !== 'string') return null;
@@ -48,8 +50,17 @@ function migrateLessonTo011(resource) {
 export const MIGRATIONS = [
   { from: '0.9',  to: '0.10',   name: 'migrate_0_10_objectiveBlocks',    migrate: migrateLessonTo010 },
   { from: '0.10', to: '0.11',   name: 'migrate_0_11_additive',           migrate: migrateLessonTo011 },
-  { from: '0.11', to: CURRENT,  name: 'migrate_0_12_projectionCollapse', migrate: migrateLessonTo012 },
+  { from: '0.11', to: '0.12',   name: 'migrate_0_12_projectionCollapse', migrate: migrateLessonTo012 },
+  { from: '0.12', to: '0.13',   name: 'migrate_0_13_gapsDoc',            migrate: migrateLessonTo013 },
+  { from: '0.13', to: CURRENT,  name: 'migrate_0_14_tilesLayout',        migrate: migrateLessonTo014 },
 ];
+
+// A breaking change lands before the release that names it, so its step is
+// written as the head, `to: CURRENT`, while CURRENT is still on the step's
+// own `from` minor. Until the release moves CURRENT on, that head is STAGED:
+// its shape is checked here, and migrate() does not walk it (a document on
+// that minor is current).
+export const STAGED = minorOf(MIGRATIONS[MIGRATIONS.length - 1].from) === minorOf(CURRENT);
 
 // Every step starts where the one before it ends, and the chain ends at
 // CURRENT: a new minor needs a new step (the identity, for an additive
@@ -62,6 +73,7 @@ export const MIGRATIONS = [
     const step = MIGRATIONS[i];
     const from = parseVersion(step.from); const to = parseVersion(step.to);
     if (!from || !to) throw new Error(`migrations: step ${step.name} has a malformed version`);
+    if (STAGED && i === MIGRATIONS.length - 1) continue;
     const consecutive = (to.major === from.major && to.minor === from.minor + 1) || (to.major === from.major + 1 && to.minor === 0);
     if (!consecutive) throw new Error(`migrations: step ${step.name} goes from ${step.from} to ${step.to}; steps move one minor at a time`);
     if (i > 0 && minorOf(MIGRATIONS[i - 1].to) !== minorOf(step.from)) throw new Error(`migrations: step ${step.name} starts at ${step.from} but the step before ends at ${MIGRATIONS[i - 1].to}`);
@@ -71,13 +83,16 @@ export const MIGRATIONS = [
   if (head.to !== CURRENT) throw new Error(`migrations: the chain ends at ${head.to} but CURRENT is ${CURRENT}; add the ${next(parseVersion(head.to))} step`);
 }
 
-/** Block types in the document that are not `bento`, in first-seen order. */
+/** The one block type, by the name of its day: `bento` before 0.14, `tiles` from it. */
+const BLOCK_TYPE_NAMES = ['bento', 'tiles'];
+
+/** Block types in the document that are not the one block type, in first-seen order. */
 export function retiredBlockTypes(resource) {
   const found = [];
   const blocks = resource && typeof resource === 'object' && resource.blocks && typeof resource.blocks === 'object' ? resource.blocks : {};
   for (const block of Object.values(blocks)) {
     const type = block && typeof block === 'object' ? block.type : undefined;
-    if (type !== 'bento' && !found.includes(type)) found.push(type);
+    if (!BLOCK_TYPE_NAMES.includes(type) && !found.includes(type)) found.push(type);
   }
   return found;
 }
@@ -103,6 +118,7 @@ export function migrate(resource) {
   const d = parseVersion(declared); const c = parseVersion(CURRENT);
   if (d && (d.major > c.major || (d.major === c.major && d.minor > c.minor))) return { resource, applied, status: 'newer' };
   for (const step of MIGRATIONS) {
+    if (STAGED && step === MIGRATIONS[MIGRATIONS.length - 1]) break;
     if (minorOf(step.from) !== version) continue;
     const next = step.migrate(current);
     current = {

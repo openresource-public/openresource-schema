@@ -13,7 +13,7 @@
     "blocks": {
       "b1": {
         "id": "b1",
-        "type": "bento"
+        "type": "tiles"
       }
     },
     "sections": {

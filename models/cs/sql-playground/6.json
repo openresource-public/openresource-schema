@@ -170,13 +170,24 @@
       "theme": {
         "type": "string",
         "enum": [
-          "platinum",
-          "paper",
-          "contrast",
+          "grey",
+          "white",
+          "yellow",
+          "green",
+          "pink",
+          "orange",
+          "purple",
           "chalkboard",
           "terminal",
-          "aubergine",
-          "amber"
+          "grey-bold",
+          "white-bold",
+          "yellow-bold",
+          "green-bold",
+          "pink-bold",
+          "orange-bold",
+          "purple-bold",
+          "chalkboard-bold",
+          "terminal-bold"
         ]
       },
       "skin": {
@@ -202,6 +213,9 @@
             "type": "boolean"
           },
           "rowCount": {
+            "type": "boolean"
+          },
+          "window": {
             "type": "boolean"
           }
         }
@@ -689,6 +703,37 @@
             "sql": "DELETE FROM Seedling WHERE Height < 3.6;"
           }
         ]
+      }
+    },
+    {
+      "params": {
+        "tables": [
+          {
+            "name": "Books",
+            "columns": [
+              "title",
+              "copies"
+            ],
+            "rows": [
+              [
+                "Dune",
+                3
+              ],
+              [
+                "Emma",
+                0
+              ],
+              [
+                "Ulysses",
+                2
+              ]
+            ]
+          }
+        ],
+        "sql": "SELECT title FROM Books WHERE copies > 0",
+        "show": {
+          "window": false
+        }
       }
     }
   ]

@@ -1,17 +1,40 @@
 {
-  "current": "0.12.4",
+  "current": "0.14.0",
   "policy": "VERSIONING.md",
   "versions": [
     {
+      "version": "0.14.0",
+      "date": "2026-12-02",
+      "status": "current",
+      "breaking": true,
+      "tag": "v0.14.0",
+      "schemas": "schemas/0.14.0/",
+      "migration": "0.13 -> 0.14 (block type tiles; tile cells move to the block's layout)",
+      "summary": "The one block type is named tiles. A tile no longer carries a cell: the block's layout names a layout template, with an optional pinned slide grid. A migration converts 0.13 documents. New answer keys, table cells, blanks inside maths and the place-pieces response mode.",
+      "tagged": "2026-12-03"
+    },
+    {
+      "version": "0.13.0",
+      "date": "2026-10-27",
+      "status": "supported",
+      "breaking": true,
+      "tag": null,
+      "schemas": "schemas/0.13.0/",
+      "migration": "0.12 -> 0.13 (gaps template and word bank become rich-text documents)",
+      "summary": "A gaps template is a rich-text document with an inline gap node for each blank, and word-bank entries are rich-text documents; a migration converts 0.12 documents. Defining a key the schema left undefined is additive; teacherTips documented.",
+      "supportedUntil": "2027-12-02"
+    },
+    {
       "version": "0.12.4",
       "date": "2026-10-27",
-      "status": "current",
+      "status": "supported",
       "breaking": false,
       "tag": "v0.12.4",
       "schemas": "schemas/0.12.4/",
       "migration": null,
       "summary": "Extensions scoped to the envelope, meta and a block; block content is closed. altText optional on images. Model contracts updated in place. No shape changed.",
-      "tagged": "2026-10-27"
+      "tagged": "2026-10-27",
+      "supportedUntil": "2027-10-27"
     },
     {
       "version": "0.12.3",
@@ -22,7 +45,8 @@
       "schemas": "schemas/0.12.3/",
       "migration": null,
       "summary": "The migration chain states its scope: documents made of bento blocks, which is every document since July 2026; earlier shapes are reported as unsupported.",
-      "tagged": "2026-10-27"
+      "tagged": "2026-10-27",
+      "supportedUntil": "2027-10-27"
     },
     {
       "version": "0.12.2",
@@ -33,7 +57,8 @@
       "schemas": "schemas/0.12.2/",
       "migration": null,
       "summary": "Every schema description written for a reader rather than the authoring agent; model contracts published as schema and example paramsets only; the chain, publish and drift tooling corrected.",
-      "tagged": "2026-10-26"
+      "tagged": "2026-10-26",
+      "supportedUntil": "2027-10-27"
     },
     {
       "version": "0.12.1",
@@ -44,7 +69,8 @@
       "schemas": "schemas/0.12.1/",
       "migration": null,
       "summary": "The resource's own edition on meta: version, status, supersedes, derivedFrom, dateModified. The model catalogue, the published migration chain with fixtures, and the conformance corpus join the repository.",
-      "tagged": "2026-10-26"
+      "tagged": "2026-10-26",
+      "supportedUntil": "2027-10-27"
     },
     {
       "version": "0.12.0",
@@ -55,7 +81,8 @@
       "tagged": "2026-10-26",
       "schemas": "schemas/0.12.0/",
       "migration": "0.11 -> 0.12 (projection collapse)",
-      "summary": "Registry content is never duplicated: tagged prose blocks become projection blocks. layered-diagram and labelling tile kinds retired. Declared block roles, multi-block questions, construct-region and run response modes, the version contract."
+      "summary": "Registry content is never duplicated: tagged prose blocks become projection blocks. layered-diagram and labelling tile kinds retired. Declared block roles, multi-block questions, construct-region and run response modes, the version contract.",
+      "supportedUntil": "2027-10-27"
     },
     {
       "version": "0.11.0",

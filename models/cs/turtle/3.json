@@ -30,13 +30,24 @@
       "theme": {
         "type": "string",
         "enum": [
-          "platinum",
-          "paper",
-          "contrast",
+          "grey",
+          "white",
+          "yellow",
+          "green",
+          "pink",
+          "orange",
+          "purple",
           "chalkboard",
           "terminal",
-          "aubergine",
-          "amber"
+          "grey-bold",
+          "white-bold",
+          "yellow-bold",
+          "green-bold",
+          "pink-bold",
+          "orange-bold",
+          "purple-bold",
+          "chalkboard-bold",
+          "terminal-bold"
         ]
       },
       "skin": {
@@ -99,6 +110,15 @@
       "editable": {
         "type": "boolean"
       },
+      "speed": {
+        "type": "string",
+        "enum": [
+          "watch",
+          "slow",
+          "1x",
+          "turbo"
+        ]
+      },
       "show": {
         "type": "object",
         "additionalProperties": false,
@@ -110,6 +130,9 @@
             "type": "boolean"
           },
           "state": {
+            "type": "boolean"
+          },
+          "window": {
             "type": "boolean"
           }
         }
@@ -223,6 +246,15 @@
       "params": {
         "header": "scene.logo",
         "code": "; a filled star and a moon\nSETCOLOUR yellow\nBEGINFILL\nREPEAT 5 [ FORWARD 80 RIGHT 144 ]\nENDFILL\nPENUP\nSETXY 110 70\nPENDOWN\nSETPENSIZE 4\nSETCOLOUR cyan\nCIRCLE 22"
+      }
+    },
+    {
+      "params": {
+        "code": "REPEAT 4 [\n  FORWARD 80\n  RIGHT 90\n]",
+        "header": "square.logo",
+        "show": {
+          "window": false
+        }
       }
     }
   ]

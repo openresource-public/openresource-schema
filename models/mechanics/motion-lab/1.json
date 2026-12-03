@@ -1,0 +1,979 @@
+{
+  "ref": "mechanics/motion-lab@1",
+  "family": "mechanics",
+  "name": "motion-lab",
+  "version": 1,
+  "title": "Mechanics lab",
+  "responseModes": [
+    "goal-seek"
+  ],
+  "interface": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "bodies"
+    ],
+    "properties": {
+      "surfaces": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "at",
+            "length"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+            },
+            "kind": {
+              "enum": [
+                "board",
+                "track",
+                "table",
+                "wedge",
+                "wall"
+              ]
+            },
+            "at": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            "angle": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "length": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 30
+            },
+            "mu": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "strips": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "from",
+                  "to",
+                  "mu"
+                ],
+                "properties": {
+                  "from": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "to": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "mu": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 2
+                  }
+                }
+              }
+            },
+            "hinge": {
+              "type": "boolean"
+            },
+            "stops": {
+              "enum": [
+                "none",
+                "start",
+                "end",
+                "both"
+              ]
+            },
+            "occlude": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "pulleys": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+            },
+            "moving": {
+              "type": "boolean"
+            },
+            "mass": {
+              "type": "number",
+              "minimum": 0
+            },
+            "on": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+            },
+            "at": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            "end": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "surface",
+                "side"
+              ],
+              "properties": {
+                "surface": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+                },
+                "side": {
+                  "enum": [
+                    "start",
+                    "end"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "bodies": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "mass"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+            },
+            "kind": {
+              "enum": [
+                "block",
+                "trolley",
+                "ball",
+                "person",
+                "cage"
+              ]
+            },
+            "mass": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 5000
+            },
+            "on": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+            },
+            "along": {
+              "type": "number",
+              "minimum": 0
+            },
+            "mu": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "at": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            "u": {
+              "type": "number"
+            },
+            "launch": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "speed",
+                "angle"
+              ],
+              "properties": {
+                "speed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 80
+                },
+                "angle": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                }
+              }
+            },
+            "motion": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "a",
+                  "for"
+                ],
+                "properties": {
+                  "a": {
+                    "type": "number"
+                  },
+                  "for": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            },
+            "occlude": {
+              "type": "boolean"
+            },
+            "highlight": {
+              "type": "boolean"
+            },
+            "length": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      },
+      "links": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "string",
+                "rod"
+              ]
+            },
+            "from": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "to": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "pull": {
+              "type": "number",
+              "minimum": 0
+            },
+            "over": {
+              "type": "array",
+              "maxItems": 6,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+              }
+            }
+          }
+        }
+      },
+      "forces": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "on",
+            "P"
+          ],
+          "properties": {
+            "on": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+            },
+            "P": {
+              "type": "number",
+              "minimum": 0
+            },
+            "angle": {
+              "type": "number"
+            },
+            "frame": {
+              "enum": [
+                "horizontal",
+                "surface"
+              ]
+            },
+            "for": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "with": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+            },
+            "impulse": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "e": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "g": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "gates": {
+        "type": "array",
+        "maxItems": 2,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "on",
+            "along"
+          ],
+          "properties": {
+            "on": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+            },
+            "along": {
+              "type": "number",
+              "minimum": 0
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 8
+            }
+          }
+        }
+      },
+      "log": {
+        "type": "array",
+        "maxItems": 4,
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+        }
+      },
+      "editable": {
+        "enum": [
+          false,
+          "data",
+          true
+        ]
+      },
+      "settable": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "type": "string"
+        }
+      },
+      "sliders": {
+        "type": "array",
+        "maxItems": 4,
+        "items": {
+          "type": "string"
+        }
+      },
+      "ranges": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "show": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "forces": {
+            "type": "boolean"
+          },
+          "acceleration": {
+            "type": "boolean"
+          },
+          "labels": {
+            "type": "boolean"
+          },
+          "live": {
+            "type": "boolean"
+          },
+          "logger": {
+            "enum": [
+              false,
+              "run",
+              "always"
+            ]
+          },
+          "trail": {
+            "type": "boolean"
+          },
+          "window": {
+            "type": "boolean"
+          }
+        }
+      },
+      "view": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "x0",
+          "x1",
+          "y0",
+          "y1"
+        ],
+        "properties": {
+          "x0": {
+            "type": "number"
+          },
+          "x1": {
+            "type": "number"
+          },
+          "y0": {
+            "type": "number"
+          },
+          "y1": {
+            "type": "number"
+          }
+        }
+      },
+      "notation": {
+        "enum": [
+          "m/s",
+          "m s-1"
+        ]
+      },
+      "theme": {
+        "enum": [
+          "grey",
+          "white",
+          "chalkboard",
+          "terminal",
+          "grey-bold",
+          "white-bold",
+          "chalkboard-bold",
+          "terminal-bold"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "markGoal": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lands": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "body",
+              "at"
+            ],
+            "properties": {
+              "body": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+              },
+              "at": {
+                "type": "number"
+              },
+              "within": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "rest": {
+            "type": "boolean"
+          },
+          "measures": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "of",
+                "equals"
+              ],
+              "properties": {
+                "of": {
+                  "enum": [
+                    "a",
+                    "T",
+                    "R",
+                    "F",
+                    "range",
+                    "peak",
+                    "time",
+                    "speed",
+                    "slip-angle",
+                    "momentum"
+                  ]
+                },
+                "body": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9-]{0,15}$"
+                },
+                "equals": {
+                  "type": "number"
+                },
+                "within": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "params": {
+        "surfaces": [
+          {
+            "id": "top",
+            "kind": "table",
+            "at": [
+              0.6,
+              1.6
+            ],
+            "length": 2.6,
+            "mu": 0.1
+          }
+        ],
+        "pulleys": [
+          {
+            "id": "p",
+            "end": {
+              "surface": "top",
+              "side": "start"
+            }
+          },
+          {
+            "id": "q",
+            "end": {
+              "surface": "top",
+              "side": "end"
+            }
+          }
+        ],
+        "bodies": [
+          {
+            "id": "A",
+            "mass": 1,
+            "at": [
+              0.4,
+              0.9
+            ]
+          },
+          {
+            "id": "B",
+            "mass": 2,
+            "on": "top",
+            "along": 1.5
+          },
+          {
+            "id": "C",
+            "mass": 0.5,
+            "at": [
+              3.4,
+              0.1
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "A",
+            "over": [
+              "p"
+            ],
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "over": [
+              "q"
+            ],
+            "to": "C"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "surfaces": [
+          {
+            "id": "slope",
+            "kind": "wedge",
+            "at": [
+              0.1,
+              0
+            ],
+            "angle": 30,
+            "length": 1.6,
+            "mu": 0.2
+          }
+        ],
+        "pulleys": [
+          {
+            "id": "p",
+            "end": {
+              "surface": "slope",
+              "side": "end"
+            }
+          }
+        ],
+        "bodies": [
+          {
+            "id": "A",
+            "mass": 0.5,
+            "on": "slope",
+            "along": 0.55
+          },
+          {
+            "id": "B",
+            "mass": 0.4,
+            "at": [
+              1.6,
+              0.6
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "A",
+            "over": [
+              "p"
+            ],
+            "to": "B"
+          }
+        ],
+        "gates": [
+          {
+            "on": "slope",
+            "along": 0.95
+          },
+          {
+            "on": "slope",
+            "along": 1.1
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "bodies": [
+          {
+            "id": "P",
+            "kind": "ball",
+            "mass": 0.2,
+            "at": [
+              0,
+              1
+            ],
+            "launch": {
+              "speed": 6,
+              "angle": 15
+            }
+          }
+        ],
+        "editable": "data",
+        "settable": [
+          "bodies.P.launch.angle"
+        ],
+        "sliders": [
+          "bodies.P.launch.angle"
+        ],
+        "markGoal": {
+          "lands": {
+            "body": "P",
+            "at": 4.5,
+            "within": 0.1
+          }
+        },
+        "show": {
+          "forces": false,
+          "acceleration": false
+        }
+      }
+    },
+    {
+      "params": {
+        "surfaces": [
+          {
+            "id": "board",
+            "at": [
+              0.1,
+              0.04
+            ],
+            "angle": 10,
+            "length": 1.6,
+            "mu": 0.35,
+            "hinge": true,
+            "occlude": true
+          }
+        ],
+        "bodies": [
+          {
+            "id": "A",
+            "mass": 0.5,
+            "on": "board",
+            "along": 1
+          }
+        ],
+        "editable": "data",
+        "settable": [
+          "surfaces.board.angle"
+        ],
+        "sliders": [
+          "surfaces.board.angle"
+        ]
+      }
+    },
+    {
+      "params": {
+        "surfaces": [
+          {
+            "id": "slope",
+            "kind": "wedge",
+            "at": [
+              0.1,
+              0
+            ],
+            "angle": 30,
+            "length": 1.6,
+            "mu": 0.3
+          }
+        ],
+        "pulleys": [
+          {
+            "id": "p",
+            "end": {
+              "surface": "slope",
+              "side": "end"
+            }
+          }
+        ],
+        "bodies": [
+          {
+            "id": "A",
+            "mass": 0.5,
+            "on": "slope",
+            "along": 0.7
+          },
+          {
+            "id": "B",
+            "mass": 0.6,
+            "at": [
+              1.6,
+              0.6
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "A",
+            "over": [
+              "p"
+            ],
+            "to": "B"
+          }
+        ],
+        "editable": "data",
+        "settable": [
+          "bodies.B.mass"
+        ],
+        "ranges": {
+          "bodies.B.mass": [
+            0.05,
+            1,
+            0.01
+          ]
+        },
+        "markGoal": {
+          "rest": true
+        },
+        "show": {
+          "forces": false
+        }
+      }
+    },
+    {
+      "params": {
+        "pulleys": [
+          {
+            "id": "m",
+            "moving": true,
+            "at": [
+              0.5,
+              0.9
+            ]
+          },
+          {
+            "id": "f",
+            "at": [
+              0.75,
+              1.4
+            ]
+          }
+        ],
+        "bodies": [
+          {
+            "id": "L",
+            "mass": 1.5,
+            "at": [
+              0.5,
+              0.55
+            ]
+          },
+          {
+            "id": "A",
+            "mass": 1,
+            "at": [
+              1,
+              0.6
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "anchor:0.3,1.6",
+            "over": [
+              "m",
+              "f"
+            ],
+            "to": "A"
+          },
+          {
+            "from": "m:axle",
+            "to": "L"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "bodies": [
+          {
+            "id": "cage",
+            "kind": "cage",
+            "mass": 500,
+            "at": [
+              2,
+              0.5
+            ],
+            "motion": [
+              {
+                "a": 1.2,
+                "for": 2
+              },
+              {
+                "a": 0,
+                "for": 3
+              },
+              {
+                "a": -1.2,
+                "for": 2
+              }
+            ]
+          },
+          {
+            "id": "P",
+            "kind": "person",
+            "mass": 60,
+            "on": "cage"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "surfaces": [
+          {
+            "id": "hill",
+            "kind": "wedge",
+            "at": [
+              0,
+              0.3
+            ],
+            "angle": -30,
+            "length": 0.6
+          },
+          {
+            "id": "floor",
+            "at": [
+              0.52,
+              0
+            ],
+            "length": 2.2,
+            "mu": 0.2
+          }
+        ],
+        "bodies": [
+          {
+            "id": "A",
+            "mass": 0.5,
+            "on": "hill",
+            "along": 0.14
+          },
+          {
+            "id": "B",
+            "mass": 0.4,
+            "on": "floor",
+            "along": 1
+          }
+        ],
+        "e": 0.5
+      }
+    }
+  ]
+}

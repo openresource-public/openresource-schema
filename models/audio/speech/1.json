@@ -1,0 +1,408 @@
+{
+  "ref": "audio/speech@1",
+  "family": "audio",
+  "name": "speech",
+  "version": 1,
+  "title": "Spoken recording",
+  "responseModes": [],
+  "interface": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 60
+      },
+      "language": {
+        "type": "string",
+        "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+      },
+      "cast": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,24}$"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 30
+            },
+            "voice": {
+              "type": "string",
+              "enum": [
+                "woman-1",
+                "woman-2",
+                "woman-3",
+                "man-1",
+                "man-2",
+                "man-3"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "voice"
+          ]
+        }
+      },
+      "parts": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lines": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "speaker": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 600
+                  },
+                  "language": {
+                    "type": "string",
+                    "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+                  },
+                  "take": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9
+                  }
+                },
+                "required": [
+                  "speaker",
+                  "text"
+                ]
+              }
+            }
+          },
+          "required": [
+            "lines"
+          ]
+        }
+      },
+      "pronounce": {
+        "type": "array",
+        "maxItems": 40,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "word": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "say": {
+              "type": "string",
+              "pattern": "^\\S+$",
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "word",
+            "say"
+          ]
+        }
+      },
+      "cue": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "speed": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "slower"
+        ]
+      },
+      "show": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "transcript": {
+            "type": "boolean"
+          },
+          "window": {
+            "type": "boolean"
+          }
+        }
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "grey",
+          "white",
+          "yellow",
+          "green",
+          "pink",
+          "orange",
+          "purple",
+          "chalkboard",
+          "terminal",
+          "grey-bold",
+          "white-bold",
+          "yellow-bold",
+          "green-bold",
+          "pink-bold",
+          "orange-bold",
+          "purple-bold",
+          "chalkboard-bold",
+          "terminal-bold"
+        ]
+      }
+    },
+    "required": [
+      "cast",
+      "parts"
+    ]
+  },
+  "examples": [
+    {
+      "params": {
+        "title": "En la panadería",
+        "language": "es-ES",
+        "cast": [
+          {
+            "id": "marta",
+            "name": "Marta",
+            "voice": "woman-1"
+          },
+          {
+            "id": "ruiz",
+            "name": "Señor Ruiz",
+            "voice": "man-2"
+          }
+        ],
+        "parts": [
+          {
+            "lines": [
+              {
+                "speaker": "marta",
+                "text": "Buenos días. ¿Tiene pan {integral}?"
+              },
+              {
+                "speaker": "ruiz",
+                "text": "Sí, claro. Acaba de salir del {horno}."
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "marta",
+                "text": "Perfecto. ¿Cuánto cuesta una barra?"
+              },
+              {
+                "speaker": "ruiz",
+                "text": "{Dos} euros con {cincuenta}."
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "marta",
+                "text": "Entonces deme dos, por favor."
+              },
+              {
+                "speaker": "ruiz",
+                "text": "Aquí tiene. Son {cinco} euros."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Annonce en gare",
+        "language": "fr",
+        "cast": [
+          {
+            "id": "annonce",
+            "name": "Annonce",
+            "voice": "woman-2"
+          }
+        ],
+        "parts": [
+          {
+            "lines": [
+              {
+                "speaker": "annonce",
+                "text": "Mesdames et messieurs, votre attention, s'il vous plaît."
+              },
+              {
+                "speaker": "annonce",
+                "text": "Le train à destination de Lyon partira de la voie sept avec dix minutes de retard."
+              },
+              {
+                "speaker": "annonce",
+                "text": "Nous vous prions de nous excuser pour ce désagrément."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Im Café",
+        "language": "de",
+        "cue": 2,
+        "cast": [
+          {
+            "id": "kellner",
+            "name": "Kellner",
+            "voice": "man-1"
+          },
+          {
+            "id": "lena",
+            "name": "Lena",
+            "voice": "woman-3"
+          }
+        ],
+        "parts": [
+          {
+            "lines": [
+              {
+                "speaker": "kellner",
+                "text": "Guten Tag. Was möchten Sie trinken?"
+              },
+              {
+                "speaker": "lena",
+                "text": "Einen Apfelsaft, bitte."
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "kellner",
+                "text": "Und möchten Sie auch etwas essen?"
+              },
+              {
+                "speaker": "lena",
+                "text": "Ja, ein Stück Käsekuchen."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Spelling test",
+        "language": "en-GB",
+        "speed": "slower",
+        "show": {
+          "window": false
+        },
+        "pronounce": [
+          {
+            "word": "separate",
+            "say": "SEP-uh-rut"
+          }
+        ],
+        "cast": [
+          {
+            "id": "reader",
+            "voice": "woman-1"
+          }
+        ],
+        "parts": [
+          {
+            "lines": [
+              {
+                "speaker": "reader",
+                "text": "Number one. Necessary. It is necessary to wear a helmet. Necessary."
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "reader",
+                "text": "Number two. Rhythm. The drummer kept a steady rhythm. Rhythm."
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "reader",
+                "text": "Number three. Separate. Keep the two piles separate. Separate."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "The tide",
+        "language": "en-GB",
+        "theme": "terminal",
+        "show": {
+          "transcript": true
+        },
+        "cast": [
+          {
+            "id": "reader",
+            "name": "Reader",
+            "voice": "man-3"
+          }
+        ],
+        "parts": [
+          {
+            "lines": [
+              {
+                "speaker": "reader",
+                "text": "The tide comes in on quiet feet,"
+              },
+              {
+                "speaker": "reader",
+                "text": "and smooths the sand where we had been;"
+              },
+              {
+                "speaker": "reader",
+                "text": "it keeps no record of the heat,"
+              },
+              {
+                "speaker": "reader",
+                "text": "the kites, the castles, or the green."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "New recording",
+        "cast": [
+          {
+            "id": "speaker",
+            "voice": "woman-1"
+          }
+        ],
+        "parts": [
+          {
+            "lines": []
+          }
+        ]
+      }
+    }
+  ]
+}

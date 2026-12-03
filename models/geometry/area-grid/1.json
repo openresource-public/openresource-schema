@@ -4,7 +4,9 @@
   "name": "area-grid",
   "version": 1,
   "title": "Area on squared paper",
-  "responseModes": [],
+  "responseModes": [
+    "place-pieces"
+  ],
   "interface": {
     "type": "object",
     "additionalProperties": false,
@@ -27,7 +29,7 @@
       },
       "shapes": {
         "type": "array",
-        "maxItems": 4,
+        "maxItems": 16,
         "items": {
           "type": "object",
           "additionalProperties": false,
@@ -73,6 +75,18 @@
                   "at"
                 ]
               }
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "maxLength": 24
+            },
+            "fill": {
+              "type": "string",
+              "enum": [
+                "shaded",
+                "none"
+              ]
             },
             "label": {
               "type": "string"
@@ -372,6 +386,84 @@
           "grid": true
         },
         "header": "Fractions of a square"
+      }
+    },
+    {
+      "params": {
+        "grid": {
+          "cols": 7,
+          "rows": 4
+        },
+        "shapes": [
+          {
+            "id": "r1",
+            "fill": "none",
+            "rects": [
+              [
+                0,
+                0,
+                3,
+                4
+              ]
+            ],
+            "label": "A"
+          },
+          {
+            "id": "r2",
+            "fill": "none",
+            "rects": [
+              [
+                3,
+                2,
+                4,
+                2
+              ]
+            ],
+            "label": "B"
+          },
+          {
+            "id": "r3",
+            "fill": "none",
+            "rects": [
+              [
+                3,
+                0,
+                2,
+                2
+              ]
+            ],
+            "label": "C"
+          },
+          {
+            "id": "r4",
+            "fill": "none",
+            "rects": [
+              [
+                5,
+                1,
+                2,
+                1
+              ]
+            ],
+            "label": "D"
+          },
+          {
+            "id": "r5",
+            "fill": "none",
+            "rects": [
+              [
+                5,
+                0,
+                1,
+                1
+              ]
+            ],
+            "label": "✗"
+          }
+        ],
+        "show": {
+          "area": false
+        }
       }
     }
   ]

@@ -1,0 +1,441 @@
+{
+  "step": "migrate_0_14_tilesLayout",
+  "from": "0.13",
+  "to": "0.14.0",
+  "before": {
+    "id": "lesson-layout",
+    "type": "resource",
+    "title": "Angles in a circle",
+    "meta": {
+      "schemaVersion": "0.13.0"
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "lesson",
+        "heading": "Angles"
+      }
+    },
+    "sequence": [
+      {
+        "sectionId": "s1",
+        "blockIds": [
+          "objectives",
+          "pair",
+          "swap",
+          "loose",
+          "moved"
+        ]
+      }
+    ],
+    "blocks": {
+      "objectives": {
+        "id": "objectives",
+        "type": "bento",
+        "role": "objectives",
+        "content": {
+          "tiles": []
+        }
+      },
+      "pair": {
+        "id": "pair",
+        "type": "bento",
+        "content": {
+          "tiles": [
+            {
+              "id": "figure",
+              "cell": {
+                "col": 1,
+                "row": 1,
+                "w": 7,
+                "h": 6
+              },
+              "model": {
+                "ref": "geometry/circle-theorems@3",
+                "params": {
+                  "theorem": "angle-at-centre"
+                }
+              }
+            },
+            {
+              "id": "words",
+              "cell": {
+                "col": 8,
+                "row": 1,
+                "w": 5,
+                "h": 6
+              },
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "The angle at the centre is twice the angle at the circumference."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "swap": {
+        "id": "swap",
+        "type": "bento",
+        "content": {
+          "tiles": [
+            {
+              "id": "hint",
+              "cell": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 3
+              },
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Which angle stands on the same arc?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "answer",
+              "cell": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 3
+              },
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Both stand on arc AB, so the centre angle is twice the other."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "beats": [
+            [
+              {
+                "op": "hide",
+                "tile": "hint"
+              },
+              {
+                "op": "reveal",
+                "tile": "answer"
+              }
+            ]
+          ]
+        }
+      },
+      "loose": {
+        "id": "loose",
+        "type": "bento",
+        "content": {
+          "tiles": [
+            {
+              "cell": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A tile without an id keeps its cell: the layout cannot name it."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "moved": {
+        "id": "moved",
+        "type": "bento",
+        "content": {
+          "tiles": [
+            {
+              "id": "note",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Already in the 0.14 shape."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "note": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 6
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "after": {
+    "id": "lesson-layout",
+    "type": "resource",
+    "title": "Angles in a circle",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "lesson",
+        "heading": "Angles"
+      }
+    },
+    "sequence": [
+      {
+        "sectionId": "s1",
+        "blockIds": [
+          "objectives",
+          "pair",
+          "swap",
+          "loose",
+          "moved"
+        ]
+      }
+    ],
+    "blocks": {
+      "objectives": {
+        "id": "objectives",
+        "type": "tiles",
+        "role": "objectives",
+        "content": {
+          "tiles": []
+        }
+      },
+      "pair": {
+        "id": "pair",
+        "type": "tiles",
+        "content": {
+          "tiles": [
+            {
+              "id": "figure",
+              "model": {
+                "ref": "geometry/circle-theorems@3",
+                "params": {
+                  "theorem": "angle-at-centre"
+                }
+              }
+            },
+            {
+              "id": "words",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "The angle at the centre is twice the angle at the circumference."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "figure": {
+                "col": 1,
+                "row": 1,
+                "w": 7,
+                "h": 6
+              },
+              "words": {
+                "col": 8,
+                "row": 1,
+                "w": 5,
+                "h": 6
+              }
+            }
+          }
+        }
+      },
+      "swap": {
+        "id": "swap",
+        "type": "tiles",
+        "content": {
+          "tiles": [
+            {
+              "id": "hint",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Which angle stands on the same arc?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "answer",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Both stand on arc AB, so the centre angle is twice the other."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "beats": [
+            [
+              {
+                "op": "hide",
+                "tile": "hint"
+              },
+              {
+                "op": "reveal",
+                "tile": "answer"
+              }
+            ]
+          ],
+          "layout": {
+            "slide": {
+              "hint": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 3
+              },
+              "answer": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 3
+              }
+            }
+          }
+        }
+      },
+      "loose": {
+        "id": "loose",
+        "type": "tiles",
+        "content": {
+          "tiles": [
+            {
+              "cell": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A tile without an id keeps its cell: the layout cannot name it."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "moved": {
+        "id": "moved",
+        "type": "tiles",
+        "content": {
+          "tiles": [
+            {
+              "id": "note",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Already in the 0.14 shape."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "note": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 6
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

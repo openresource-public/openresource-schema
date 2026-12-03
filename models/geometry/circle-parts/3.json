@@ -149,6 +149,23 @@
       "shaded": {
         "type": "boolean"
       },
+      "dimensionArrows": {
+        "type": "boolean"
+      },
+      "radiusArm": {
+        "type": "string",
+        "enum": [
+          "start",
+          "end",
+          "both"
+        ]
+      },
+      "showEndpointDots": {
+        "type": "boolean"
+      },
+      "angleLabelOutside": {
+        "type": "boolean"
+      },
       "innerRadius": {
         "type": "number",
         "exclusiveMinimum": 0
@@ -781,6 +798,19 @@
             }
           ]
         }
+      }
+    },
+    {
+      "params": {
+        "shape": "sector",
+        "radius": 9,
+        "angle": 75,
+        "start": 20,
+        "showCentre": false,
+        "showEndpointDots": false,
+        "dimensionArrows": true,
+        "radiusArm": "start",
+        "angleLabelOutside": true
       }
     }
   ]

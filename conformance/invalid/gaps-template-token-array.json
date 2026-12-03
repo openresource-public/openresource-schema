@@ -1,0 +1,88 @@
+{
+  "clause": "bento-content.schema.json: a gaps template is a rich-text document",
+  "reason": "a gaps template written as the 0.12 array of text runs and blanks",
+  "schemaDetectable": true,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "A rectangle is 3 cm by 4 cm."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "a"
+                  }
+                ],
+                "template": [
+                  {
+                    "text": "Area = "
+                  },
+                  {
+                    "blank": "a"
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "a": "12"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "assessment",
+        "heading": "Questions",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ]
+  }
+}

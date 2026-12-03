@@ -3,7 +3,7 @@
   "type": "resource",
   "title": "Trigonometric and Exponential Graphs",
   "meta": {
-    "schemaVersion": "0.12.4",
+    "schemaVersion": "0.14.0",
     "credits": "Contains questions from Maths Genie (Trig and Exponential Graphs, Grade 7 exam questions), © Maths Genie Limited, licensed under CC BY-SA 4.0."
   },
   "sequence": [
@@ -31,7 +31,7 @@
   "blocks": {
     "q1": {
       "id": "q1",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "stem": {
           "text": {
@@ -74,12 +74,6 @@
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 5
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -119,7 +113,17 @@
               "marks": 2
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 5
+            }
+          }
+        }
       },
       "heading": "Question 1",
       "role": "question",
@@ -129,17 +133,11 @@
     },
     "q1-sol": {
       "id": "q1-sol",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 4
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -196,12 +194,6 @@
           },
           {
             "id": "w",
-            "cell": {
-              "col": 1,
-              "row": 5,
-              "w": 12,
-              "h": 2
-            },
             "working": {
               "lines": [
                 {
@@ -257,13 +249,29 @@
               "line": 1
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 4
+            },
+            "w": {
+              "col": 1,
+              "row": 5,
+              "w": 12,
+              "h": 2
+            }
+          }
+        }
       },
       "heading": "Worked solution"
     },
     "q2": {
       "id": "q2",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "stem": {
           "text": {
@@ -306,12 +314,6 @@
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 5
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -353,7 +355,17 @@
               "marks": 2
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 5
+            }
+          }
+        }
       },
       "heading": "Question 2",
       "role": "question",
@@ -363,17 +375,11 @@
     },
     "q2-sol": {
       "id": "q2-sol",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 4
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -435,12 +441,6 @@
           },
           {
             "id": "w",
-            "cell": {
-              "col": 1,
-              "row": 5,
-              "w": 12,
-              "h": 2
-            },
             "working": {
               "lines": [
                 {
@@ -522,13 +522,29 @@
               "line": 2
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 4
+            },
+            "w": {
+              "col": 1,
+              "row": 5,
+              "w": 12,
+              "h": 2
+            }
+          }
+        }
       },
       "heading": "Worked solution"
     },
     "q3": {
       "id": "q3",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "stem": {
           "text": {
@@ -571,12 +587,6 @@
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 5
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -616,7 +626,17 @@
               "marks": 2
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 5
+            }
+          }
+        }
       },
       "heading": "Question 3",
       "role": "question",
@@ -626,17 +646,11 @@
     },
     "q3-sol": {
       "id": "q3-sol",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 4
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -693,12 +707,6 @@
           },
           {
             "id": "w",
-            "cell": {
-              "col": 1,
-              "row": 5,
-              "w": 12,
-              "h": 2
-            },
             "working": {
               "lines": [
                 {
@@ -754,13 +762,29 @@
               "line": 1
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 4
+            },
+            "w": {
+              "col": 1,
+              "row": 5,
+              "w": 12,
+              "h": 2
+            }
+          }
+        }
       },
       "heading": "Worked solution"
     },
     "q4": {
       "id": "q4",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "stem": {
           "text": {
@@ -801,12 +825,6 @@
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 7,
-              "h": 6
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -849,12 +867,6 @@
           },
           {
             "id": "pcoord",
-            "cell": {
-              "col": 8,
-              "row": 1,
-              "w": 5,
-              "h": 2
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -872,30 +884,41 @@
           },
           {
             "id": "gcoord",
-            "cell": {
-              "col": 8,
-              "row": 3,
-              "w": 5,
-              "h": 1
-            },
             "gaps": {
-              "template": [
-                {
-                  "text": "( "
-                },
-                {
-                  "blank": "x"
-                },
-                {
-                  "text": " , "
-                },
-                {
-                  "blank": "y"
-                },
-                {
-                  "text": " )"
-                }
-              ],
+              "template": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "( "
+                      },
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "x"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " , "
+                      },
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " )"
+                      }
+                    ]
+                  }
+                ]
+              },
               "blanks": [
                 {
                   "id": "x"
@@ -916,7 +939,29 @@
               "marks": 1
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 7,
+              "h": 6
+            },
+            "pcoord": {
+              "col": 8,
+              "row": 1,
+              "w": 5,
+              "h": 2
+            },
+            "gcoord": {
+              "col": 8,
+              "row": 3,
+              "w": 5,
+              "h": 1
+            }
+          }
+        }
       },
       "heading": "Question 4",
       "role": "question",
@@ -926,17 +971,11 @@
     },
     "q4-sol": {
       "id": "q4-sol",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 7,
-              "h": 6
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -1014,12 +1053,6 @@
           },
           {
             "id": "w",
-            "cell": {
-              "col": 8,
-              "row": 1,
-              "w": 5,
-              "h": 6
-            },
             "working": {
               "lines": [
                 {
@@ -1156,13 +1189,29 @@
               "answer": true
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 7,
+              "h": 6
+            },
+            "w": {
+              "col": 8,
+              "row": 1,
+              "w": 5,
+              "h": 6
+            }
+          }
+        }
       },
       "heading": "Worked solution"
     },
     "q5": {
       "id": "q5",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "stem": {
           "text": {
@@ -1183,12 +1232,6 @@
         "tiles": [
           {
             "id": "fg-A",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 6,
-              "h": 3
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -1217,12 +1260,6 @@
           },
           {
             "id": "fg-B",
-            "cell": {
-              "col": 7,
-              "row": 1,
-              "w": 6,
-              "h": 3
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -1251,12 +1288,6 @@
           },
           {
             "id": "fg-C",
-            "cell": {
-              "col": 1,
-              "row": 4,
-              "w": 6,
-              "h": 3
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -1285,12 +1316,6 @@
           },
           {
             "id": "fg-D",
-            "cell": {
-              "col": 7,
-              "row": 4,
-              "w": 6,
-              "h": 3
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -1317,7 +1342,35 @@
               "altText": "Sketch graph D: a cosine wave with a maximum on the y-axis."
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fg-A": {
+              "col": 1,
+              "row": 1,
+              "w": 6,
+              "h": 3
+            },
+            "fg-B": {
+              "col": 7,
+              "row": 1,
+              "w": 6,
+              "h": 3
+            },
+            "fg-C": {
+              "col": 1,
+              "row": 4,
+              "w": 6,
+              "h": 3
+            },
+            "fg-D": {
+              "col": 7,
+              "row": 4,
+              "w": 6,
+              "h": 3
+            }
+          }
+        }
       },
       "heading": "Question 5",
       "question": "q5",
@@ -1325,17 +1378,11 @@
     },
     "q5b": {
       "id": "q5b",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "lead",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 1
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -1353,12 +1400,6 @@
           },
           {
             "id": "match",
-            "cell": {
-              "col": 1,
-              "row": 2,
-              "w": 12,
-              "h": 5
-            },
             "matching": {
               "variant": "pairs",
               "leftColumn": [
@@ -1525,7 +1566,23 @@
               "marks": 2
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "lead": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 1
+            },
+            "match": {
+              "col": 1,
+              "row": 2,
+              "w": 12,
+              "h": 5
+            }
+          }
+        }
       },
       "heading": "Question 5",
       "question": "q5",
@@ -1533,7 +1590,7 @@
     },
     "q6": {
       "id": "q6",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "stem": {
           "text": {
@@ -1596,12 +1653,6 @@
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 4
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -1631,12 +1682,6 @@
           {
             "id": "pi",
             "part": "i",
-            "cell": {
-              "col": 1,
-              "row": 5,
-              "w": 4,
-              "h": 1
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -1658,18 +1703,23 @@
           {
             "id": "gi",
             "part": "i",
-            "cell": {
-              "col": 5,
-              "row": 5,
-              "w": 8,
-              "h": 1
-            },
             "gaps": {
-              "template": [
-                {
-                  "blank": "b0"
-                }
-              ],
+              "template": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "b0"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
               "blanks": [
                 {
                   "id": "b0"
@@ -1688,12 +1738,6 @@
           {
             "id": "pii",
             "part": "ii",
-            "cell": {
-              "col": 1,
-              "row": 6,
-              "w": 4,
-              "h": 1
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -1715,18 +1759,23 @@
           {
             "id": "gii",
             "part": "ii",
-            "cell": {
-              "col": 5,
-              "row": 6,
-              "w": 8,
-              "h": 1
-            },
             "gaps": {
-              "template": [
-                {
-                  "blank": "b0"
-                }
-              ],
+              "template": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "b0"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
               "blanks": [
                 {
                   "id": "b0"
@@ -1742,7 +1791,41 @@
               "marks": 1
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 4
+            },
+            "pi": {
+              "col": 1,
+              "row": 5,
+              "w": 4,
+              "h": 1
+            },
+            "gi": {
+              "col": 5,
+              "row": 5,
+              "w": 8,
+              "h": 1
+            },
+            "pii": {
+              "col": 1,
+              "row": 6,
+              "w": 4,
+              "h": 1
+            },
+            "gii": {
+              "col": 5,
+              "row": 6,
+              "w": 8,
+              "h": 1
+            }
+          }
+        }
       },
       "heading": "Question 6",
       "role": "question",
@@ -1752,17 +1835,11 @@
     },
     "q6-sol": {
       "id": "q6-sol",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 3
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -1791,12 +1868,6 @@
           },
           {
             "id": "w",
-            "cell": {
-              "col": 1,
-              "row": 4,
-              "w": 12,
-              "h": 3
-            },
             "working": {
               "lines": [
                 {
@@ -1875,13 +1946,29 @@
               "answer": true
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 3
+            },
+            "w": {
+              "col": 1,
+              "row": 4,
+              "w": 12,
+              "h": 3
+            }
+          }
+        }
       },
       "heading": "Worked solution"
     },
     "q7": {
       "id": "q7",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "stem": {
           "text": {
@@ -1944,12 +2031,6 @@
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 4
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -1979,12 +2060,6 @@
           {
             "id": "pi",
             "part": "i",
-            "cell": {
-              "col": 1,
-              "row": 5,
-              "w": 4,
-              "h": 1
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -2006,18 +2081,23 @@
           {
             "id": "gi",
             "part": "i",
-            "cell": {
-              "col": 5,
-              "row": 5,
-              "w": 8,
-              "h": 1
-            },
             "gaps": {
-              "template": [
-                {
-                  "blank": "b0"
-                }
-              ],
+              "template": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "b0"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
               "blanks": [
                 {
                   "id": "b0"
@@ -2050,12 +2130,6 @@
           {
             "id": "pii",
             "part": "ii",
-            "cell": {
-              "col": 1,
-              "row": 6,
-              "w": 4,
-              "h": 1
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -2077,18 +2151,23 @@
           {
             "id": "gii",
             "part": "ii",
-            "cell": {
-              "col": 5,
-              "row": 6,
-              "w": 8,
-              "h": 1
-            },
             "gaps": {
-              "template": [
-                {
-                  "blank": "b0"
-                }
-              ],
+              "template": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "b0"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
               "blanks": [
                 {
                   "id": "b0"
@@ -2118,7 +2197,41 @@
               "marks": 2
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 4
+            },
+            "pi": {
+              "col": 1,
+              "row": 5,
+              "w": 4,
+              "h": 1
+            },
+            "gi": {
+              "col": 5,
+              "row": 5,
+              "w": 8,
+              "h": 1
+            },
+            "pii": {
+              "col": 1,
+              "row": 6,
+              "w": 4,
+              "h": 1
+            },
+            "gii": {
+              "col": 5,
+              "row": 6,
+              "w": 8,
+              "h": 1
+            }
+          }
+        }
       },
       "heading": "Question 7",
       "role": "question",
@@ -2128,17 +2241,11 @@
     },
     "q7-sol": {
       "id": "q7-sol",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 12,
-              "h": 4
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -2239,12 +2346,6 @@
           },
           {
             "id": "w",
-            "cell": {
-              "col": 1,
-              "row": 5,
-              "w": 12,
-              "h": 2
-            },
             "working": {
               "lines": [
                 {
@@ -2377,13 +2478,29 @@
               "answer": true
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 12,
+              "h": 4
+            },
+            "w": {
+              "col": 1,
+              "row": 5,
+              "w": 12,
+              "h": 2
+            }
+          }
+        }
       },
       "heading": "Worked solution"
     },
     "q8": {
       "id": "q8",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "stem": {
           "text": {
@@ -2512,12 +2629,6 @@
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 7,
-              "h": 6
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -2560,21 +2671,27 @@
           {
             "id": "gp",
             "part": "a",
-            "cell": {
-              "col": 8,
-              "row": 1,
-              "w": 5,
-              "h": 1
-            },
             "gaps": {
-              "template": [
-                {
-                  "text": "p = "
-                },
-                {
-                  "blank": "p"
-                }
-              ],
+              "template": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "p = "
+                      },
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "p"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
               "blanks": [
                 {
                   "id": "p"
@@ -2593,21 +2710,27 @@
           {
             "id": "gq",
             "part": "b",
-            "cell": {
-              "col": 8,
-              "row": 3,
-              "w": 5,
-              "h": 1
-            },
             "gaps": {
-              "template": [
-                {
-                  "text": "q = "
-                },
-                {
-                  "blank": "q"
-                }
-              ],
+              "template": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "q = "
+                      },
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "q"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
               "blanks": [
                 {
                   "id": "q"
@@ -2626,21 +2749,27 @@
           {
             "id": "gk",
             "part": "c",
-            "cell": {
-              "col": 8,
-              "row": 5,
-              "w": 5,
-              "h": 1
-            },
             "gaps": {
-              "template": [
-                {
-                  "text": "k = "
-                },
-                {
-                  "blank": "k"
-                }
-              ],
+              "template": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "k = "
+                      },
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "k"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
               "blanks": [
                 {
                   "id": "k"
@@ -2656,7 +2785,35 @@
               "marks": 2
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 7,
+              "h": 6
+            },
+            "gp": {
+              "col": 8,
+              "row": 1,
+              "w": 5,
+              "h": 1
+            },
+            "gq": {
+              "col": 8,
+              "row": 3,
+              "w": 5,
+              "h": 1
+            },
+            "gk": {
+              "col": 8,
+              "row": 5,
+              "w": 5,
+              "h": 1
+            }
+          }
+        }
       },
       "heading": "Question 8",
       "role": "question",
@@ -2666,17 +2823,11 @@
     },
     "q8-sol": {
       "id": "q8-sol",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 5,
-              "h": 6
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -2718,12 +2869,6 @@
           },
           {
             "id": "w",
-            "cell": {
-              "col": 6,
-              "row": 1,
-              "w": 7,
-              "h": 6
-            },
             "working": {
               "lines": [
                 {
@@ -2919,13 +3064,29 @@
               "answer": true
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 5,
+              "h": 6
+            },
+            "w": {
+              "col": 6,
+              "row": 1,
+              "w": 7,
+              "h": 6
+            }
+          }
+        }
       },
       "heading": "Worked solution"
     },
     "q9": {
       "id": "q9",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "stem": {
           "text": {
@@ -2979,12 +3140,6 @@
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 7,
-              "h": 6
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -3035,12 +3190,6 @@
           {
             "id": "pdraw",
             "part": "a",
-            "cell": {
-              "col": 8,
-              "row": 1,
-              "w": 5,
-              "h": 2
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -3092,12 +3241,6 @@
           {
             "id": "pb",
             "part": "b",
-            "cell": {
-              "col": 8,
-              "row": 3,
-              "w": 5,
-              "h": 2
-            },
             "text": {
               "type": "doc",
               "content": [
@@ -3138,18 +3281,23 @@
           {
             "id": "gb",
             "part": "b",
-            "cell": {
-              "col": 8,
-              "row": 5,
-              "w": 5,
-              "h": 1
-            },
             "gaps": {
-              "template": [
-                {
-                  "blank": "b0"
-                }
-              ],
+              "template": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "b0"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
               "blanks": [
                 {
                   "id": "b0"
@@ -3179,7 +3327,35 @@
               "marks": 2
             }
           }
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 7,
+              "h": 6
+            },
+            "pdraw": {
+              "col": 8,
+              "row": 1,
+              "w": 5,
+              "h": 2
+            },
+            "pb": {
+              "col": 8,
+              "row": 3,
+              "w": 5,
+              "h": 2
+            },
+            "gb": {
+              "col": 8,
+              "row": 5,
+              "w": 5,
+              "h": 1
+            }
+          }
+        }
       },
       "heading": "Question 9",
       "role": "question",
@@ -3189,17 +3365,11 @@
     },
     "q9-sol": {
       "id": "q9-sol",
-      "type": "bento",
+      "type": "tiles",
       "content": {
         "tiles": [
           {
             "id": "fig",
-            "cell": {
-              "col": 1,
-              "row": 1,
-              "w": 7,
-              "h": 6
-            },
             "model": {
               "ref": "graphing/function-graph@6",
               "params": {
@@ -3249,12 +3419,6 @@
           },
           {
             "id": "w",
-            "cell": {
-              "col": 8,
-              "row": 1,
-              "w": 5,
-              "h": 6
-            },
             "working": {
               "lines": [
                 {
@@ -3412,7 +3576,23 @@
               "answer": true
             }
           ]
-        ]
+        ],
+        "layout": {
+          "slide": {
+            "fig": {
+              "col": 1,
+              "row": 1,
+              "w": 7,
+              "h": 6
+            },
+            "w": {
+              "col": 8,
+              "row": 1,
+              "w": 5,
+              "h": 6
+            }
+          }
+        }
       },
       "heading": "Worked solution"
     }

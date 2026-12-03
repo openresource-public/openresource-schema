@@ -52,13 +52,24 @@
       "theme": {
         "type": "string",
         "enum": [
-          "platinum",
-          "paper",
-          "contrast",
+          "grey",
+          "white",
+          "yellow",
+          "green",
+          "pink",
+          "orange",
+          "purple",
           "chalkboard",
           "terminal",
-          "aubergine",
-          "amber"
+          "grey-bold",
+          "white-bold",
+          "yellow-bold",
+          "green-bold",
+          "pink-bold",
+          "orange-bold",
+          "purple-bold",
+          "chalkboard-bold",
+          "terminal-bold"
         ]
       },
       "skin": {
@@ -75,6 +86,9 @@
             "type": "boolean"
           },
           "output": {
+            "type": "boolean"
+          },
+          "window": {
             "type": "boolean"
           }
         }
@@ -221,6 +235,15 @@
               ]
             ]
           }
+        }
+      }
+    },
+    {
+      "params": {
+        "program": "SUBROUTINE total(a, b)\n   RETURN a + b\nENDSUBROUTINE\n\nOUTPUT total(2, 3)",
+        "header": "total",
+        "show": {
+          "window": false
         }
       }
     }

@@ -12,6 +12,87 @@
       "crossSection",
       "length"
     ],
+    "$defs": {
+      "solidPoint": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "centre"
+            ],
+            "properties": {
+              "centre": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mid"
+            ],
+            "properties": {
+              "mid": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "$ref": "#/$defs/solidPoint"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "foot"
+            ],
+            "properties": {
+              "foot": {
+                "$ref": "#/$defs/solidPoint"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "along",
+              "t"
+            ],
+            "properties": {
+              "along": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "$ref": "#/$defs/solidPoint"
+                }
+              },
+              "t": {
+                "type": "number"
+              }
+            }
+          }
+        ]
+      }
+    },
     "properties": {
       "header": {
         "type": "string"
@@ -207,7 +288,10 @@
               ]
             },
             "text": {
-              "type": "string"
+              "type": [
+                "string",
+                "boolean"
+              ]
             }
           }
         }
@@ -321,12 +405,225 @@
         "additionalProperties": false,
         "properties": {
           "hiddenEdges": {
+            "type": [
+              "boolean",
+              "string"
+            ],
+            "enum": [
+              true,
+              false,
+              "solid"
+            ]
+          },
+          "vertexDots": {
+            "type": "boolean"
+          },
+          "rightAngles": {
             "type": "boolean"
           },
           "faceAreas": {
             "type": "boolean"
           }
         }
+      },
+      "split": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "points": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "at"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24
+            },
+            "at": {
+              "$ref": "#/$defs/solidPoint"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 4
+            }
+          }
+        }
+      },
+      "segments": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to"
+          ],
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/solidPoint"
+            },
+            "to": {
+              "$ref": "#/$defs/solidPoint"
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "solid",
+                "dashed",
+                "dotted"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "highlight": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "angles": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/solidPoint"
+            },
+            "from": {
+              "$ref": "#/$defs/solidPoint"
+            },
+            "to": {
+              "$ref": "#/$defs/solidPoint"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "reflex": {
+              "type": "boolean"
+            },
+            "occlude": {
+              "type": "boolean"
+            },
+            "highlight": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "rightAngles": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/solidPoint"
+            },
+            "from": {
+              "$ref": "#/$defs/solidPoint"
+            },
+            "to": {
+              "$ref": "#/$defs/solidPoint"
+            },
+            "highlight": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "dimensions": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to"
+          ],
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/solidPoint"
+            },
+            "to": {
+              "$ref": "#/$defs/solidPoint"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "occlude": {
+              "type": "boolean"
+            },
+            "highlight": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "viewArrows": {
+        "type": "array",
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "direction"
+          ],
+          "properties": {
+            "direction": {
+              "type": "string",
+              "enum": [
+                "front",
+                "side",
+                "plan"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 16
+            }
+          }
+        }
+      },
+      "dimensionArrows": {
+        "type": "boolean"
       }
     }
   },
@@ -846,6 +1143,214 @@
             "F"
           ]
         }
+      }
+    },
+    {
+      "params": {
+        "crossSection": {
+          "kind": "polygon",
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "length": 1,
+        "unit": "cm",
+        "edgeLabels": "none",
+        "showLength": false,
+        "split": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        "viewArrows": [
+          {
+            "direction": "plan"
+          },
+          {
+            "direction": "front"
+          },
+          {
+            "direction": "side"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "crossSection": {
+          "kind": "rectangle",
+          "width": 3,
+          "height": 4
+        },
+        "length": 12,
+        "unit": "cm",
+        "edgeLabels": "none",
+        "showLength": false,
+        "vertexLabels": {
+          "front": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "back": [
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        "view": {
+          "turn": 65,
+          "tilt": 30
+        },
+        "show": {
+          "hiddenEdges": "solid"
+        },
+        "segments": [
+          {
+            "from": "A",
+            "to": "G"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "5 cm"
+          }
+        ],
+        "rightAngles": [
+          {
+            "at": "C",
+            "from": "A",
+            "to": "G"
+          }
+        ],
+        "dimensions": [
+          {
+            "from": "A",
+            "to": "G",
+            "label": "? cm"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "crossSection": {
+          "kind": "triangle",
+          "base": 10,
+          "height": 6,
+          "apexOffset": 10
+        },
+        "length": 7,
+        "unit": "cm",
+        "edgeLabels": [
+          0
+        ],
+        "view": {
+          "turn": -30,
+          "tilt": 20
+        },
+        "segments": [
+          {
+            "from": "f0",
+            "to": "k2"
+          },
+          {
+            "from": "f0",
+            "to": "k1",
+            "style": "dashed"
+          }
+        ],
+        "rightAngles": [
+          {
+            "at": "k1",
+            "from": "f0",
+            "to": "k2"
+          }
+        ],
+        "angles": [
+          {
+            "at": "f0",
+            "from": "k1",
+            "to": "k2",
+            "occlude": true
+          }
+        ]
       }
     }
   ]

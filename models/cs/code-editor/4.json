@@ -122,13 +122,24 @@
       "theme": {
         "type": "string",
         "enum": [
-          "platinum",
-          "paper",
-          "contrast",
+          "grey",
+          "white",
+          "yellow",
+          "green",
+          "pink",
+          "orange",
+          "purple",
           "chalkboard",
           "terminal",
-          "aubergine",
-          "amber"
+          "grey-bold",
+          "white-bold",
+          "yellow-bold",
+          "green-bold",
+          "pink-bold",
+          "orange-bold",
+          "purple-bold",
+          "chalkboard-bold",
+          "terminal-bold"
         ]
       },
       "show": {
@@ -136,6 +147,9 @@
         "additionalProperties": false,
         "properties": {
           "console": {
+            "type": "boolean"
+          },
+          "window": {
             "type": "boolean"
           }
         }
@@ -241,7 +255,7 @@
       "params": {
         "language": "python",
         "title": "Read and trace",
-        "theme": "paper",
+        "theme": "white",
         "header": "grades.py",
         "editable": false,
         "code": "def grade(mark):\n    if mark >= 70:\n        return \"A\"\n    elif mark >= 50:\n        return \"B\"\n    return \"C\"\n\nfor m in [72, 55, 31]:\n    print(m, grade(m))"
@@ -282,6 +296,16 @@
       "params": {
         "header": "loop.js",
         "code": "// This never stops on its own — the sandbox\n// stops it on a step limit.\nwhile (true) {}"
+      }
+    },
+    {
+      "params": {
+        "language": "python",
+        "code": "def double(n):\n    return n * 2\n\nprint(double(21))",
+        "header": "double.py",
+        "show": {
+          "window": false
+        }
       }
     }
   ]

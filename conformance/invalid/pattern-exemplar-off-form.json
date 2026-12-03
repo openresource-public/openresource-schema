@@ -1,0 +1,145 @@
+{
+  "clause": "blocks/tiles.md, marking: a pattern key's exemplar is written in its form and equals its value",
+  "reason": "the exemplar is not written in the form a(b√3 + c), so the answer every surface shows would be one the marker rejects",
+  "schemaDetectable": false,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Rationalise the denominator of "
+                      },
+                      {
+                        "type": "math",
+                        "attrs": {
+                          "latex": "\\frac{4}{2\\sqrt{3}-4}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ". Give your answer in the form "
+                      },
+                      {
+                        "type": "math",
+                        "attrs": {
+                          "latex": "a(b\\sqrt{3}+c)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Answer: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "match": "latex",
+                "correctAnswer": {
+                  "b1": {
+                    "pattern": "a(b\\sqrt{3}+c)",
+                    "holes": {
+                      "a": {
+                        "neq": 0
+                      },
+                      "b": {
+                        "neq": 0
+                      },
+                      "c": {}
+                    },
+                    "equals": "-2\\sqrt{3}-4",
+                    "exemplar": "-2\\sqrt{3}-4+0\\sqrt{3}"
+                  }
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

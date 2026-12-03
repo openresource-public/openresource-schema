@@ -1,0 +1,189 @@
+{
+  "clause": "blocks/tiles.md, marking: a relation names only its group's slots",
+  "reason": "the relation names b4, which is not a slot of the group, so it can never be put in and the question could never be answered",
+  "schemaDetectable": false,
+  "path": "blocks.q2",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q2": {
+        "id": "q2",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q2-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Fill in the boxes so that the product is a whole number."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q2-t2",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  },
+                  {
+                    "id": "b2"
+                  },
+                  {
+                    "id": "b3"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "math",
+                          "attrs": {
+                            "latex": "(2\\sqrt{2}+7)"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "("
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ") = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b2"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b3"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "match": "latex",
+                "correctAnswer": {
+                  "b1": {
+                    "pattern": "a+b\\sqrt{2}",
+                    "holes": {
+                      "a": {
+                        "integer": true
+                      },
+                      "b": {
+                        "integer": true
+                      }
+                    },
+                    "exemplar": "7-2\\sqrt{2}"
+                  },
+                  "b2": {
+                    "pattern": "p-q",
+                    "holes": {
+                      "p": {
+                        "integer": true
+                      },
+                      "q": {
+                        "integer": true
+                      }
+                    },
+                    "exemplar": "49-8"
+                  },
+                  "b3": {
+                    "pattern": "n",
+                    "holes": {
+                      "n": {
+                        "integer": true
+                      }
+                    },
+                    "exemplar": "41"
+                  }
+                },
+                "groups": [
+                  {
+                    "blanks": [
+                      "b1",
+                      "b2",
+                      "b3"
+                    ],
+                    "relations": [
+                      "(2\\sqrt{2}+7)({b1})={b4}",
+                      "{b2}={b3}"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q2-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q2-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q2"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

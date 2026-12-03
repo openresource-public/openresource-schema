@@ -1,8 +1,42 @@
 {
   "base": "https://openresource-public.github.io/openresource-schema/schemas/",
-  "current": "0.12.4",
+  "current": "0.14.0",
   "digest": "sha256 over the file as served (LF line endings)",
   "versions": {
+    "0.14.0": {
+      "path": "0.14.0/",
+      "files": {
+        "resource.schema.json": {
+          "sha256": "c64269df4894221a87b3e6e550474d84c5ceb0375011bc121f753a1ad080c7fb",
+          "bytes": 10715
+        },
+        "tiles-content.schema.json": {
+          "sha256": "b33950ac6e9a707ed43dab7c941e161db67f0451a9e7afff3ca938e17b5f8448",
+          "bytes": 102487
+        },
+        "tiptap-doc-schema.json": {
+          "sha256": "d0a69ca86257d31cf18f92e2006a4d1a9a4a8ccfc37bc6b3f30b8a5a185f78a7",
+          "bytes": 2914
+        }
+      }
+    },
+    "0.13.0": {
+      "path": "0.13.0/",
+      "files": {
+        "resource.schema.json": {
+          "sha256": "4d8dce05de926f390b5d007d7ca9c323d233c8cbd190b45190fcf8c3416ef0c9",
+          "bytes": 10684
+        },
+        "bento-content.schema.json": {
+          "sha256": "9d526573635cdc2d5254a0796647f30dfd35bc1556ba9ca605cb01831f7152b5",
+          "bytes": 90363
+        },
+        "tiptap-doc-schema.json": {
+          "sha256": "2cf7040ccb3ace1b8c703e1c77b6cb947764a4ae3fb1304ef0486cd33baa21e8",
+          "bytes": 2914
+        }
+      }
+    },
     "0.12.4": {
       "path": "0.12.4/",
       "files": {

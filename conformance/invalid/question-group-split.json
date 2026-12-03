@@ -13,17 +13,11 @@
     "blocks": {
       "a": {
         "id": "a",
-        "type": "bento",
+        "type": "tiles",
         "content": {
           "tiles": [
             {
               "id": "a-t1",
-              "cell": {
-                "col": 1,
-                "row": 1,
-                "w": 12,
-                "h": 6
-              },
               "text": {
                 "type": "doc",
                 "content": [
@@ -39,24 +33,28 @@
                 ]
               }
             }
-          ]
+          ],
+          "layout": {
+            "slide": {
+              "a-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 6
+              }
+            }
+          }
         },
         "role": "question",
         "question": "q3"
       },
       "x": {
         "id": "x",
-        "type": "bento",
+        "type": "tiles",
         "content": {
           "tiles": [
             {
               "id": "x-t1",
-              "cell": {
-                "col": 1,
-                "row": 1,
-                "w": 12,
-                "h": 6
-              },
               "text": {
                 "type": "doc",
                 "content": [
@@ -72,22 +70,26 @@
                 ]
               }
             }
-          ]
-        }
-      },
-      "b": {
-        "id": "b",
-        "type": "bento",
-        "content": {
-          "tiles": [
-            {
-              "id": "b-t1",
-              "cell": {
+          ],
+          "layout": {
+            "slide": {
+              "x-t1": {
                 "col": 1,
                 "row": 1,
                 "w": 12,
                 "h": 6
-              },
+              }
+            }
+          }
+        }
+      },
+      "b": {
+        "id": "b",
+        "type": "tiles",
+        "content": {
+          "tiles": [
+            {
+              "id": "b-t1",
               "text": {
                 "type": "doc",
                 "content": [
@@ -103,7 +105,17 @@
                 ]
               }
             }
-          ]
+          ],
+          "layout": {
+            "slide": {
+              "b-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 6
+              }
+            }
+          }
         },
         "role": "question",
         "question": "q3"

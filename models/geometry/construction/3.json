@@ -131,6 +131,9 @@
             },
             "highlight": {
               "type": "boolean"
+            },
+            "answer": {
+              "type": "boolean"
             }
           },
           "required": [
@@ -344,7 +347,8 @@
         "enum": [
           "line",
           "region",
-          "point"
+          "point",
+          "circle"
         ]
       },
       "toleranceDegrees": {
@@ -360,6 +364,39 @@
     },
     "required": [
       "points"
+    ],
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "constructTarget": {
+              "const": "circle"
+            }
+          },
+          "required": [
+            "constructTarget"
+          ]
+        },
+        "then": {
+          "required": [
+            "arcs"
+          ],
+          "properties": {
+            "arcs": {
+              "contains": {
+                "required": [
+                  "answer"
+                ],
+                "properties": {
+                  "answer": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     ]
   },
   "examples": [
@@ -1054,6 +1091,78 @@
         ],
         "construct": true,
         "constructTarget": "point"
+      }
+    },
+    {
+      "params": {
+        "view": {
+          "x": [
+            -1,
+            11
+          ],
+          "y": [
+            -2,
+            10
+          ]
+        },
+        "points": [
+          {
+            "name": "P",
+            "at": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Q",
+            "at": [
+              9,
+              7
+            ]
+          },
+          {
+            "name": "R",
+            "at": [
+              2,
+              8
+            ]
+          },
+          {
+            "name": "M",
+            "at": [
+              5,
+              4
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "from": "P",
+            "to": "Q",
+            "role": "given"
+          },
+          {
+            "from": "Q",
+            "to": "R",
+            "role": "given"
+          },
+          {
+            "from": "R",
+            "to": "P",
+            "role": "given"
+          }
+        ],
+        "arcs": [
+          {
+            "center": "M",
+            "radius": {
+              "to": "P"
+            },
+            "answer": true
+          }
+        ],
+        "construct": true,
+        "constructTarget": "circle"
       }
     },
     {

@@ -1,0 +1,223 @@
+{
+  "clause": "blocks/tiles.md, response modes: a label's targets are the model's own regions, so a key naming one the figure lacks is refused",
+  "reason": "the key puts the cross in region r4, but the area grid has only the regions r1, r2 and r3: no placement could ever be marked right",
+  "schemaDetectable": false,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "explanation": [
+          "q1-sol"
+        ],
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A is the plan of a 3 by 2 by 1 cuboid and B its side elevation. Match each letter to its rectangle, and the cross to the rectangle that is neither."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-fig",
+              "model": {
+                "ref": "geometry/area-grid@1",
+                "params": {
+                  "grid": {
+                    "cols": 7,
+                    "rows": 3
+                  },
+                  "shapes": [
+                    {
+                      "id": "r1",
+                      "fill": "none",
+                      "rects": [
+                        [
+                          0,
+                          0,
+                          3,
+                          2
+                        ]
+                      ]
+                    },
+                    {
+                      "id": "r2",
+                      "fill": "none",
+                      "rects": [
+                        [
+                          3,
+                          0,
+                          2,
+                          2
+                        ]
+                      ]
+                    },
+                    {
+                      "id": "r3",
+                      "fill": "none",
+                      "rects": [
+                        [
+                          5,
+                          1,
+                          1,
+                          1
+                        ]
+                      ]
+                    }
+                  ],
+                  "show": {
+                    "area": false
+                  }
+                },
+                "altText": "Squared paper with three unshaded rectangles: 3 by 2, 2 by 2 and 1 by 1."
+              },
+              "responseMode": "place-pieces",
+              "tokens": [
+                "A",
+                "B",
+                "✗"
+              ],
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "r1": "A",
+                  "r2": "B",
+                  "r4": "✗"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "q1-fig": {
+                "col": 1,
+                "row": 2,
+                "w": 12,
+                "h": 5
+              }
+            }
+          }
+        }
+      },
+      "q1-sol": {
+        "id": "q1-sol",
+        "type": "tiles",
+        "heading": "Worked solution",
+        "content": {
+          "tiles": [
+            {
+              "id": "sol-fig",
+              "model": {
+                "ref": "geometry/area-grid@1",
+                "params": {
+                  "grid": {
+                    "cols": 7,
+                    "rows": 3
+                  },
+                  "shapes": [
+                    {
+                      "id": "r1",
+                      "fill": "none",
+                      "rects": [
+                        [
+                          0,
+                          0,
+                          3,
+                          2
+                        ]
+                      ],
+                      "label": "A"
+                    },
+                    {
+                      "id": "r2",
+                      "fill": "none",
+                      "rects": [
+                        [
+                          3,
+                          0,
+                          2,
+                          2
+                        ]
+                      ],
+                      "label": "B"
+                    },
+                    {
+                      "id": "r3",
+                      "fill": "none",
+                      "rects": [
+                        [
+                          5,
+                          1,
+                          1,
+                          1
+                        ]
+                      ],
+                      "label": "✗"
+                    }
+                  ],
+                  "show": {
+                    "area": false
+                  }
+                },
+                "altText": "The three rectangles lettered A, B and a cross."
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "sol-fig": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 6
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Check",
+        "sequence": [
+          "q1",
+          "q1-sol"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "clause": "blocks/tiles.md, marking: a oneOf group's slot keys are the words of one row",
+  "reason": "the exemplar pairs age with Devon, which no row of the list accepts together, so the answer shown would be one the marker rejects",
+  "schemaDetectable": false,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A sample of people who live in the UK is to be stratified. Name a way to split the population, and one group it would make."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  },
+                  {
+                    "id": "b2"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "The population could be split by "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ". One of its groups is "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b2"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "b1": "age",
+                  "b2": "Devon"
+                },
+                "groups": [
+                  {
+                    "blanks": [
+                      "b1",
+                      "b2"
+                    ],
+                    "oneOf": [
+                      [
+                        [
+                          "age",
+                          "age group"
+                        ],
+                        [
+                          "under 18",
+                          "18 to 30",
+                          "over 65",
+                          "children"
+                        ]
+                      ],
+                      [
+                        [
+                          "region",
+                          "county",
+                          "where they live"
+                        ],
+                        [
+                          "Devon",
+                          "Scotland",
+                          "the North East"
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

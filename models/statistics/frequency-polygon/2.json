@@ -106,7 +106,23 @@
             "type": "string"
           },
           "showNumbers": {
-            "type": "boolean"
+            "enum": [
+              true,
+              false,
+              "pupil"
+            ]
+          },
+          "xLabelKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "yLabelKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -432,6 +448,50 @@
                 "from": 40,
                 "to": 50,
                 "frequency": 12
+              }
+            ]
+          }
+        ],
+        "showPolygons": false
+      }
+    },
+    {
+      "params": {
+        "axes": {
+          "xLabel": "Reaction time (ms)",
+          "xLabelKeys": [
+            "reaction",
+            "time"
+          ],
+          "showNumbers": "pupil"
+        },
+        "series": [
+          {
+            "classes": [
+              {
+                "from": 200,
+                "to": 250,
+                "frequency": 4
+              },
+              {
+                "from": 250,
+                "to": 300,
+                "frequency": 11
+              },
+              {
+                "from": 300,
+                "to": 350,
+                "frequency": 17
+              },
+              {
+                "from": 350,
+                "to": 400,
+                "frequency": 8
+              },
+              {
+                "from": 400,
+                "to": 450,
+                "frequency": 3
               }
             ]
           }

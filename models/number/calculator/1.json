@@ -1,0 +1,854 @@
+{
+  "ref": "number/calculator@1",
+  "family": "number",
+  "name": "calculator",
+  "version": 1,
+  "title": "Calculator",
+  "responseModes": [
+    "run-value"
+  ],
+  "interface": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "profile": {
+        "type": "string",
+        "enum": [
+          "basic",
+          "natural"
+        ]
+      },
+      "preset": {
+        "type": "string",
+        "enum": [
+          "primary-england",
+          "gcse-england",
+          "igcse-cambridge",
+          "national-5-scotland",
+          "leaving-cert-ireland",
+          "seab-singapore",
+          "hsc-nsw",
+          "ncea-new-zealand",
+          "sbac-grade-6",
+          "sbac-grades-7-8",
+          "brevet-france",
+          "msa-germany",
+          "nsc-south-africa",
+          "a-level-england",
+          "abitur-wtr-germany",
+          "act-usa"
+        ]
+      },
+      "angle": {
+        "type": "string",
+        "enum": [
+          "degrees",
+          "radians",
+          "gradians"
+        ]
+      },
+      "decimal": {
+        "type": "string",
+        "enum": [
+          "point",
+          "comma"
+        ]
+      },
+      "log": {
+        "type": "string",
+        "enum": [
+          "log",
+          "lg"
+        ]
+      },
+      "fractions": {
+        "type": "string",
+        "enum": [
+          "improper",
+          "mixed"
+        ]
+      },
+      "calculations": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "input"
+          ],
+          "properties": {
+            "input": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            "occlude": {
+              "type": "boolean"
+            },
+            "highlight": {
+              "type": "boolean"
+            },
+            "form": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "decimal"
+              ]
+            }
+          }
+        }
+      },
+      "entry": {
+        "type": "string",
+        "maxLength": 400
+      },
+      "memory": {
+        "type": "number"
+      },
+      "editable": {
+        "oneOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "data"
+            ]
+          }
+        ]
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "calc",
+          "complex",
+          "basen",
+          "matrix",
+          "vector",
+          "stat",
+          "dist",
+          "table",
+          "equation",
+          "inequality",
+          "ratio"
+        ]
+      },
+      "modes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "complex",
+            "basen",
+            "matrix",
+            "vector",
+            "stat",
+            "dist",
+            "table",
+            "equation",
+            "inequality",
+            "ratio"
+          ]
+        },
+        "uniqueItems": true
+      },
+      "keys": {
+        "type": "array",
+        "maxItems": 60,
+        "items": {
+          "type": "string"
+        }
+      },
+      "solver": {
+        "type": "boolean"
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "norm1",
+          "norm2",
+          "fix0",
+          "fix1",
+          "fix2",
+          "fix3",
+          "fix4",
+          "fix5",
+          "fix6",
+          "fix7",
+          "fix8",
+          "fix9",
+          "sci0",
+          "sci1",
+          "sci2",
+          "sci3",
+          "sci4",
+          "sci5",
+          "sci6",
+          "sci7",
+          "sci8",
+          "sci9"
+        ]
+      },
+      "recurring": {
+        "type": "boolean"
+      },
+      "complexForm": {
+        "type": "string",
+        "enum": [
+          "rect",
+          "polar"
+        ]
+      },
+      "frequency": {
+        "type": "boolean"
+      },
+      "tableFunctions": {
+        "type": "string",
+        "enum": [
+          "f(x)",
+          "f(x), g(x)"
+        ]
+      },
+      "variables": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "A": {
+            "type": "number"
+          },
+          "B": {
+            "type": "number"
+          },
+          "C": {
+            "type": "number"
+          },
+          "D": {
+            "type": "number"
+          },
+          "E": {
+            "type": "number"
+          },
+          "F": {
+            "type": "number"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        }
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "statistics": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "x"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "one",
+              "lin",
+              "quad",
+              "log",
+              "eexp",
+              "abexp",
+              "pow",
+              "inv"
+            ]
+          },
+          "x": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 160
+          },
+          "y": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 160
+          },
+          "freq": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "maxItems": 160
+          },
+          "show": {
+            "type": "string",
+            "enum": [
+              "editor",
+              "results",
+              "line"
+            ]
+          }
+        }
+      },
+      "distribution": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "normalPD",
+              "normalCD",
+              "inverseNormal",
+              "binomialPD",
+              "binomialCD",
+              "poissonPD",
+              "poissonCD"
+            ]
+          },
+          "x": {
+            "type": "number"
+          },
+          "mu": {
+            "type": "number"
+          },
+          "sigma": {
+            "type": "number"
+          },
+          "lower": {
+            "type": "number"
+          },
+          "upper": {
+            "type": "number"
+          },
+          "area": {
+            "type": "number"
+          },
+          "N": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "p": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "lambda": {
+            "type": "number"
+          },
+          "show": {
+            "type": "string",
+            "enum": [
+              "form",
+              "result"
+            ]
+          }
+        }
+      },
+      "table": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "f"
+        ],
+        "properties": {
+          "f": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "g": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "step": {
+            "type": "number"
+          },
+          "show": {
+            "type": "string",
+            "enum": [
+              "entry",
+              "table"
+            ]
+          }
+        }
+      },
+      "matrices": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "A": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "B": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "C": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "D": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "vectors": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "A": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "B": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "C": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "D": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "base": {
+        "type": "string",
+        "enum": [
+          "dec",
+          "hex",
+          "bin",
+          "oct"
+        ]
+      },
+      "equation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "size",
+          "coefficients"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "simultaneous",
+              "polynomial"
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 4
+          },
+          "coefficients": {
+            "type": "array"
+          },
+          "show": {
+            "type": "string",
+            "enum": [
+              "grid",
+              "result"
+            ]
+          }
+        }
+      },
+      "inequality": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "degree",
+          "op",
+          "coefficients"
+        ],
+        "properties": {
+          "degree": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 4
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              ">",
+              "<",
+              ">=",
+              "<="
+            ]
+          },
+          "coefficients": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "show": {
+            "type": "string",
+            "enum": [
+              "grid",
+              "result"
+            ]
+          }
+        }
+      },
+      "ratio": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "form",
+          "a",
+          "b",
+          "c"
+        ],
+        "properties": {
+          "form": {
+            "type": "string",
+            "enum": [
+              "A:B=X:D",
+              "A:B=C:X"
+            ]
+          },
+          "a": {
+            "type": "number"
+          },
+          "b": {
+            "type": "number"
+          },
+          "c": {
+            "type": "number"
+          },
+          "show": {
+            "type": "string",
+            "enum": [
+              "form",
+              "result"
+            ]
+          }
+        }
+      },
+      "show": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "window": {
+            "type": "boolean"
+          }
+        }
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "grey",
+          "white",
+          "yellow",
+          "green",
+          "pink",
+          "orange",
+          "purple",
+          "chalkboard",
+          "terminal",
+          "white-bold"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "params": {
+        "show": {
+          "window": false
+        },
+        "calculations": [
+          {
+            "input": "(1 + √2)^3"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "profile": "natural",
+        "calculations": [
+          {
+            "input": "6.4^2 + 3.9^2"
+          },
+          {
+            "input": "√Ans"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "preset": "gcse-england"
+      }
+    },
+    {
+      "params": {
+        "profile": "basic",
+        "calculations": [
+          {
+            "input": "2 + 3 × 4 =",
+            "occlude": true
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "profile": "natural",
+        "fractions": "mixed",
+        "calculations": [
+          {
+            "input": "3.6E5 × 2.5E-3 ÷ (1 + √5)"
+          },
+          {
+            "input": "2 3/4 ÷ 1 1/5 + sin(60)"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "profile": "natural",
+        "decimal": "comma",
+        "log": "lg",
+        "calculations": [
+          {
+            "input": "lg(2000)"
+          },
+          {
+            "input": "2.5 × 1.6"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "mode": "stat",
+        "statistics": {
+          "type": "one",
+          "x": [
+            2,
+            4,
+            4,
+            4,
+            5,
+            5,
+            7,
+            9
+          ],
+          "show": "results"
+        }
+      }
+    },
+    {
+      "params": {
+        "mode": "stat",
+        "statistics": {
+          "type": "lin",
+          "x": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": [
+            2,
+            3,
+            5,
+            4,
+            6
+          ],
+          "show": "results"
+        }
+      }
+    },
+    {
+      "params": {
+        "preset": "a-level-england",
+        "mode": "dist",
+        "distribution": {
+          "type": "binomialPD",
+          "x": 3,
+          "N": 10,
+          "p": 0.3,
+          "show": "result"
+        }
+      }
+    },
+    {
+      "params": {
+        "mode": "table",
+        "table": {
+          "f": "x^2 + 1",
+          "start": 1,
+          "end": 4,
+          "step": 1,
+          "show": "table"
+        }
+      }
+    },
+    {
+      "params": {
+        "mode": "equation",
+        "equation": {
+          "type": "polynomial",
+          "size": 2,
+          "coefficients": [
+            1,
+            -2,
+            -1
+          ],
+          "show": "result"
+        }
+      }
+    },
+    {
+      "params": {
+        "mode": "equation",
+        "equation": {
+          "type": "simultaneous",
+          "size": 2,
+          "coefficients": [
+            [
+              2,
+              1,
+              5
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "show": "result"
+        }
+      }
+    },
+    {
+      "params": {
+        "mode": "inequality",
+        "inequality": {
+          "degree": 2,
+          "op": "<=",
+          "coefficients": [
+            1,
+            0,
+            -4
+          ],
+          "show": "result"
+        }
+      }
+    },
+    {
+      "params": {
+        "mode": "matrix",
+        "matrices": {
+          "A": [
+            [
+              4,
+              7
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        },
+        "keys": [
+          "Det(",
+          "mat:A",
+          ")",
+          "="
+        ]
+      }
+    },
+    {
+      "params": {
+        "preset": "abitur-wtr-germany"
+      }
+    },
+    {
+      "params": {
+        "profile": "natural",
+        "theme": "chalkboard",
+        "calculations": [
+          {
+            "input": "1"
+          },
+          {
+            "input": "√(2Ans + 3)"
+          }
+        ]
+      }
+    }
+  ]
+}

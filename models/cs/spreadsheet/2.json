@@ -103,8 +103,27 @@
                     ]
                   }
                 },
-                "required": [
-                  "value"
+                "anyOf": [
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "format"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "bold"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "highlight"
+                    ]
+                  }
                 ]
               }
             ]
@@ -160,13 +179,10 @@
       "theme": {
         "type": "string",
         "enum": [
-          "platinum",
-          "paper",
-          "contrast",
-          "chalkboard",
-          "terminal",
-          "aubergine",
-          "amber"
+          "grey",
+          "white",
+          "grey-bold",
+          "white-bold"
         ]
       },
       "cols": {
@@ -178,6 +194,31 @@
         "type": "integer",
         "minimum": 2,
         "maximum": 40
+      },
+      "columns": {
+        "type": "object",
+        "additionalProperties": false,
+        "patternProperties": {
+          "^[A-Z]$": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "general",
+                  "currency",
+                  "percent",
+                  "1dp",
+                  "2dp"
+                ]
+              },
+              "bold": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
       },
       "colWidths": {
         "type": "object",
@@ -202,6 +243,9 @@
             "type": "boolean"
           },
           "formulas": {
+            "type": "boolean"
+          },
+          "window": {
             "type": "boolean"
           }
         }
@@ -793,6 +837,34 @@
         "colWidths": {
           "A": 100,
           "D": 90
+        }
+      }
+    },
+    {
+      "params": {
+        "header": "costs.xlsx",
+        "cols": 4,
+        "cells": {
+          "A1": {
+            "value": "Item",
+            "bold": true
+          },
+          "B1": {
+            "value": "Cost",
+            "bold": true
+          },
+          "B2": {
+            "format": "currency"
+          },
+          "B3": {
+            "format": "currency"
+          }
+        },
+        "columns": {
+          "D": {
+            "format": "currency",
+            "bold": true
+          }
         }
       }
     }

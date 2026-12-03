@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.12.4/tiptap-doc-schema.json",
+  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.14.0/tiptap-doc-schema.json",
   "title": "richText document",
   "description": "TipTap (ProseMirror) JSON document. The shape every text-bearing field in the resource schema points at.",
   "type": "object",
@@ -31,18 +31,18 @@
         "type": {
           "type": "string",
           "minLength": 1,
-          "description": "Node type. Canonical values: `paragraph`, `heading`, `bulletList`, `orderedList`, `listItem`, `blockquote`, `codeBlock`, `horizontalRule`, `text`, `math`, `hardBreak`, `image`. Renderers ignore unknown types."
+          "description": "Node type. Canonical values: `paragraph`, `heading`, `bulletList`, `orderedList`, `listItem`, `blockquote`, `codeBlock`, `horizontalRule`, `text`, `math`, `hardBreak`, `image`, and `gap` (in a gaps template only). Renderers ignore unknown types."
         },
         "attrs": {
           "type": "object",
-          "description": "Node-type-specific attributes. E.g. `heading.level: 1-6`, `math.latex: string` + `math.display: boolean` (false = inline, true = own centred line), `image.src: string`."
+          "description": "Node-type-specific attributes. E.g. `heading.level: 1-6`, `math.latex: string` + `math.display: boolean` (false = inline, true = own centred line), `image.src: string`, `gap.id: string` (the blank it places)."
         },
         "content": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/node"
           },
-          "description": "Child nodes. Absent on leaf nodes (text, math, hardBreak, image, horizontalRule)."
+          "description": "Child nodes. Absent on leaf nodes (text, math, hardBreak, image, horizontalRule, gap)."
         },
         "marks": {
           "type": "array",
@@ -71,7 +71,7 @@
         },
         "attrs": {
           "type": "object",
-          "description": "Mark-type-specific attributes. E.g. `link.href: string`, `textStyle.color: string`. `highlight.color` and `underline.color` name a marker: `yellow` (the default when absent), `green`, `blue`, `pink`, `orange` or `purple`."
+          "description": "Mark-type-specific attributes. E.g. `link.href: string`, `textStyle.color: string`. `highlight.color` and `underline.color` name a marker: `yellow` (the default when absent), `green`, `blue`, `pink`, `orange` or `purple`. On a text tile, `highlight.annotation` and `underline.annotation` name one of the tile's annotations by id: the marked words are what that note is about."
         }
       },
       "required": [

@@ -1,0 +1,549 @@
+{
+  "step": "migrate_0_13_gapsDoc",
+  "from": "0.12",
+  "to": "0.13",
+  "before": {
+    "id": "lesson-gaps",
+    "type": "resource",
+    "title": "Iteration",
+    "meta": {
+      "schemaVersion": "0.12.3"
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "assessment",
+        "heading": "Questions"
+      }
+    },
+    "sequence": [
+      {
+        "sectionId": "s1",
+        "blockIds": [
+          "q1",
+          "q2",
+          "q3"
+        ]
+      }
+    ],
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "bento",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Use the iteration formula to find the area."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "t",
+              "cell": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Give your answer to 1 decimal place."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "a",
+              "cell": {
+                "col": 1,
+                "row": 2,
+                "w": 12,
+                "h": 1
+              },
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  },
+                  {
+                    "id": "b2"
+                  }
+                ],
+                "template": [
+                  {
+                    "text": "When **x** = 1: area = "
+                  },
+                  {
+                    "blank": "b1"
+                  },
+                  {
+                    "text": " m², and *y* = "
+                  },
+                  {
+                    "blank": "b2"
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "b1": "12.5",
+                  "b2": "3"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "q2": {
+        "id": "q2",
+        "type": "bento",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "roots",
+              "cell": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "r1",
+                    "input": "math"
+                  },
+                  {
+                    "id": "r2",
+                    "input": "math"
+                  }
+                ],
+                "template": [
+                  {
+                    "blank": "r1"
+                  },
+                  {
+                    "text": "  "
+                  },
+                  {
+                    "blank": "r2"
+                  }
+                ],
+                "wordBank": [
+                  "glucose",
+                  "**light**"
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "r1": [
+                    "x=2"
+                  ],
+                  "r2": [
+                    "x=-3"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "q3": {
+        "id": "q3",
+        "type": "bento",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "done",
+              "cell": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "math",
+                          "attrs": {
+                            "latex": "x ="
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "b1": "4"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "after": {
+    "id": "lesson-gaps",
+    "type": "resource",
+    "title": "Iteration",
+    "meta": {
+      "schemaVersion": "0.13"
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "assessment",
+        "heading": "Questions"
+      }
+    },
+    "sequence": [
+      {
+        "sectionId": "s1",
+        "blockIds": [
+          "q1",
+          "q2",
+          "q3"
+        ]
+      }
+    ],
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "bento",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Use the iteration formula to find the area."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "t",
+              "cell": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Give your answer to 1 decimal place."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "a",
+              "cell": {
+                "col": 1,
+                "row": 2,
+                "w": 12,
+                "h": 1
+              },
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  },
+                  {
+                    "id": "b2"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "When "
+                        },
+                        {
+                          "type": "text",
+                          "text": "x",
+                          "marks": [
+                            {
+                              "type": "bold"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " = 1: area = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " m², and "
+                        },
+                        {
+                          "type": "text",
+                          "text": "y",
+                          "marks": [
+                            {
+                              "type": "italic"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b2"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "b1": "12.5",
+                  "b2": "3"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "q2": {
+        "id": "q2",
+        "type": "bento",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "roots",
+              "cell": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "r1",
+                    "input": "math"
+                  },
+                  {
+                    "id": "r2",
+                    "input": "math"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "r1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "  "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "r2"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "wordBank": [
+                  {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "glucose"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "light",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "r1": [
+                    "x=2"
+                  ],
+                  "r2": [
+                    "x=-3"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "q3": {
+        "id": "q3",
+        "type": "bento",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "done",
+              "cell": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "math",
+                          "attrs": {
+                            "latex": "x ="
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "b1": "4"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

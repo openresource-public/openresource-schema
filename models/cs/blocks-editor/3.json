@@ -2345,6 +2345,9 @@
           "stage": {
             "type": "boolean"
           },
+          "window": {
+            "type": "boolean"
+          },
           "ran": {
             "type": "boolean"
           }
@@ -2353,10 +2356,54 @@
       "header": {
         "type": "string",
         "maxLength": 60
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "white",
+          "grey"
+        ]
+      },
+      "speed": {
+        "type": "string",
+        "enum": [
+          "watch",
+          "slow",
+          "1×",
+          "turbo"
+        ]
       }
     }
   },
   "examples": [
+    {
+      "params": {
+        "sprite": "robot",
+        "script": [
+          {
+            "op": "pen-down"
+          },
+          {
+            "op": "repeat",
+            "times": 4,
+            "body": [
+              {
+                "op": "move",
+                "steps": 100
+              },
+              {
+                "op": "turn-right",
+                "degrees": 90
+              }
+            ]
+          }
+        ],
+        "show": {
+          "window": false,
+          "stage": false
+        }
+      }
+    },
     {
       "params": {
         "sprite": "robot",

@@ -11,6 +11,39 @@
   ],
   "interface": {
     "type": "object",
+    "$defs": {
+      "plotCurveTarget": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fn": {
+            "type": "string"
+          },
+          "xs": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "tolerance": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "label": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^(?:accent|accent-[2-5]|ink|muted|scaffold|#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(?:rgb|rgba|hsl|hsla)\\(\\s*[0-9.,%\\s/]+\\)|[a-zA-Z]{3,20})$"
+          }
+        },
+        "required": [
+          "fn",
+          "xs"
+        ]
+      }
+    },
     "additionalProperties": false,
     "properties": {
       "axes": {
@@ -40,6 +73,20 @@
           "yStep": {
             "type": "number",
             "exclusiveMinimum": 0
+          },
+          "xLabelStep": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "yLabelStep": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "majorGrid": {
+            "type": "boolean"
+          },
+          "arrows": {
+            "type": "boolean"
           },
           "equalAspect": {
             "type": "boolean"
@@ -105,6 +152,9 @@
         }
       },
       "grid": {
+        "type": "boolean"
+      },
+      "frame": {
         "type": "boolean"
       },
       "monochrome": {
@@ -183,6 +233,10 @@
             },
             "highlight": {
               "type": "boolean"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^(?:accent|accent-[2-5]|ink|muted|scaffold|#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(?:rgb|rgba|hsl|hsla)\\(\\s*[0-9.,%\\s/]+\\)|[a-zA-Z]{3,20})$"
             }
           },
           "anyOf": [
@@ -346,27 +400,17 @@
         "type": "boolean"
       },
       "plotCurve": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "fn": {
-            "type": "string"
+        "oneOf": [
+          {
+            "$ref": "#/$defs/plotCurveTarget"
           },
-          "xs": {
+          {
             "type": "array",
+            "maxItems": 4,
             "items": {
-              "type": "number"
-            },
-            "minItems": 2
-          },
-          "tolerance": {
-            "type": "number",
-            "exclusiveMinimum": 0
+              "$ref": "#/$defs/plotCurveTarget"
+            }
           }
-        },
-        "required": [
-          "fn",
-          "xs"
         ]
       },
       "transformCurve": {
@@ -1184,6 +1228,142 @@
           ]
         },
         "caption": "On the grid, draw the graph of y = 4 ÷ x"
+      }
+    },
+    {
+      "params": {
+        "axes": {
+          "x": [
+            -1,
+            4
+          ],
+          "y": [
+            -6,
+            8
+          ],
+          "xStep": 1,
+          "yStep": 1
+        },
+        "plotCurve": [
+          {
+            "fn": "2x - 3",
+            "xs": [
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "label": "y = 2x − 3"
+          },
+          {
+            "fn": "6 - x",
+            "xs": [
+              -1,
+              1,
+              3
+            ],
+            "label": "y = 6 − x"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "axes": {
+          "x": [
+            -3,
+            3
+          ],
+          "y": [
+            -30,
+            30
+          ],
+          "xStep": 0.2,
+          "yStep": 2,
+          "xLabelStep": 1,
+          "yLabelStep": 10,
+          "majorGrid": true,
+          "arrows": false
+        },
+        "plotCurve": {
+          "fn": "x^3 - 3x + 2",
+          "xs": [
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "params": {
+        "axes": {
+          "x": [
+            -3,
+            3
+          ],
+          "y": [
+            -6,
+            6
+          ],
+          "xStep": 1,
+          "yStep": 2,
+          "arrows": false
+        },
+        "frame": true,
+        "curves": [
+          {
+            "fn": "-x^3",
+            "label": "y = −x³"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "axes": {
+          "x": [
+            -1,
+            4
+          ],
+          "y": [
+            -6,
+            8
+          ],
+          "xStep": 1,
+          "yStep": 1
+        },
+        "curves": [
+          {
+            "fn": "2x - 3",
+            "label": "y = 2x − 3",
+            "domain": [
+              -1,
+              4
+            ]
+          },
+          {
+            "fn": "6 - x",
+            "label": "y = 6 − x",
+            "domain": [
+              -1,
+              4
+            ],
+            "color": "accent-2"
+          }
+        ],
+        "features": [
+          {
+            "type": "intersection",
+            "guides": true
+          }
+        ]
       }
     },
     {

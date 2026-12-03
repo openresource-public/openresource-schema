@@ -2,7 +2,7 @@
 
 What a version of the Open Resource schema promises. Each clause has a stable identifier (`OR-VER-nnn`); later versions add clauses and never renumber.
 
-The current schema version is **0.12.4**.
+The current schema version is **0.14.0**.
 
 ## Three version lines
 
@@ -25,7 +25,7 @@ Each line bumps only for its own kind of change. The tiptap rich-text schema rid
 ## What breaks
 
 - **OR-VER-010.** Breaking: a field removed or renamed; a type or enum narrowed; a required field added; a default that changes what renders or what marks correct; a validator or marker refusing what it accepted.
-- **OR-VER-011.** Everything else is additive, including a new value in a vocabulary.
+- **OR-VER-011.** Everything else is additive, including a new value in a vocabulary, and a definition given to a key the schema left undefined: such a key carried no guarantee.
 
 ## Readers
 
@@ -50,7 +50,7 @@ Each line bumps only for its own kind of change. The tiptap rich-text schema rid
 
 - **OR-VER-050.** Open Resource reads each minor for at least twelve months after the next minor ships, migrating on read.
 - **OR-VER-051.** The public repository keeps every published version forever. Nothing published changes meaning in place.
-- **OR-VER-052.** `migrations/` carries the chain to the current version as dependency-free code with a fixture per step, so any reader can bring an old document forward. Its scope is every document whose blocks are all `bento`, which is every document written since the block consolidation of July 2026; a document with retired block types is reported as unsupported and left as it is. `conformance/` carries documents that must and must not validate, with the rule each breaks.
+- **OR-VER-052.** `migrations/` carries the chain to the current version as dependency-free code with a fixture per step, so any reader can bring an old document forward. Its scope is every document whose blocks are all of the one block type (`bento` before 0.14, `tiles` from it), which is every document written since the block consolidation of July 2026; a document with retired block types is reported as unsupported and left as it is. `conformance/` carries documents that must and must not validate, with the rule each breaks.
 
 ## Models
 

@@ -1,0 +1,104 @@
+{
+  "clause": "blocks/bento.md, marking: every blank in a gaps tile is placed exactly once in its template",
+  "reason": "a blank with a key that no gap node places, so no pupil can answer it",
+  "schemaDetectable": false,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "A rectangle is 3 cm by 4 cm."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "a"
+                  },
+                  {
+                    "id": "b"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Area = "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "a"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "a": "12",
+                  "b": "7"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "assessment",
+        "heading": "Questions",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ]
+  }
+}

@@ -5,22 +5,16 @@
     "type": "resource",
     "title": "A resource",
     "meta": {
-      "schemaVersion": "0.12.4"
+      "schemaVersion": "0.14.0"
     },
     "blocks": {
       "q1": {
         "id": "q1",
-        "type": "bento",
+        "type": "tiles",
         "content": {
           "tiles": [
             {
               "id": "q1-t1",
-              "cell": {
-                "col": 1,
-                "row": 1,
-                "w": 12,
-                "h": 6
-              },
               "text": {
                 "type": "doc",
                 "content": [
@@ -36,7 +30,17 @@
                 ]
               }
             }
-          ]
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 6
+              }
+            }
+          }
         },
         "role": "question",
         "explanation": [
@@ -45,17 +49,11 @@
       },
       "q1-ans": {
         "id": "q1-ans",
-        "type": "bento",
+        "type": "tiles",
         "content": {
           "tiles": [
             {
               "id": "q1-ans-t1",
-              "cell": {
-                "col": 1,
-                "row": 1,
-                "w": 12,
-                "h": 6
-              },
               "text": {
                 "type": "doc",
                 "content": [
@@ -71,7 +69,17 @@
                 ]
               }
             }
-          ]
+          ],
+          "layout": {
+            "slide": {
+              "q1-ans-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 6
+              }
+            }
+          }
         }
       }
     },

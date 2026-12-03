@@ -1,0 +1,133 @@
+{
+  "clause": "blocks/tiles.md, marking: a point key shows an exemplar point that lies on its own equation",
+  "reason": "the exemplar a point key shows as its answer does not lie on its own equation, so the answer key would print a point the marker rejects",
+  "schemaDetectable": false,
+  "path": "blocks.q2",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q2": {
+        "id": "q2",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Check your equation by substituting two points which are on the line."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "q2-t1",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "p1"
+                  },
+                  {
+                    "id": "p2"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Point 1: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "p1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "   Point 2: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "p2"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "p1": {
+                    "satisfies": "2y-5x=10",
+                    "exemplar": "(-2, 0)"
+                  },
+                  "p2": {
+                    "satisfies": "2y-5x=10",
+                    "exemplar": "(1, 1)"
+                  }
+                },
+                "groups": [
+                  {
+                    "blanks": [
+                      "p1",
+                      "p2"
+                    ],
+                    "distinct": true
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q2-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q2"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

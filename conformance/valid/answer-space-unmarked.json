@@ -1,23 +1,20 @@
 {
-  "clause": "bento-content.schema.json: every tile has a cell",
-  "reason": "a text tile with no cell",
-  "schemaDetectable": true,
-  "path": "blocks.b1",
+  "reason": "a task posed without marks: a text tile with an answer space and no marking, on a block that declares its role",
   "document": {
     "id": "res-1",
     "type": "resource",
     "title": "A resource",
     "meta": {
-      "schemaVersion": "0.12.0"
+      "schemaVersion": "0.14.0"
     },
     "blocks": {
-      "b1": {
-        "id": "b1",
-        "type": "bento",
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
         "content": {
           "tiles": [
             {
-              "id": "t1",
+              "id": "q1-t1",
               "text": {
                 "type": "doc",
                 "content": [
@@ -26,15 +23,30 @@
                     "content": [
                       {
                         "type": "text",
-                        "text": "x"
+                        "text": "Explain why the Vikings raided monasteries."
                       }
                     ]
                   }
                 ]
+              },
+              "response": {
+                "kind": "free-text",
+                "lines": 6
               }
             }
-          ]
-        }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 6
+              }
+            }
+          }
+        },
+        "role": "question"
       }
     },
     "sections": {
@@ -43,7 +55,7 @@
         "type": "learning-cycle",
         "heading": "Teach",
         "sequence": [
-          "b1"
+          "q1"
         ]
       }
     },

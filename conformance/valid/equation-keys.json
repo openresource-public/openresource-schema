@@ -1,0 +1,409 @@
+{
+  "reason": "a multiples key (any non-zero integer multiple of 2y - 5x = 10 in that form), two point keys that each take a point on the line and must differ, and a pairs group whose tuples and their entries go in any order (each triangle's angles, one blank each)",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Work out the equation of the line in the form ax + by = c where a, b and c are integers."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1",
+                    "input": "math"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "b1": {
+                    "multiples": "2y-5x=10",
+                    "integer": true
+                  }
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      },
+      "q2": {
+        "id": "q2",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Check your equation by substituting two points which are on the line."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "q2-t1",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "p1"
+                  },
+                  {
+                    "id": "p2"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Point 1: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "p1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "   Point 2: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "p2"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "p1": {
+                    "satisfies": "2y-5x=10",
+                    "exemplar": "(-2, 0)"
+                  },
+                  "p2": {
+                    "satisfies": "2y-5x=10",
+                    "exemplar": "(6, 20)"
+                  }
+                },
+                "groups": [
+                  {
+                    "blanks": [
+                      "p1",
+                      "p2"
+                    ],
+                    "distinct": true
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q2-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      },
+      "q3": {
+        "id": "q3",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Calculate the interior angles of these triangles."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "q3-t1",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "a1"
+                  },
+                  {
+                    "id": "a2"
+                  },
+                  {
+                    "id": "a3"
+                  },
+                  {
+                    "id": "b1"
+                  },
+                  {
+                    "id": "b2"
+                  },
+                  {
+                    "id": "b3"
+                  },
+                  {
+                    "id": "c1"
+                  },
+                  {
+                    "id": "c2"
+                  },
+                  {
+                    "id": "c3"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Angles of each triangle: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "a1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ", "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "a2"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ", "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "a3"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "; "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ", "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b2"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ", "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b3"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "; "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "c1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ", "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "c2"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ", "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "c3"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "a1": "90",
+                  "a2": "75",
+                  "a3": "15",
+                  "b1": "90",
+                  "b2": "60",
+                  "b3": "30",
+                  "c1": "90",
+                  "c2": "45",
+                  "c3": "45"
+                },
+                "groups": [
+                  {
+                    "pairs": [
+                      [
+                        "a1",
+                        "a2",
+                        "a3"
+                      ],
+                      [
+                        "b1",
+                        "b2",
+                        "b3"
+                      ],
+                      [
+                        "c1",
+                        "c2",
+                        "c3"
+                      ]
+                    ],
+                    "anyOrder": true,
+                    "anyOrderWithin": true
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q3-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1",
+          "q2",
+          "q3"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

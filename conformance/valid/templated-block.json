@@ -1,0 +1,89 @@
+{
+  "clause": "blocks/tiles.md: a block names a layout template; its tiles fill the slots in list order",
+  "reason": "a figure and its question, laid out by maths/read-the-figure, with no slide grid",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.14.0"
+    },
+    "blocks": {
+      "b1": {
+        "id": "b1",
+        "type": "tiles",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "The diagram shows a circle with centre O."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "fig",
+              "model": {
+                "ref": "geometry/circle-theorems@3",
+                "params": {
+                  "theorem": "angle-at-centre"
+                },
+                "altText": "A circle with centre O; angle AOB at the centre and angle ACB at the circumference stand on arc AB."
+              }
+            },
+            {
+              "id": "q",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Angle ACB is 35 degrees. Find angle AOB, and give a reason."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "maths/read-the-figure",
+              "version": 1,
+              "arrangement": "pair"
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "b1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

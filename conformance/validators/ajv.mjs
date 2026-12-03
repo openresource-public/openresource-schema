@@ -12,6 +12,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+// The block content schema is `tiles-content` from 0.14; `bento-content` before.
+const contentFile = (dir) => (existsSync(path.join(ROOT, 'schemas', dir, 'tiles-content.schema.json')) ? 'tiles-content.schema.json' : 'bento-content.schema.json');
 const schema = (dir, name) => JSON.parse(readFileSync(path.join(ROOT, 'schemas', dir, name), 'utf8'));
 
 let Ajv;
@@ -31,7 +33,7 @@ function validatorsFor(document) {
   const dir = /^\d+\.\d+\.\d+$/.test(declared) && existsSync(path.join(ROOT, 'schemas', declared)) ? declared : '';
   if (!compiled.has(dir)) {
     const ajv = new Ajv({ allErrors: true, strict: false });
-    compiled.set(dir, { resource: ajv.compile(schema(dir, 'resource.schema.json')), content: ajv.compile(schema(dir, 'bento-content.schema.json')) });
+    compiled.set(dir, { resource: ajv.compile(schema(dir, 'resource.schema.json')), content: ajv.compile(schema(dir, contentFile(dir))) });
   }
   return compiled.get(dir);
 }
@@ -46,7 +48,7 @@ export function validate(document) {
   const errors = [];
   if (!resource(document)) errors.push(...format(resource.errors));
   for (const [id, block] of Object.entries(document?.blocks || {})) {
-    if (block && block.type === 'bento' && !content(block.content)) errors.push(...format(content.errors, `blocks.${id}.content.`));
+    if (block && block.type === 'tiles' && !content(block.content)) errors.push(...format(content.errors, `blocks.${id}.content.`));
   }
   return { valid: errors.length === 0, errors };
 }
