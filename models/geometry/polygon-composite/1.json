@@ -1,0 +1,621 @@
+{
+  "ref": "geometry/polygon-composite@1",
+  "family": "geometry",
+  "name": "polygon-composite",
+  "version": 1,
+  "title": "Polygons together",
+  "responseModes": [],
+  "interface": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "polygons"
+    ],
+    "$defs": {
+      "point": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cross"
+            ],
+            "properties": {
+              "cross": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "extend"
+            ],
+            "properties": {
+              "extend": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*\\.\\d+-\\d+$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "centre"
+            ],
+            "properties": {
+              "centre": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "properties": {
+      "polygons": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "sides"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "maxLength": 16
+            },
+            "sides": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 24
+            },
+            "side": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "place": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "$ref": "#/$defs/point"
+                },
+                "vertex": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 23
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "attach": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "to",
+                    "edge"
+                  ],
+                  "properties": {
+                    "to": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    "edge": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 23
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "out",
+                        "in"
+                      ]
+                    },
+                    "overlap": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "onLine": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "line"
+                  ],
+                  "properties": {
+                    "line": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    "edge": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 23
+                    },
+                    "below": {
+                      "type": "boolean"
+                    },
+                    "touch": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "vertex",
+                        "at"
+                      ],
+                      "properties": {
+                        "vertex": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 23
+                        },
+                        "at": {
+                          "$ref": "#/$defs/point"
+                        }
+                      }
+                    },
+                    "along": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "inside": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "of",
+                    "touch"
+                  ],
+                  "properties": {
+                    "of": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    "touch": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "vertex",
+                          "edge"
+                        ],
+                        "properties": {
+                          "vertex": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 23
+                          },
+                          "edge": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 23
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "fan": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "after",
+                    "at"
+                  ],
+                  "properties": {
+                    "after": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    "at": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 23
+                    }
+                  }
+                }
+              }
+            },
+            "ticks": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "parallel": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "edges"
+                ],
+                "properties": {
+                  "edges": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 23
+                    }
+                  },
+                  "arrows": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3
+                  }
+                }
+              }
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 6
+            }
+          }
+        }
+      },
+      "lines": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "through"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "maxLength": 16
+            },
+            "through": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/point"
+              }
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "base",
+                "construction"
+              ]
+            }
+          }
+        }
+      },
+      "level": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "angles": {
+        "type": "array",
+        "maxItems": 16,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/point"
+            },
+            "from": {
+              "$ref": "#/$defs/point"
+            },
+            "to": {
+              "$ref": "#/$defs/point"
+            },
+            "reflex": {
+              "type": "boolean"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "occlude": {
+              "type": "boolean"
+            },
+            "highlight": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "vertexLabels": {
+        "type": "array",
+        "maxItems": 32,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at",
+            "label"
+          ],
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/point"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6,
+              "pattern": "^[^.]+$"
+            }
+          }
+        }
+      },
+      "header": {
+        "type": "string"
+      },
+      "caption": {
+        "type": "string"
+      }
+    }
+  },
+  "examples": [
+    {
+      "params": {
+        "polygons": [
+          {
+            "id": "hex",
+            "sides": 6
+          },
+          {
+            "id": "sq",
+            "sides": 4,
+            "place": {
+              "attach": {
+                "to": "hex",
+                "edge": 1,
+                "side": "out"
+              }
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "hex.1",
+            "from": "hex.0",
+            "to": "sq.2",
+            "highlight": true
+          }
+        ],
+        "vertexLabels": [
+          {
+            "at": "hex.1",
+            "label": "P"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "polygons": [
+          {
+            "id": "p",
+            "sides": 5
+          },
+          {
+            "id": "q",
+            "sides": 5,
+            "place": {
+              "attach": {
+                "to": "p",
+                "edge": 1,
+                "side": "out",
+                "overlap": 0.4
+              }
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": {
+              "cross": [
+                "p.0-1",
+                "q.1-2"
+              ]
+            },
+            "from": "p.0",
+            "to": "q.2",
+            "occlude": true
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "polygons": [
+          {
+            "id": "a",
+            "sides": 5,
+            "name": "A"
+          },
+          {
+            "id": "b",
+            "sides": 5,
+            "name": "B",
+            "place": {
+              "fan": {
+                "after": "a",
+                "at": 1
+              }
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "a.1",
+            "from": "b.4",
+            "to": "a.2",
+            "occlude": true,
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "polygons": [
+          {
+            "id": "hex",
+            "sides": 6,
+            "ticks": 1
+          },
+          {
+            "id": "sq",
+            "sides": 4,
+            "ticks": 1,
+            "place": {
+              "attach": {
+                "to": "hex",
+                "edge": 1,
+                "side": "out"
+              }
+            }
+          }
+        ],
+        "lines": [
+          {
+            "id": "base",
+            "through": [
+              "hex.0",
+              "sq.2"
+            ]
+          }
+        ],
+        "level": "base",
+        "angles": [
+          {
+            "at": "hex.0",
+            "from": "sq.2",
+            "to": "hex.1",
+            "label": "x"
+          }
+        ],
+        "vertexLabels": [
+          {
+            "at": "hex.0",
+            "label": "A"
+          },
+          {
+            "at": "hex.1",
+            "label": "B"
+          },
+          {
+            "at": "sq.2",
+            "label": "C"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "polygons": [
+          {
+            "id": "dec",
+            "sides": 10
+          },
+          {
+            "id": "pent",
+            "sides": 5,
+            "place": {
+              "attach": {
+                "to": "dec",
+                "edge": 2,
+                "side": "in"
+              }
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "dec.2",
+            "from": "dec.1",
+            "to": "pent.4",
+            "occlude": true
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "polygons": [
+          {
+            "id": "sq",
+            "sides": 4
+          },
+          {
+            "id": "o1",
+            "sides": 8,
+            "place": {
+              "fan": {
+                "after": "sq",
+                "at": 2
+              }
+            }
+          },
+          {
+            "id": "o2",
+            "sides": 8,
+            "place": {
+              "fan": {
+                "after": "o1",
+                "at": 0
+              }
+            }
+          }
+        ],
+        "vertexLabels": [
+          {
+            "at": "sq.2",
+            "label": "P"
+          }
+        ]
+      }
+    }
+  ]
+}

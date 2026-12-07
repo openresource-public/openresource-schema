@@ -1,0 +1,210 @@
+{
+  "clause": "blocks/tiles.md, response modes: a label's targets are the model's own regions, so a key naming one the figure lacks is refused",
+  "reason": "the key puts label 4 in region C, but a Venn diagram of two circles has only the regions A, B and AB: no placement could ever be marked right",
+  "schemaDetectable": false,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.15.1"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "explanation": [
+          "q1-sol"
+        ],
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Put each number in the correct part of the Venn diagram to show when it was true of Britain. Number 3 has been done for you."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "1. Stagecoaches were the main way to travel long distances."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "2. Railways linked the major cities."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "3. Coal was mined."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "4. Most children had to go to school."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-fig",
+              "model": {
+                "ref": "probability/venn@4",
+                "params": {
+                  "sets": [
+                    {
+                      "label": "Early 19th century"
+                    },
+                    {
+                      "label": "Late 19th century"
+                    }
+                  ],
+                  "regions": [
+                    {
+                      "id": "AB",
+                      "label": "3"
+                    }
+                  ],
+                  "showUniverse": false
+                },
+                "altText": "Venn diagram of two overlapping circles, Early 19th century and Late 19th century, with 3 in the overlap."
+              },
+              "responseMode": "place-pieces",
+              "tokens": [
+                "1",
+                "2",
+                "4"
+              ],
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "sorted": {
+                    "1": "A",
+                    "2": "B",
+                    "4": "C"
+                  }
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "q1-fig": {
+                "col": 1,
+                "row": 2,
+                "w": 12,
+                "h": 5
+              }
+            }
+          }
+        }
+      },
+      "q1-sol": {
+        "id": "q1-sol",
+        "type": "tiles",
+        "heading": "Worked solution",
+        "content": {
+          "tiles": [
+            {
+              "id": "sol-fig",
+              "model": {
+                "ref": "probability/venn@4",
+                "params": {
+                  "sets": [
+                    {
+                      "label": "Early 19th century"
+                    },
+                    {
+                      "label": "Late 19th century"
+                    }
+                  ],
+                  "regions": [
+                    {
+                      "id": "A",
+                      "label": "1"
+                    },
+                    {
+                      "id": "AB",
+                      "label": "3"
+                    },
+                    {
+                      "id": "B",
+                      "label": "2"
+                    },
+                    {
+                      "id": "B",
+                      "label": "4"
+                    }
+                  ],
+                  "showUniverse": false
+                },
+                "altText": "Completed Venn diagram: 1 in Early 19th century only, 3 in the overlap, 2 and 4 in Late 19th century only."
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "sol-fig": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 6
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Check",
+        "sequence": [
+          "q1",
+          "q1-sol"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

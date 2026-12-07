@@ -1,0 +1,123 @@
+{
+  "reason": "a set key that takes one or more of its members named in a sentence, in any order",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.15.1"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Each angle is 90°. What type of quadrilateral could this be?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Type of quadrilateral: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "b1": {
+                    "members": [
+                      {
+                        "variants": [
+                          "rectangle",
+                          "oblong"
+                        ]
+                      },
+                      {
+                        "variants": [
+                          "square"
+                        ]
+                      }
+                    ],
+                    "choose": "any"
+                  }
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

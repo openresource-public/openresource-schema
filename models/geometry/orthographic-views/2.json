@@ -136,6 +136,9 @@
           "drawLines": {
             "type": "boolean"
           },
+          "anyWayRound": {
+            "type": "boolean"
+          },
           "label": {
             "type": "string"
           }
@@ -404,6 +407,46 @@
         },
         "construct": true,
         "caption": "Drag the vertices to draw the plan: the L-shaped outline shown, on the grid."
+      }
+    },
+    {
+      "params": {
+        "panels": {
+          "side": {
+            "shape": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "draw": true,
+            "drawLines": true,
+            "anyWayRound": true
+          }
+        },
+        "construct": true,
+        "showLabels": false
       }
     }
   ]

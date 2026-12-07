@@ -1,0 +1,133 @@
+{
+  "reason": "a text tile with a link to a web page with its stored preview, a link to a block of this resource, a link to a block of another resource and a link to a whole resource",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.15.1"
+    },
+    "blocks": {
+      "b1": {
+        "id": "b1",
+        "type": "tiles",
+        "content": {
+          "tiles": [
+            {
+              "id": "b1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "The semicircle result is also called "
+                      },
+                      {
+                        "type": "text",
+                        "text": "Thales's theorem",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://en.wikipedia.org/wiki/Thales%27s_theorem",
+                              "previewTitle": "Thales's theorem",
+                              "previewImage": "https://assets.example.org/link-previews/assets/3f2a9c41d07b.jpg"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": ". Look back at "
+                      },
+                      {
+                        "type": "text",
+                        "text": "this block",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "resourceId": "res-1",
+                              "blockId": "b1"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": ", at "
+                      },
+                      {
+                        "type": "text",
+                        "text": "the reflex case",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "resourceId": "res-circle-theorems",
+                              "blockId": "blk-reflex"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " and at "
+                      },
+                      {
+                        "type": "text",
+                        "text": "the whole lesson",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "resourceId": "res-circle-theorems"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "b1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 6
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "b1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

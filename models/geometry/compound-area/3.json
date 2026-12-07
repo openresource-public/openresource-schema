@@ -299,6 +299,55 @@
       "params": {
         "outline": [
           [
+            1.732,
+            0
+          ],
+          [
+            5.196,
+            0
+          ],
+          [
+            6.928,
+            1.732
+          ],
+          [
+            0,
+            1.732
+          ]
+        ],
+        "dims": [
+          {
+            "edge": 0,
+            "label": "\\sqrt{12}"
+          },
+          {
+            "edge": 1,
+            "hide": true
+          },
+          {
+            "edge": 2,
+            "label": "\\sqrt{48}"
+          },
+          {
+            "edge": 3,
+            "hide": true
+          }
+        ],
+        "height": {
+          "base": 0,
+          "toEdge": 2,
+          "label": "\\sqrt{3}",
+          "side": "right"
+        },
+        "show": {
+          "total": false
+        }
+      }
+    },
+    {
+      "params": {
+        "outline": [
+          [
             0,
             0
           ],

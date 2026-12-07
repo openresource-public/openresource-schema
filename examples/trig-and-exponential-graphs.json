@@ -3,7 +3,7 @@
   "type": "resource",
   "title": "Trigonometric and Exponential Graphs",
   "meta": {
-    "schemaVersion": "0.14.1",
+    "schemaVersion": "0.15.1",
     "credits": "Contains questions from Maths Genie (Trig and Exponential Graphs, Grade 7 exam questions), © Maths Genie Limited, licensed under CC BY-SA 4.0."
   },
   "sequence": [
@@ -125,7 +125,7 @@
           }
         }
       },
-      "heading": "Question 1",
+      "number": 1,
       "role": "question",
       "explanation": [
         "q1-sol"
@@ -367,7 +367,7 @@
           }
         }
       },
-      "heading": "Question 2",
+      "number": 2,
       "role": "question",
       "explanation": [
         "q2-sol"
@@ -638,7 +638,7 @@
           }
         }
       },
-      "heading": "Question 3",
+      "number": 3,
       "role": "question",
       "explanation": [
         "q3-sol"
@@ -963,7 +963,7 @@
           }
         }
       },
-      "heading": "Question 4",
+      "number": 4,
       "role": "question",
       "explanation": [
         "q4-sol"
@@ -1372,7 +1372,7 @@
           }
         }
       },
-      "heading": "Question 5",
+      "number": 5,
       "question": "q5",
       "role": "question"
     },
@@ -1584,7 +1584,7 @@
           }
         }
       },
-      "heading": "Question 5",
+      "number": 5,
       "question": "q5",
       "role": "question"
     },
@@ -1827,7 +1827,7 @@
           }
         }
       },
-      "heading": "Question 6",
+      "number": 6,
       "role": "question",
       "explanation": [
         "q6-sol"
@@ -2233,7 +2233,7 @@
           }
         }
       },
-      "heading": "Question 7",
+      "number": 7,
       "role": "question",
       "explanation": [
         "q7-sol"
@@ -2815,7 +2815,7 @@
           }
         }
       },
-      "heading": "Question 8",
+      "number": 8,
       "role": "question",
       "explanation": [
         "q8-sol"
@@ -3357,7 +3357,7 @@
           }
         }
       },
-      "heading": "Question 9",
+      "number": 9,
       "role": "question",
       "explanation": [
         "q9-sol"

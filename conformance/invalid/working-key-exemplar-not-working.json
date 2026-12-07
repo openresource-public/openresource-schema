@@ -1,0 +1,113 @@
+{
+  "clause": "blocks/tiles.md, marking: a working key's exemplar is a calculation the key accepts",
+  "reason": "the value alone is not a calculation",
+  "schemaDetectable": false,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.15.1"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "12% of a number is 60. Show how to find the number."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "b1": {
+                    "working": "500",
+                    "from": [
+                      "60"
+                    ],
+                    "exemplar": "500"
+                  }
+                }
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

@@ -1,17 +1,50 @@
 {
-  "current": "0.14.1",
+  "current": "0.15.1",
   "policy": "VERSIONING.md",
   "versions": [
     {
+      "version": "0.15.1",
+      "date": "2026-12-07",
+      "status": "current",
+      "breaking": false,
+      "tag": "v0.15.1",
+      "schemas": "schemas/0.15.1/",
+      "migration": null,
+      "summary": "A blank may take a list of precision keys. After a set that starts again the count of questions goes on from where it stood. The first published version since 0.14.1.",
+      "tagged": "2026-12-07"
+    },
+    {
+      "version": "0.15.0",
+      "date": "2026-12-07",
+      "status": "supported",
+      "breaking": true,
+      "tag": null,
+      "schemas": "schemas/0.15.0/",
+      "migration": "0.14 -> 0.15 (a question heading that says its number or set becomes the block's number and set)",
+      "summary": "A question's set and number are fields of the block, not its heading."
+    },
+    {
+      "version": "0.14.2",
+      "date": "2026-12-05",
+      "status": "supported",
+      "breaking": false,
+      "tag": null,
+      "schemas": "schemas/0.14.2/",
+      "migration": null,
+      "summary": "A table may carry a word bank, as a gap fill does",
+      "supportedUntil": "2027-12-07"
+    },
+    {
       "version": "0.14.1",
       "date": "2026-12-03",
-      "status": "current",
+      "status": "supported",
       "breaking": false,
       "tag": "v0.14.1",
       "schemas": "schemas/0.14.1/",
       "migration": null,
       "summary": "A table cell may be answered with ticks alone. VERSIONING.md records that 0.13.0 was never tagged.",
-      "tagged": "2026-12-03"
+      "tagged": "2026-12-03",
+      "supportedUntil": "2027-12-07"
     },
     {
       "version": "0.14.0",
@@ -22,7 +55,8 @@
       "schemas": "schemas/0.14.0/",
       "migration": "0.13 -> 0.14 (block type tiles; tile cells move to the block's layout)",
       "summary": "The one block type is named tiles. A tile no longer carries a cell: the block's layout names a layout template, with an optional pinned slide grid. A migration converts 0.13 documents. New answer keys, table cells, blanks inside maths and the place-pieces response mode.",
-      "tagged": "2026-12-03"
+      "tagged": "2026-12-03",
+      "supportedUntil": "2027-12-07"
     },
     {
       "version": "0.13.0",

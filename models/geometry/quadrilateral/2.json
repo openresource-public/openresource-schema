@@ -61,6 +61,12 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 3
+            },
+            "arrow": {
+              "type": "boolean"
+            },
+            "bare": {
+              "type": "boolean"
             }
           },
           "required": [
@@ -172,6 +178,14 @@
       "vertexLabels": {
         "type": "boolean"
       },
+      "fill": {
+        "type": "string",
+        "enum": [
+          "none",
+          "neutral",
+          "accent"
+        ]
+      },
       "notToScale": {
         "type": "boolean"
       },
@@ -190,6 +204,56 @@
     ]
   },
   "examples": [
+    {
+      "params": {
+        "vertices": [
+          {
+            "at": [
+              0,
+              2.4
+            ]
+          },
+          {
+            "at": [
+              5.2,
+              2.4
+            ]
+          },
+          {
+            "at": [
+              5.2,
+              0
+            ]
+          },
+          {
+            "at": [
+              0,
+              0
+            ]
+          }
+        ],
+        "sides": [
+          {
+            "between": [
+              "A",
+              "B"
+            ],
+            "label": "5+\\sqrt{12}",
+            "arrow": true
+          },
+          {
+            "between": [
+              "B",
+              "C"
+            ],
+            "label": "4-\\sqrt{3}",
+            "arrow": true
+          }
+        ],
+        "vertexLabels": false,
+        "fill": "neutral"
+      }
+    },
     {
       "params": {
         "vertices": [

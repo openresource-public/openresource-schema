@@ -1,0 +1,235 @@
+{
+  "reason": "a table filled from a word bank: the bank is the table's own wordBank, rich-text entries as a gaps tile carries, and the answer cells are typed cells keyed as usual",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.15.1"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Organise the trade goods into the table based on where they were traded from."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "table": {
+                "hasHeaderRow": true,
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "traded from China"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "text": {
+                          "type": "doc",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "traded from the West"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "id": "c1",
+                        "gap": true
+                      },
+                      {
+                        "id": "w1",
+                        "gap": true
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "id": "c2",
+                        "gap": true
+                      },
+                      {
+                        "id": "w2",
+                        "gap": true
+                      }
+                    ]
+                  }
+                ],
+                "wordBank": [
+                  {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "jade"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "rugs"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "paper"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "glassware"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "c1": [
+                    "jade",
+                    "paper"
+                  ],
+                  "w1": [
+                    "rugs",
+                    "glassware"
+                  ],
+                  "c2": [
+                    "jade",
+                    "paper"
+                  ],
+                  "w2": [
+                    "rugs",
+                    "glassware"
+                  ]
+                },
+                "groups": [
+                  {
+                    "blanks": [
+                      "c1",
+                      "c2"
+                    ],
+                    "anyOrder": true
+                  },
+                  {
+                    "blanks": [
+                      "w1",
+                      "w2"
+                    ],
+                    "anyOrder": true
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

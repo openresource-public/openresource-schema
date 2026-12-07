@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.14.1/tiptap-doc-schema.json",
+  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.15.1/tiptap-doc-schema.json",
   "title": "richText document",
   "description": "TipTap (ProseMirror) JSON document. The shape every text-bearing field in the resource schema points at.",
   "type": "object",
@@ -71,7 +71,7 @@
         },
         "attrs": {
           "type": "object",
-          "description": "Mark-type-specific attributes. E.g. `link.href: string`, `textStyle.color: string`. `highlight.color` and `underline.color` name a marker: `yellow` (the default when absent), `green`, `blue`, `pink`, `orange` or `purple`. On a text tile, `highlight.annotation` and `underline.annotation` name one of the tile's annotations by id: the marked words are what that note is about."
+          "description": "Mark-type-specific attributes. E.g. `textStyle.color: string`. A `link` holds one of two targets. A web address is `link.href: string`, and may carry the page's title and a picture of it, stored when the link was made, in `link.previewTitle: string` and `link.previewImage: string` (the address of a stored copy of the picture). A resource is `link.resourceId: string`, with one of its blocks in the optional `link.blockId: string`, the block's key in that resource's `blocks`; such a link has no `href`. A reader draws a link to a resource or block only where its own reader can open the target, and draws the words as plain text otherwise. `highlight.color` and `underline.color` name a marker: `yellow` (the default when absent), `green`, `blue`, `pink`, `orange` or `purple`. On a text tile, `highlight.annotation` and `underline.annotation` name one of the tile's annotations by id: the marked words are what that note is about."
         }
       },
       "required": [

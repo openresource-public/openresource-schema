@@ -1,4 +1,4 @@
-# Open Resource schema v0.14.1
+# Open Resource schema v0.15.1
 
 A data model for educational resources.
 
@@ -22,7 +22,7 @@ A data model for educational resources.
   teacherTips:      TeacherTip[],
 
   meta: {
-    schemaVersion: '0.14.1',
+    schemaVersion: '0.15.1',
     credits?: string,       // optional provenance line for the resource as a whole
     version?: number,       // the resource's own edition, from 1 — see Editions
     status?: 'draft' | 'published' | 'retired',
@@ -71,7 +71,9 @@ A block is the atomic content unit: a collection of **tiles** — prose, working
   type: 'tiles',         // fixed — a format discriminator, not a choice
   role?: 'question' | 'worked-example' | 'key-point' | 'objectives' | 'glossary'
         | 'assumed-knowledge' | 'misconceptions' | 'teacher-tips',
-  heading?: string,
+  heading?: string,      // a title, shown as written
+  set?: string,          // on a question: the set it belongs to (see Question sets and numbers)
+  number?: number,       // on a question: its number as its source gives it
   question?: string,     // question-group id — see Multi-block questions
   content: object,       // blocks/tiles.md
   meta?: object          // optional provenance metadata — see below
@@ -87,6 +89,21 @@ See [blocks/tiles.md](blocks/tiles.md) for the tile catalogue and content shape.
 The usual multi-part question is ONE block whose tiles carry `part` tags (`'a'`, `'b'`, …) — see [blocks/tiles.md](blocks/tiles.md). When one source question is too large for a single block (each part needs a whole slide, say), it may span several blocks instead: every member carries the SAME `question` value (a group id such as `"q3"`), `role: 'question'`, and the members sit contiguously in their section's `sequence`. Part letters stay on tiles, never in the group id.
 
 Surfaces then treat the group as one question: it takes one number, renders one summed "(Total for question: …)" line (after the last member), folds to one answers-key entry, and continuation members suppress their repeated `heading`. Worked-answer `explanation` refs stay wherever they were authored — conventionally on the last member for a combined solution, or per member for per-part solutions. Validation requires members to be contiguous and warns on a single-member group (a single-block question simply omits the field).
+
+### Question sets and numbers
+
+A question says where it stands among the questions in two fields of its own. Neither is written in `heading`, which is a title and is shown as written.
+
+`set` names the set a question belongs to, such as `"Task A"` or `"Exit quiz"`. The question blocks of one section that follow each other with the same `set` are one set, whatever other blocks sit between them. A reader shows the name once, at the head of the set.
+
+`number` is the question's number as its source gives it, a whole number from 1. Most questions carry none and are counted:
+
+- Questions are counted through the whole resource, from 1, in a set or out of one.
+- A given `number` wins, and the count goes on from it. So a sheet that numbers each task from 1 keeps its numbers, a sheet with a question left out keeps its own, and a set starts again at 1 where its first question is given 1.
+- A set that starts again, its first question given a `number` the count has already reached, is numbered apart. After it the count goes on from where it stood before the set, so the questions after a set that starts again at 1 are not numbered back from 4.
+- A question alone in its set, with no `number`, is known by the set's name: it shows no number and the count passes over it.
+
+Every surface names a question the same way: "Question 3" for a question in no set, "Task A, question 2" in a set, "Task B" for one alone in its set. The members of a multi-block question share one number, and the first member's `set` and `number` speak for the group. Both fields are valid on a block with `role: 'question'` only.
 
 `meta` is optional provenance metadata. The one defined sub-shape is `meta.attribution` — where the block's content came from and under what licence (see the pythagoras example, whose question blocks each carry one):
 
@@ -112,6 +129,20 @@ type Doc = {
   content?: Node[]
 }
 ```
+
+### Links
+
+A `link` mark on a text node points at a web page, a resource or a block:
+
+```json
+{ "type": "link", "attrs": { "href": "https://en.wikipedia.org/wiki/Thales%27s_theorem", "previewTitle": "Thales's theorem", "previewImage": "https://…/link-previews/assets/3f2a….jpg" } }
+{ "type": "link", "attrs": { "resourceId": "res-circle-theorems", "blockId": "blk-reflex" } }
+{ "type": "link", "attrs": { "resourceId": "res-circle-theorems" } }
+```
+
+- A web link holds `href`. `previewTitle` and `previewImage` are optional: the page's title and the address of a stored copy of its picture, written once when the link is made so that showing a preview never contacts the page's site.
+- A link to a resource holds `resourceId` and has no `href`. `blockId`, optional, names one block of that resource: the block's key in its `blocks`. Block ids are scoped to their resource, so the target is always the pair.
+- A target may be in the same resource or another. A reader draws a link to a resource or block only where its own reader can open the target; where the target is gone or cannot be opened, the words are plain text. A document may therefore carry a link whose target a given reader never sees.
 
 ### Inline math
 

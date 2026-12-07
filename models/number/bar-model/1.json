@@ -4,7 +4,9 @@
   "name": "bar-model",
   "version": 1,
   "title": "Bar model",
-  "responseModes": [],
+  "responseModes": [
+    "fill-derived"
+  ],
   "interface": {
     "type": "object",
     "additionalProperties": false,
@@ -41,6 +43,11 @@
                   },
                   "label": {
                     "type": "string"
+                  },
+                  "decimals": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
                   },
                   "occlude": {
                     "type": "boolean"
@@ -125,6 +132,11 @@
                   "label": {
                     "type": "string"
                   },
+                  "decimals": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  },
                   "occlude": {
                     "type": "boolean"
                   },
@@ -167,6 +179,10 @@
             "exclusiveMinimum": 0
           }
         }
+      },
+      "currency": {
+        "type": "string",
+        "maxLength": 3
       },
       "show": {
         "type": "object",
@@ -490,6 +506,95 @@
               },
               {
                 "units": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "currency": "£",
+        "bars": [
+          {
+            "label": "Year 1",
+            "segments": [
+              {
+                "value": 800,
+                "occlude": true
+              },
+              {
+                "value": 24,
+                "label": ""
+              }
+            ],
+            "braces": [
+              {
+                "from": 1,
+                "to": 1,
+                "side": "top",
+                "label": "amount"
+              },
+              {
+                "from": 2,
+                "to": 2,
+                "side": "bottom",
+                "occlude": true
+              }
+            ]
+          },
+          {
+            "label": "Year 2",
+            "segments": [
+              {
+                "value": 824,
+                "occlude": true
+              },
+              {
+                "value": 24.72,
+                "label": ""
+              }
+            ],
+            "braces": [
+              {
+                "from": 1,
+                "to": 1,
+                "side": "top",
+                "label": "amount"
+              },
+              {
+                "from": 2,
+                "to": 2,
+                "side": "bottom",
+                "occlude": true
+              }
+            ]
+          },
+          {
+            "label": "Year 3",
+            "segments": [
+              {
+                "value": 848.72,
+                "occlude": true
+              },
+              {
+                "value": 25.4616,
+                "label": ""
+              }
+            ],
+            "braces": [
+              {
+                "from": 1,
+                "to": 1,
+                "side": "top",
+                "label": "amount"
+              },
+              {
+                "from": 2,
+                "to": 2,
+                "side": "bottom",
+                "decimals": 2,
+                "occlude": true
               }
             ]
           }

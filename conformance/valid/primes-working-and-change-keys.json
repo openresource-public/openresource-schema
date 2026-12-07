@@ -1,0 +1,221 @@
+{
+  "reason": "a product of primes, a calculation, a change that takes any correct rounding, and two brackets a plain number does not fill",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.15.1"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Answer each part."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1",
+                    "input": "math"
+                  },
+                  {
+                    "id": "b2"
+                  },
+                  {
+                    "id": "b3"
+                  },
+                  {
+                    "id": "b4",
+                    "input": "math"
+                  },
+                  {
+                    "id": "b5",
+                    "input": "math"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "math",
+                          "attrs": {
+                            "latex": "288 ="
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ". 12% of a number is 60. Working out: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b2"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ". From 700 to 1035: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b3"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ". "
+                        },
+                        {
+                          "type": "math",
+                          "attrs": {
+                            "latex": "7(x-3)+y(x-3)-x+3 ="
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " ("
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b4"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ")("
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b5"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ")"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "b1": {
+                    "primes": "2^5\\times3^2"
+                  },
+                  "b2": {
+                    "working": "500",
+                    "from": [
+                      "60"
+                    ],
+                    "exemplar": "60 ÷ 0.12"
+                  },
+                  "b3": {
+                    "change": "increase",
+                    "percent": {
+                      "value": "335/7",
+                      "minDp": 0
+                    },
+                    "exemplar": "Increase by 48%"
+                  },
+                  "b4": {
+                    "open": true,
+                    "letters": true,
+                    "exemplar": "6+y"
+                  },
+                  "b5": {
+                    "open": true,
+                    "letters": true,
+                    "exemplar": "x-3"
+                  }
+                },
+                "groups": [
+                  {
+                    "blanks": [
+                      "b4",
+                      "b5"
+                    ],
+                    "relations": [
+                      "7(x-3)+y(x-3)-x+3=({b4})({b5})"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

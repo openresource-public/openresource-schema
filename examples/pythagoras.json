@@ -3,7 +3,7 @@
   "type": "resource",
   "title": "Pythagoras",
   "meta": {
-    "schemaVersion": "0.14.1",
+    "schemaVersion": "0.15.1",
     "credits": "Contains questions from Maths Genie (Pythagoras, Grade 4 exam questions), © Maths Genie Limited, licensed under CC BY-SA 4.0."
   },
   "sequence": [
@@ -191,7 +191,7 @@
           }
         }
       },
-      "heading": "Question 1",
+      "number": 1,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -555,7 +555,7 @@
           }
         }
       },
-      "heading": "Question 2",
+      "number": 2,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -928,7 +928,7 @@
           }
         }
       },
-      "heading": "Question 3",
+      "number": 3,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -1292,7 +1292,7 @@
           }
         }
       },
-      "heading": "Question 4",
+      "number": 4,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -1696,7 +1696,7 @@
           }
         }
       },
-      "heading": "Question 5",
+      "number": 5,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -2182,7 +2182,7 @@
           }
         }
       },
-      "heading": "Question 6",
+      "number": 6,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -2667,7 +2667,7 @@
           }
         }
       },
-      "heading": "Question 7",
+      "number": 7,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -3076,7 +3076,7 @@
           }
         }
       },
-      "heading": "Question 8",
+      "number": 8,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -3517,7 +3517,7 @@
           }
         }
       },
-      "heading": "Question 10",
+      "number": 10,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -3980,7 +3980,7 @@
           }
         }
       },
-      "heading": "Question 13",
+      "number": 13,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -4416,7 +4416,7 @@
           }
         }
       },
-      "heading": "Question 9",
+      "number": 9,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -4746,7 +4746,7 @@
           }
         }
       },
-      "heading": "Question 11",
+      "number": 11,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -4993,7 +4993,7 @@
           }
         }
       },
-      "heading": "Question 12",
+      "number": 12,
       "meta": {
         "attribution": {
           "source": "Maths Genie",
@@ -5340,7 +5340,7 @@
           }
         }
       },
-      "heading": "Question 14",
+      "number": 14,
       "meta": {
         "attribution": {
           "source": "Maths Genie",

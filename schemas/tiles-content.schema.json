@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.14.1/tiles-content.schema.json",
+  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.15.1/tiles-content.schema.json",
   "title": "block content",
   "description": "The `content` object of a block (`type: 'tiles'`, the fixed discriminator): an optional stem, a list of tiles, the layout that arranges them, and an optional beat timeline. Generated from the runtime validator — regenerate rather than edit. Prose documentation: blocks/tiles.md.",
   "type": "object",
@@ -114,9 +114,12 @@
                           "minItems": 1,
                           "items": {
                             "type": "array",
-                            "minItems": 2,
+                            "minItems": 1,
                             "items": {
-                              "type": "array",
+                              "type": [
+                                "array",
+                                "string"
+                              ],
                               "minItems": 1,
                               "items": {
                                 "type": "string",
@@ -135,7 +138,7 @@
                         }
                       }
                     },
-                    "description": "Constraints across several typed answers. A group of blanks with anyOrder is marked by one-to-one assignment, so either order is accepted; distinct requires the entries to differ; sum requires them to total the given number. A group of pairs lists ordered tuples of blank ids and is marked tuple by tuple; with anyOrderWithin the entries of each tuple may also go in any order among its own blanks, as the three angles of a triangle, one blank each. A group of blanks may instead carry oneOf, rows of accepted words with one list per blank: the blanks must match one row together, as a way to split a population and one of its groups; each blank is marked on its own, a leading \"the\", \"a\" or \"by\" and a plural s are forgiven, and the keys of the blanks are the answer shown. A group of blanks or of pairs may carry relations, equations over its blanks written {id}, each true exactly with the values the pupil gives, as ({b1}+{b2})={b3} or {r1}{t1}=100; sum is the relation {b1}+{b2}=n. A related blank is read once, as typed or without the unit the template prints after it, and its own key is marked on that reading. A group carries blanks or pairs, not both."
+                    "description": "Constraints across several typed answers, and the alternative sets of a multi-select. A group of blanks with anyOrder is marked by one-to-one assignment, so either order is accepted; distinct requires the entries to differ; sum requires them to total the given number. A group of pairs lists ordered tuples of blank ids and is marked tuple by tuple; with anyOrderWithin the entries of each tuple may also go in any order among its own blanks, as the three angles of a triangle, one blank each. A group of blanks may instead carry oneOf, rows of accepted words with one list per blank: the blanks must match one row together, as a way to split a population and one of its groups; each blank is marked on its own, a leading \"the\", \"a\" or \"by\" and a plural s are forgiven, and the keys of the blanks are the answer shown. A group of blanks or of pairs may carry relations, equations over its blanks written {id}, each true exactly with the values the pupil gives, as ({b1}+{b2})={b3} or {r1}{t1}=100; sum is the relation {b1}+{b2}=n. A related blank is read once, as typed or without the unit the template prints after it, and its own key is marked on that reading. A relation may hold letters and is then true for every value of them, and a related blank keyed { open: true, exemplar } is marked by the relations alone. On a multi-select options tile the one group is oneOf alone, its rows sets of option ids: the answer is exactly one of them, and correctAnswer is the row shown. Any other group carries blanks or pairs, not both."
                   },
                   "ties": {
                     "type": "array",
@@ -911,6 +914,14 @@
               },
               "hasHeaderCol": {
                 "type": "boolean"
+              },
+              "wordBank": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/richTextDoc",
+                  "description": "One candidate answer, as a rich-text document."
+                },
+                "description": "The words the answer cells are filled from, printed with the table as a gaps word bank is printed with its cloze, without saying which cell each fits."
               }
             },
             "required": [
@@ -1632,6 +1643,12 @@
                         "same-form"
                       ],
                       "description": "For mathematics blanks: \"same-form\" (the default) assesses the written form, so an unsimplified or rearranged answer is wrong; \"equivalent\" accepts any algebraically equal answer."
+                    },
+                    "unit": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 24,
+                      "description": "A unit the pupil may type with the answer that is printed elsewhere, as on a figure whose side is labelled \"e cm\" beside a blank \"e = \". Any other unit is wrong. A unit printed straight after the blank may be typed without this."
                     }
                   },
                   "required": [
@@ -1656,7 +1673,7 @@
               "blanks",
               "template"
             ],
-            "description": "A cloze: rich text with typed blanks. The key maps each blank id to a string, an array of accepted strings, a set key when one blank takes a collection, a precision key when the written precision is assessed, a multiples key ({ multiples, integer? }) when any non-zero multiple of a stated equation in that same form is right, or a point key ({ satisfies, vars?, exemplar }) when any point whose coordinates satisfy an equation is right. A blank whose answer is mathematical notation declares input \"math\" and its key is a set of LaTeX forms compared structurally. Text printed beside a blank, such as a unit or \"x =\", need not be typed again: an answer that repeats exactly that text is marked as the answer alone."
+            "description": "A cloze: rich text with typed blanks. The key maps each blank id to a string, an array of accepted strings, a set key when one blank takes a collection, a precision key when the written precision is assessed, a rounding key ({ value, minDp or minSf, centres?, exemplar? }) when any correct rounding of an exact value, held as an expression such as 3 + √5 or as a number, is right, a primes key ({ primes, exemplar? }) when any product of primes equal to a number is right, a working key ({ working, from?, exemplar }) when any correct calculation giving a value is right, a multiples key ({ multiples, integer? }) when any non-zero multiple of a stated equation in that same form is right, or a point key ({ satisfies, vars?, exemplar }) when any point whose coordinates satisfy an equation is right. A blank whose answer is mathematical notation declares input \"math\" and its key is a set of LaTeX forms compared structurally. Text printed beside a blank, such as a unit or \"x =\", need not be typed again: an answer that repeats exactly that text is marked as the answer alone."
           },
           "items": {
             "type": "object",

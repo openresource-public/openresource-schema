@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.14.1/resource.schema.json",
+  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.15.1/resource.schema.json",
   "title": "resource",
   "description": "An educational resource: a flat dictionary of blocks and sections referenced by id, a top-level sequence of section ids, and resource-level registries (objectives, keywords, misconceptions, assumed knowledge). Prose documentation: SCHEMA.md. Unknown fields anywhere in a stored resource are must-ignore, never must-understand.",
   "type": "object",
@@ -75,8 +75,8 @@
       "properties": {
         "schemaVersion": {
           "type": "string",
-          "pattern": "^0\\.14(\\.\\d+)?$",
-          "description": "The schema version this resource is shaped to: \"0.14.1\", or any patch of the same minor (a patch is additive). A bare major.minor reads as patch 0. See VERSIONING.md."
+          "pattern": "^0\\.15(\\.\\d+)?$",
+          "description": "The schema version this resource is shaped to: \"0.15.1\", or any patch of the same minor (a patch is additive). A bare major.minor reads as patch 0. See VERSIONING.md."
         },
         "credits": {
           "type": "string",
@@ -134,7 +134,18 @@
           "description": "Fixed — a format discriminator, not a choice."
         },
         "heading": {
-          "type": "string"
+          "type": "string",
+          "description": "A title, shown as written. The number of a question and the set it belongs to are not written here: they are the fields `number` and `set`."
+        },
+        "set": {
+          "type": "string",
+          "minLength": 1,
+          "description": "On a question: the name of the set it belongs to, such as \"Task A\". The question blocks of one section that follow each other with the same value are one set. A reader shows the name once, at the head of the set. A set does not restart the numbering: its questions are counted with the rest of the resource unless they carry a `number`."
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "On a question: its number, as its source gives it. A question without one is counted on from the question before it, through the whole resource; a question that follows a given number counts on from that number. After a set whose first question is given a number the count has already reached, the count goes on from where it stood before the set."
         },
         "question": {
           "type": "string",

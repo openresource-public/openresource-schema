@@ -6,7 +6,8 @@
   "title": "Number line",
   "responseModes": [
     "show-inequality",
-    "mark-cross"
+    "mark-cross",
+    "fill-derived"
   ],
   "interface": {
     "type": "object",
@@ -43,18 +44,30 @@
                 },
                 "text": {
                   "type": "string"
+                },
+                "slot": {
+                  "type": "boolean"
                 }
               },
               "required": [
-                "at",
-                "text"
+                "at"
               ]
             }
+          },
+          "unitValue": {
+            "type": "string"
           },
           "showNumbers": {
             "type": "boolean"
           }
         }
+      },
+      "ends": {
+        "type": "string",
+        "enum": [
+          "arrow",
+          "bar"
+        ]
       },
       "marks": {
         "type": "array",
@@ -501,6 +514,75 @@
           "to": 4,
           "fromClosed": false,
           "toClosed": true
+        }
+      }
+    },
+    {
+      "params": {
+        "range": [
+          1,
+          5
+        ],
+        "ends": "bar",
+        "ticks": {
+          "unitValue": "\\sqrt{3}",
+          "labels": [
+            {
+              "at": 1,
+              "text": "\\sqrt{3}"
+            },
+            {
+              "at": 2,
+              "text": "\\sqrt{12}"
+            },
+            {
+              "at": 3,
+              "slot": true
+            },
+            {
+              "at": 4,
+              "slot": true
+            },
+            {
+              "at": 5,
+              "text": "\\sqrt{75}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "params": {
+        "range": [
+          0,
+          1
+        ],
+        "ends": "bar",
+        "ticks": {
+          "step": 0.125,
+          "showNumbers": false,
+          "labels": [
+            {
+              "at": 0,
+              "text": "0"
+            },
+            {
+              "at": 0.25,
+              "text": "1/4"
+            },
+            {
+              "at": 0.5,
+              "slot": true
+            },
+            {
+              "at": 0.75,
+              "slot": true
+            },
+            {
+              "at": 1,
+              "text": "1"
+            }
+          ]
         }
       }
     },

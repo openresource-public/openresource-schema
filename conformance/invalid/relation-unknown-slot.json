@@ -8,7 +8,7 @@
     "type": "resource",
     "title": "A resource",
     "meta": {
-      "schemaVersion": "0.14.1"
+      "schemaVersion": "0.15.1"
     },
     "blocks": {
       "q2": {

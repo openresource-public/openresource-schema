@@ -1,0 +1,612 @@
+{
+  "step": "migrate_0_15_questionNames",
+  "from": "0.14",
+  "to": "0.15.1",
+  "before": {
+    "id": "lesson-names",
+    "type": "resource",
+    "title": "The Great Reform Act",
+    "meta": {
+      "schemaVersion": "0.14.2"
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "lesson",
+        "heading": "Pressure for reform",
+        "sequence": [
+          "position",
+          "short",
+          "named",
+          "named-numbered",
+          "check",
+          "part",
+          "title",
+          "bare-word",
+          "done",
+          "prose"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "blocks": {
+      "position": {
+        "id": "position",
+        "type": "tiles",
+        "role": "question",
+        "heading": "Question 3",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Name one rotten borough."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "short": {
+        "id": "short",
+        "type": "tiles",
+        "role": "question",
+        "heading": "Q4.",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Who could vote before 1832?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "named": {
+        "id": "named",
+        "type": "tiles",
+        "role": "question",
+        "heading": "Task B",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Explain why the Act was passed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "named-numbered": {
+        "id": "named-numbered",
+        "type": "tiles",
+        "role": "question",
+        "heading": "Task A, question 2",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Give one reason for the riots."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "check": {
+        "id": "check",
+        "type": "tiles",
+        "role": "question",
+        "heading": "Check 1",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "True or false: every man could vote."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "part": {
+        "id": "part",
+        "type": "tiles",
+        "role": "question",
+        "heading": "Question 1(a)",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Describe the hustings."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "title": {
+        "id": "title",
+        "type": "tiles",
+        "role": "question",
+        "heading": "The Peterloo massacre",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "What happened in 1819?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "bare-word": {
+        "id": "bare-word",
+        "type": "tiles",
+        "role": "question",
+        "heading": "Check",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Which city had no MP?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "done": {
+        "id": "done",
+        "type": "tiles",
+        "role": "question",
+        "heading": "Question 9",
+        "set": "Exit quiz",
+        "number": 1,
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "When was the Act passed?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "prose": {
+        "id": "prose",
+        "type": "tiles",
+        "heading": "Question 5",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A heading on a block that asks nothing is a title."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "after": {
+    "id": "lesson-names",
+    "type": "resource",
+    "title": "The Great Reform Act",
+    "meta": {
+      "schemaVersion": "0.15.1"
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "lesson",
+        "heading": "Pressure for reform",
+        "sequence": [
+          "position",
+          "short",
+          "named",
+          "named-numbered",
+          "check",
+          "part",
+          "title",
+          "bare-word",
+          "done",
+          "prose"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "blocks": {
+      "position": {
+        "id": "position",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Name one rotten borough."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "number": 3
+      },
+      "short": {
+        "id": "short",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Who could vote before 1832?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "number": 4
+      },
+      "named": {
+        "id": "named",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Explain why the Act was passed."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "set": "Task B"
+      },
+      "named-numbered": {
+        "id": "named-numbered",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Give one reason for the riots."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "set": "Task A",
+        "number": 2
+      },
+      "check": {
+        "id": "check",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "True or false: every man could vote."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "set": "Check 1"
+      },
+      "part": {
+        "id": "part",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Describe the hustings."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "set": "Question 1(a)"
+      },
+      "title": {
+        "id": "title",
+        "type": "tiles",
+        "role": "question",
+        "heading": "The Peterloo massacre",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "What happened in 1819?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "bare-word": {
+        "id": "bare-word",
+        "type": "tiles",
+        "role": "question",
+        "heading": "Check",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Which city had no MP?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "done": {
+        "id": "done",
+        "type": "tiles",
+        "role": "question",
+        "heading": "Question 9",
+        "set": "Exit quiz",
+        "number": 1,
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "When was the Act passed?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "prose": {
+        "id": "prose",
+        "type": "tiles",
+        "heading": "Question 5",
+        "content": {
+          "tiles": [
+            {
+              "id": "t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A heading on a block that asks nothing is a title."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

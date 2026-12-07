@@ -403,7 +403,8 @@
         "type": "string",
         "enum": [
           "accent",
-          "neutral"
+          "neutral",
+          "none"
         ]
       },
       "unit": {
@@ -1173,10 +1174,64 @@
           "show": false
         },
         "show": {
-          "vertexLabels": false,
-          "notToScale": false
+          "vertexLabels": false
         },
         "fill": "neutral"
+      }
+    },
+    {
+      "params": {
+        "shape": {
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              1.732,
+              0
+            ],
+            [
+              1.732,
+              1.414
+            ],
+            [
+              0,
+              1.414
+            ]
+          ]
+        },
+        "sides": [
+          {
+            "between": [
+              3,
+              2
+            ],
+            "length": 1.732,
+            "labelA": "\\sqrt{3}",
+            "labelB": "\\sqrt{15}"
+          },
+          {
+            "between": [
+              1,
+              2
+            ],
+            "length": 1.414,
+            "labelA": "b",
+            "labelB": "\\sqrt{10}"
+          }
+        ],
+        "scale": {
+          "factor": 2.236
+        },
+        "dimensionArrows": true,
+        "fill": "none",
+        "scaleArrow": {
+          "show": false
+        },
+        "show": {
+          "vertexLabels": false
+        }
       }
     }
   ]

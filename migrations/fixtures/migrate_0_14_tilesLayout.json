@@ -1,7 +1,7 @@
 {
   "step": "migrate_0_14_tilesLayout",
   "from": "0.13",
-  "to": "0.14.1",
+  "to": "0.14",
   "before": {
     "id": "lesson-layout",
     "type": "resource",
@@ -221,7 +221,7 @@
     "type": "resource",
     "title": "Angles in a circle",
     "meta": {
-      "schemaVersion": "0.14.1"
+      "schemaVersion": "0.14"
     },
     "sections": {
       "s1": {

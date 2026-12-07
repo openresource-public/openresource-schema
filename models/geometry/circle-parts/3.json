@@ -166,6 +166,31 @@
       "angleLabelOutside": {
         "type": "boolean"
       },
+      "sameScaleAs": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "radius"
+          ],
+          "properties": {
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "angle": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 360
+            },
+            "start": {
+              "type": "number"
+            }
+          }
+        }
+      },
       "innerRadius": {
         "type": "number",
         "exclusiveMinimum": 0
@@ -811,6 +836,26 @@
         "dimensionArrows": true,
         "radiusArm": "start",
         "angleLabelOutside": true
+      }
+    },
+    {
+      "params": {
+        "shape": "sector",
+        "radius": 3,
+        "angle": 110,
+        "start": 250,
+        "shaded": true,
+        "showCentre": false,
+        "showEndpointDots": false,
+        "dimensionArrows": true,
+        "radiusArm": "end",
+        "sameScaleAs": [
+          {
+            "radius": 9,
+            "angle": 110,
+            "start": 250
+          }
+        ]
       }
     }
   ]

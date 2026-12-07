@@ -1,0 +1,179 @@
+{
+  "reason": "rounding keys: two roots in either order, each right at any correct rounding to at least 2 decimal places, and a math blank that takes standard form to at least 2 significant figures, with another centre and the answer shown",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.15.1"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Solve the equation, giving each root to 2 decimal places. Then write the mean as a number in standard form."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1"
+                  },
+                  {
+                    "id": "b2"
+                  },
+                  {
+                    "id": "b3",
+                    "input": "math"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "math",
+                          "attrs": {
+                            "latex": "x="
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " or "
+                        },
+                        {
+                          "type": "math",
+                          "attrs": {
+                            "latex": "x="
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b2"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": ". The mean is "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b3"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "b1": {
+                    "value": "-0.7752551286",
+                    "minDp": 2
+                  },
+                  "b2": {
+                    "value": "-3.2247448714",
+                    "minDp": 2
+                  },
+                  "b3": {
+                    "value": "1.11666666667\\times10^{-7}",
+                    "minSf": 2,
+                    "centres": [
+                      "1.12\\times10^{-7}"
+                    ],
+                    "exemplar": "1.12\\times10^{-7}"
+                  }
+                },
+                "groups": [
+                  {
+                    "blanks": [
+                      "b1",
+                      "b2"
+                    ],
+                    "anyOrder": true
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

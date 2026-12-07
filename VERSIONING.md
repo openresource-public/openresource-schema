@@ -2,7 +2,7 @@
 
 What a version of the Open Resource schema promises. Each clause has a stable identifier (`OR-VER-nnn`); later versions add clauses and never renumber.
 
-The current schema version is **0.14.1**.
+The current schema version is **0.15.1**.
 
 ## Three version lines
 
@@ -64,7 +64,7 @@ Each line bumps only for its own kind of change. The tiptap rich-text schema rid
 ## History
 
 - **OR-VER-070.** History is append-only. Each release is tagged `v<version>`; tags are never moved or deleted.
-- **OR-VER-071.** 0.12.0 is the first tagged version. 0.9, 0.10 and 0.11 predate the tags and are still read. 0.13.0 was current in Open Resource from 2026-10-27 and was never tagged: its schemas and changelog entry were first published with 0.14.0.
+- **OR-VER-071.** 0.12.0 is the first tagged version. 0.9, 0.10 and 0.11 predate the tags and are still read. 0.13.0 was current in Open Resource from 2026-10-27 and was never tagged: its schemas and changelog entry were first published with 0.14.0. 0.14.2 and 0.15.0 were current from 2026-12-05 and 2026-12-07 and were never tagged: their schemas and changelog entries were first published with 0.15.1.
 - **OR-VER-072.** `versions.json` lists every version with date, status (`current`, `supported`, `retired`), support end, tag and breaking flag; `CHANGELOG.md` describes each. The newest entry in both is the current version.
 - **OR-VER-073.** Each tag has a GitHub release whose notes are that version's changelog entry. Nothing is attached.
 - **OR-VER-074.** Every copy of this repository carries `PROVENANCE.json`: the schema version and the source commit it was cut from.

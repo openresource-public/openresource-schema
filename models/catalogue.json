@@ -1,6 +1,6 @@
 {
   "about": "Every published model, its current version and every version it has had. A pin on a superseded version keeps resolving through Open Resource where a snapshot exists; only the current version's interface is published here.",
-  "count": 178,
+  "count": 180,
   "models": [
     {
       "ref": "algebra/algebra-tiles@1",
@@ -892,7 +892,7 @@
           "version": 3,
           "status": "current",
           "interface": "models/geometry/circle-parts/3.json",
-          "sha256": "ca858b5f157ca98820e9d246892241e0af4b8adcf50c2be1a91e53ec87b3e74c"
+          "sha256": "03f945864d0e152e0fe88d81c5866bfc300d95abc380257a89d374fcb9af11a9"
         },
         {
           "version": 2,
@@ -982,7 +982,7 @@
           "version": 3,
           "status": "current",
           "interface": "models/geometry/compound-area/3.json",
-          "sha256": "572d6185d2fc5301eba0a23495eaceb841710f87d754ed942c66e49157f1fdbf"
+          "sha256": "7677a0f8fbcc201414d248e7f85c36356dbe7f8fa4337c5f9c121e4a4e7b631b"
         },
         {
           "version": 2,
@@ -1204,7 +1204,7 @@
           "version": 2,
           "status": "current",
           "interface": "models/geometry/orthographic-views/2.json",
-          "sha256": "b8975aa30cabdb1ae6c29f34e144419efc590bdf4a0dd8bcd7949d17dc02fc3d"
+          "sha256": "fae58b438cb0a95d77792a12bc2d254cfeb5bf1741ea03d9b889ca0e963cd0c9"
         },
         {
           "version": 1,
@@ -1292,6 +1292,21 @@
           "status": "current",
           "interface": "models/geometry/polygon-angles/1.json",
           "sha256": "0839f6092cdad3d50e2c630036a6c3504567a9c3ea3b73c91c8d9e0686a4749f"
+        }
+      ]
+    },
+    {
+      "ref": "geometry/polygon-composite@1",
+      "family": "geometry",
+      "name": "polygon-composite",
+      "title": "Polygons together",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/geometry/polygon-composite/1.json",
+          "sha256": "a3ef2dd10d773c648b7ec6ab777cc4af2a38672309bb1705d8a880a5cd7002c4"
         }
       ]
     },
@@ -1396,7 +1411,7 @@
           "version": 2,
           "status": "current",
           "interface": "models/geometry/quadrilateral/2.json",
-          "sha256": "129c615ba2dd32b6468857ba9b33ee8574be58017f5bd327ddb8872f6b3a172c"
+          "sha256": "a16a5c4351fd7a8195652bea56a19439502d3c7a00767a5a2ef73535526697e8"
         },
         {
           "version": 1,
@@ -1477,7 +1492,7 @@
           "version": 3,
           "status": "current",
           "interface": "models/geometry/similar-shapes/3.json",
-          "sha256": "8052e7eb6abbdf496d459ccfb7325877904fafe4b3228bb9ef7ca3df4dc81a35"
+          "sha256": "7f2caf69f65652231ff4f89d37ee686d3fa8566d6c5d77770f46f3a8ad784c4b"
         },
         {
           "version": 2,
@@ -1660,7 +1675,7 @@
           "version": 6,
           "status": "current",
           "interface": "models/geometry/triangle/6.json",
-          "sha256": "06afe6fe55b940c8f49bed5f3699f0f6a977ae181afc318a8439fab56b967395"
+          "sha256": "f1e9e31d977f74bab1ceccfda91f5fed757c2f7c55eab0981177ed39da6f0771"
         },
         {
           "version": 5,
@@ -1822,7 +1837,7 @@
           "version": 4,
           "status": "current",
           "interface": "models/graphing/coordinate-grid/4.json",
-          "sha256": "c2e48f7e8cfbc08a699712f9a279c0c80fc53e5cb7e98d6f8fbdaf7bf771c940"
+          "sha256": "6facf229a13f0f50deecfb2afa79a790bd6bf06e89688a9c08d759bb17341759"
         },
         {
           "version": 3,
@@ -2137,7 +2152,7 @@
           "version": 1,
           "status": "current",
           "interface": "models/number/bar-model/1.json",
-          "sha256": "cb6ab61d87004b6c3aea1812db342b6074ec311a23d79ff34e65f140d9b815d8"
+          "sha256": "260ce3078f06eeb5fefa3ad1fc4c6908b0a1c0a7316d7f4336b93ae82acb0ba2"
         }
       ]
     },
@@ -2377,7 +2392,7 @@
           "version": 3,
           "status": "current",
           "interface": "models/number/number-line/3.json",
-          "sha256": "0702be92a718b515824ccaf17c3450919fc69adeeeb6960f8cedf6ec55f06530"
+          "sha256": "753287e32fad00c56ea5d5180f055e35d4d88b873397128a0fe96b91015e6d32"
         },
         {
           "version": 2,
@@ -2405,6 +2420,21 @@
           "status": "current",
           "interface": "models/number/number-shape/1.json",
           "sha256": "dfc01b608cf7bdbb95e03f4afd18a2fb29256d367e6c498e8ee03de195bc5d52"
+        }
+      ]
+    },
+    {
+      "ref": "number/number-spider@1",
+      "family": "number",
+      "name": "number-spider",
+      "title": "Number spider",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/number/number-spider/1.json",
+          "sha256": "2ac1b730e506d731656d72b5e2cfe91a61ebdb00de18737fb9c503d4348f83bd"
         }
       ]
     },
@@ -2823,7 +2853,7 @@
           "version": 4,
           "status": "current",
           "interface": "models/probability/venn/4.json",
-          "sha256": "20ea23977507ddb931545b7b9e79f9a4ceea98d5b1737d04944a76cd9ed95998"
+          "sha256": "0d3789d37b85cc25eccd2238fce77b34ce30133a1d416c862016e7255f2bbe09"
         },
         {
           "version": 3,
@@ -3097,7 +3127,7 @@
           "version": 1,
           "status": "current",
           "interface": "models/statistics/sample-space-grid/1.json",
-          "sha256": "70f45a30db30cdc8f6986fed2c7fd00e7be2253786e31c1770261ba8d23d13d4"
+          "sha256": "bd16dc73f046cb37c25433c483bd5b524243beb9604d5965e509e03d781e5117"
         }
       ]
     },

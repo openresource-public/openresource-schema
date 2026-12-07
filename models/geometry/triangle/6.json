@@ -266,6 +266,14 @@
       "vertexLabels": {
         "type": "boolean"
       },
+      "fill": {
+        "type": "string",
+        "enum": [
+          "none",
+          "neutral",
+          "accent"
+        ]
+      },
       "notToScale": {
         "type": "boolean"
       },
@@ -284,6 +292,63 @@
     ]
   },
   "examples": [
+    {
+      "params": {
+        "vertices": [
+          {
+            "at": [
+              0,
+              2.5
+            ]
+          },
+          {
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "at": [
+              6,
+              0
+            ]
+          }
+        ],
+        "angles": [
+          {
+            "at": "B",
+            "rightAngle": true
+          }
+        ],
+        "sides": [
+          {
+            "between": [
+              "A",
+              "B"
+            ],
+            "label": "\\frac{5}{12} m",
+            "arrow": true
+          },
+          {
+            "between": [
+              "B",
+              "C"
+            ],
+            "label": "\\frac{3}{4} m",
+            "arrow": true
+          },
+          {
+            "between": [
+              "A",
+              "C"
+            ],
+            "occlude": true,
+            "highlight": true
+          }
+        ],
+        "vertexLabels": false
+      }
+    },
     {
       "params": {
         "vertices": [

@@ -6,7 +6,8 @@
   "title": "Venn diagram",
   "responseModes": [
     "select-region",
-    "fill-derived"
+    "fill-derived",
+    "place-pieces"
   ],
   "interface": {
     "type": "object",
@@ -34,6 +35,13 @@
             }
           }
         }
+      },
+      "arrange": {
+        "type": "string",
+        "enum": [
+          "one-above",
+          "two-above"
+        ]
       },
       "layout": {
         "oneOf": [
@@ -129,6 +137,13 @@
             }
           }
         }
+      },
+      "labelStyle": {
+        "type": "string",
+        "enum": [
+          "plain",
+          "marker"
+        ]
       },
       "showUniverse": {
         "type": "boolean"
@@ -340,6 +355,75 @@
     ]
   },
   "examples": [
+    {
+      "params": {
+        "sets": [
+          {
+            "label": "Plant cells"
+          },
+          {
+            "label": "Animal cells"
+          }
+        ],
+        "regions": [
+          {
+            "id": "A",
+            "label": "cell wall"
+          },
+          {
+            "id": "A",
+            "label": "chloroplasts"
+          },
+          {
+            "id": "AB",
+            "label": "nucleus"
+          },
+          {
+            "id": "AB",
+            "label": "cytoplasm"
+          }
+        ],
+        "labelStyle": "marker",
+        "showUniverse": false
+      }
+    },
+    {
+      "params": {
+        "sets": [
+          {
+            "label": "Change for local people"
+          },
+          {
+            "label": "Change for rulers"
+          }
+        ],
+        "regions": [
+          {
+            "id": "A",
+            "label": "A"
+          }
+        ],
+        "labelStyle": "marker",
+        "showUniverse": false
+      }
+    },
+    {
+      "params": {
+        "sets": [
+          {
+            "label": "Prime factors of $x$"
+          },
+          {
+            "label": "Prime factors of 42"
+          },
+          {
+            "label": "Prime factors of 30"
+          }
+        ],
+        "arrange": "two-above",
+        "showUniverse": false
+      }
+    },
     {
       "params": {
         "sets": [

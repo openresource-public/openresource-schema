@@ -75,6 +75,13 @@
                 "string"
               ]
             }
+          },
+          "hidden": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
           }
         },
         "required": [
@@ -174,6 +181,9 @@
             "occlude": {
               "type": "boolean"
             },
+            "given": {
+              "type": "boolean"
+            },
             "highlight": {
               "type": "boolean"
             }
@@ -198,6 +208,9 @@
             "type": "boolean"
           },
           "legend": {
+            "type": "boolean"
+          },
+          "bracketNegatives": {
             "type": "boolean"
           }
         }
@@ -455,6 +468,60 @@
         ],
         "occludeResult": true,
         "caption": "Each cell is A × B. Shade the multiples of 5, then work out the probability."
+      }
+    },
+    {
+      "params": {
+        "rows": {
+          "outcomes": [
+            -12,
+            7,
+            -8,
+            3
+          ],
+          "hidden": [
+            2,
+            4
+          ]
+        },
+        "cols": {
+          "outcomes": [
+            4,
+            -5,
+            6,
+            -2
+          ],
+          "hidden": [
+            3
+          ]
+        },
+        "combine": "product",
+        "show": {
+          "values": false,
+          "bracketNegatives": true
+        },
+        "cells": [
+          {
+            "row": 1,
+            "col": 3,
+            "given": true
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "given": true
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "given": true
+          },
+          {
+            "row": 4,
+            "col": 4,
+            "given": true
+          }
+        ]
       }
     }
   ]

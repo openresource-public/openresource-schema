@@ -1,8 +1,59 @@
 {
   "base": "https://openresource-public.github.io/openresource-schema/schemas/",
-  "current": "0.14.1",
+  "current": "0.15.1",
   "digest": "sha256 over the file as served (LF line endings)",
   "versions": {
+    "0.15.1": {
+      "path": "0.15.1/",
+      "files": {
+        "resource.schema.json": {
+          "sha256": "e57c1b2fac6c3a4bd12c5ea803c8916ff875329681944412f4696d3b6b9e3947",
+          "bytes": 11790
+        },
+        "tiles-content.schema.json": {
+          "sha256": "a799bdc5d01901e035ab1311fde4cbe65bf88ebd8d6932233cbca4be879666ac",
+          "bytes": 104247
+        },
+        "tiptap-doc-schema.json": {
+          "sha256": "9464c41c87379afdfc26a2c11de1ff25aa4ef3f4592ec0939011bc2099fce8d8",
+          "bytes": 3472
+        }
+      }
+    },
+    "0.15.0": {
+      "path": "0.15.0/",
+      "files": {
+        "resource.schema.json": {
+          "sha256": "5d0f1b4798a4ece983a518c75e4b850b1acb325eb7624678dd0f42fe9df55764",
+          "bytes": 11790
+        },
+        "tiles-content.schema.json": {
+          "sha256": "0c5d74e79c7c2f732a22cd545a1accc4eea7d9094611cf85e5afefec6b1dd3ec",
+          "bytes": 104247
+        },
+        "tiptap-doc-schema.json": {
+          "sha256": "244dc05d479ede0409344788f285dcb48d4a741c261dd296a9edcd0ef27fbabb",
+          "bytes": 3472
+        }
+      }
+    },
+    "0.14.2": {
+      "path": "0.14.2/",
+      "files": {
+        "resource.schema.json": {
+          "sha256": "73183821681fa36194685715d79ff949df9c3592f2c5f798f7230243c4822e5f",
+          "bytes": 10715
+        },
+        "tiles-content.schema.json": {
+          "sha256": "ac9d163c0d7577ee14343868da1d56c85a5eb6df9e6bfbfb00fd2ad25915d93c",
+          "bytes": 104247
+        },
+        "tiptap-doc-schema.json": {
+          "sha256": "0d4e89e2db00c530c1c2a31c533c170336c7cfdf5cda08c8d8b5dcbcb314234e",
+          "bytes": 3472
+        }
+      }
+    },
     "0.14.1": {
       "path": "0.14.1/",
       "files": {
