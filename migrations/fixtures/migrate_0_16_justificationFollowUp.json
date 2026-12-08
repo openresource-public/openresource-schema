@@ -1,0 +1,2207 @@
+{
+  "step": "migrate_0_16_justificationFollowUp",
+  "from": "0.15",
+  "to": "0.16.0",
+  "before": {
+    "id": "lesson-justification",
+    "type": "resource",
+    "title": "Sutton Hoo",
+    "meta": {
+      "schemaVersion": "0.15.2"
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "lesson",
+        "heading": "What the burial shows",
+        "sequence": [
+          "pinned",
+          "no-single-key",
+          "word-key",
+          "unmarked",
+          "already-asked",
+          "has-parts",
+          "template-single",
+          "template-pair",
+          "beats",
+          "follow-up"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "blocks": {
+      "pinned": {
+        "id": "pinned",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "statement",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "There is evidence that warfare was important to the Anglo-Saxons."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean",
+                "justification": {
+                  "options": [
+                    {
+                      "id": "r1",
+                      "correctWhen": true,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "r2",
+                      "correctWhen": false,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "statement": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "tf": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 4
+              }
+            }
+          }
+        },
+        "elements": [
+          {
+            "elementId": "el-statement",
+            "field": "tiles.0.text"
+          },
+          {
+            "elementId": "el-reason-2",
+            "field": "tiles.1.options.justification.options.1.text"
+          }
+        ]
+      },
+      "no-single-key": {
+        "id": "no-single-key",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean",
+                "justification": {
+                  "options": [
+                    {
+                      "id": "r1",
+                      "correctWhen": false,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "r2",
+                      "correctWhen": false,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": false
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "tf": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 5
+              }
+            }
+          }
+        }
+      },
+      "word-key": {
+        "id": "word-key",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean",
+                "justification": {
+                  "options": [
+                    {
+                      "id": "r1",
+                      "correctWhen": true,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "r2",
+                      "correctWhen": false,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": "False"
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "tf": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 3
+              }
+            }
+          }
+        }
+      },
+      "unmarked": {
+        "id": "unmarked",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean",
+                "justification": {
+                  "options": [
+                    {
+                      "id": "r1",
+                      "correctWhen": true,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "r2",
+                      "correctWhen": false,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/stack",
+              "version": 1,
+              "arrangement": "stack"
+            }
+          }
+        }
+      },
+      "already-asked": {
+        "id": "already-asked",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "True or false? There is evidence that warfare was important to the Anglo-Saxons."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "label",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Justify your answer"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean",
+                "justification": {
+                  "options": [
+                    {
+                      "id": "r1",
+                      "correctWhen": true,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "r2",
+                      "correctWhen": false,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "label": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "tf": {
+                "col": 1,
+                "row": 2,
+                "w": 12,
+                "h": 4
+              }
+            }
+          }
+        }
+      },
+      "has-parts": {
+        "id": "has-parts",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean",
+                "justification": {
+                  "options": [
+                    {
+                      "id": "r1",
+                      "correctWhen": true,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "r2",
+                      "correctWhen": false,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              },
+              "part": "a"
+            },
+            {
+              "id": "name",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Name the burial site."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "b"
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/stack",
+              "version": 1,
+              "arrangement": "stack"
+            }
+          }
+        }
+      },
+      "template-single": {
+        "id": "template-single",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean",
+                "justification": {
+                  "options": [
+                    {
+                      "id": "r1",
+                      "correctWhen": false,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "r2",
+                      "correctWhen": true,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              }
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/single",
+              "version": 1,
+              "arrangement": "single"
+            }
+          }
+        }
+      },
+      "template-pair": {
+        "id": "template-pair",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean",
+                "justification": {
+                  "options": [
+                    {
+                      "id": "r1",
+                      "correctWhen": true,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "r2",
+                      "correctWhen": false,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              }
+            },
+            {
+              "id": "source",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A source about Sutton Hoo."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/pair",
+              "version": 1,
+              "arrangement": "pair"
+            }
+          }
+        }
+      },
+      "beats": {
+        "id": "beats",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "statement",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "There is evidence that warfare was important to the Anglo-Saxons."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean",
+                "justification": {
+                  "options": [
+                    {
+                      "id": "r1",
+                      "correctWhen": true,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "r2",
+                      "correctWhen": false,
+                      "text": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              }
+            },
+            {
+              "id": "tf-reason",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A note."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/stack",
+              "version": 1,
+              "arrangement": "stack"
+            }
+          },
+          "beats": [
+            [
+              {
+                "tile": "tf"
+              }
+            ],
+            [
+              {
+                "tile": "tf-reason"
+              }
+            ]
+          ]
+        }
+      },
+      "follow-up": {
+        "id": "follow-up",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean"
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              }
+            },
+            {
+              "id": "reason",
+              "options": {
+                "variant": "single",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "One reason."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "b",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "Another reason."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": "b"
+              }
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/stack",
+              "version": 1,
+              "arrangement": "stack"
+            }
+          }
+        }
+      }
+    }
+  },
+  "after": {
+    "id": "lesson-justification",
+    "type": "resource",
+    "title": "Sutton Hoo",
+    "meta": {
+      "schemaVersion": "0.16.0"
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "lesson",
+        "heading": "What the burial shows",
+        "sequence": [
+          "pinned",
+          "no-single-key",
+          "word-key",
+          "unmarked",
+          "already-asked",
+          "has-parts",
+          "template-single",
+          "template-pair",
+          "beats",
+          "follow-up"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "blocks": {
+      "pinned": {
+        "id": "pinned",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "statement",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "There is evidence that warfare was important to the Anglo-Saxons."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tf-ask",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "True or false?",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean"
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf-justify",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Justify your answer",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "b"
+            },
+            {
+              "id": "tf-reason",
+              "options": {
+                "variant": "single",
+                "options": [
+                  {
+                    "id": "r1",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "r2",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": "r1"
+              },
+              "part": "b"
+            }
+          ],
+          "layout": {
+            "slide": {
+              "statement": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "tf": {
+                "col": 1,
+                "row": 4,
+                "w": 12,
+                "h": 1
+              },
+              "tf-ask": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 1
+              },
+              "tf-justify": {
+                "col": 1,
+                "row": 5,
+                "w": 12,
+                "h": 1
+              },
+              "tf-reason": {
+                "col": 1,
+                "row": 6,
+                "w": 12,
+                "h": 1
+              }
+            }
+          }
+        },
+        "elements": [
+          {
+            "elementId": "el-statement",
+            "field": "tiles.0.text"
+          },
+          {
+            "elementId": "el-reason-2",
+            "field": "tiles.4.options.options.1.text"
+          }
+        ]
+      },
+      "no-single-key": {
+        "id": "no-single-key",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf-ask",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "True or false?",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean"
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": false
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf-justify",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Justify your answer",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "b"
+            },
+            {
+              "id": "tf-reason",
+              "options": {
+                "variant": "single",
+                "options": [
+                  {
+                    "id": "r1",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "r2",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "part": "b"
+            }
+          ],
+          "layout": {
+            "slide": {
+              "tf": {
+                "col": 1,
+                "row": 2,
+                "w": 12,
+                "h": 1
+              },
+              "tf-ask": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "tf-justify": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 1
+              },
+              "tf-reason": {
+                "col": 1,
+                "row": 4,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      },
+      "word-key": {
+        "id": "word-key",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf-ask",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "True or false?",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean"
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": "False"
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf-justify",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Justify your answer",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "b"
+            },
+            {
+              "id": "tf-reason",
+              "options": {
+                "variant": "single",
+                "options": [
+                  {
+                    "id": "r1",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "r2",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": "r2"
+              },
+              "part": "b"
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/stack",
+              "version": 1,
+              "arrangement": "stack"
+            }
+          }
+        }
+      },
+      "unmarked": {
+        "id": "unmarked",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf-ask",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "True or false?",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean"
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf-justify",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Justify your answer",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "b"
+            },
+            {
+              "id": "tf-reason",
+              "options": {
+                "variant": "single",
+                "options": [
+                  {
+                    "id": "r1",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "r2",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "part": "b"
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/stack",
+              "version": 1,
+              "arrangement": "stack"
+            }
+          }
+        }
+      },
+      "already-asked": {
+        "id": "already-asked",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "stem": {
+            "text": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "True or false? There is evidence that warfare was important to the Anglo-Saxons."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "tiles": [
+            {
+              "id": "label",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Justify your answer"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean"
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf-reason",
+              "options": {
+                "variant": "single",
+                "options": [
+                  {
+                    "id": "r1",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "r2",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": "r1"
+              },
+              "part": "b"
+            }
+          ],
+          "layout": {
+            "slide": {
+              "label": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 1
+              },
+              "tf": {
+                "col": 1,
+                "row": 2,
+                "w": 12,
+                "h": 1
+              },
+              "tf-reason": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 3
+              }
+            }
+          }
+        }
+      },
+      "has-parts": {
+        "id": "has-parts",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf-ask",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "True or false?",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean"
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf-justify",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Justify your answer",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf-reason",
+              "options": {
+                "variant": "single",
+                "options": [
+                  {
+                    "id": "r1",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "r2",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": "r1"
+              },
+              "part": "a"
+            },
+            {
+              "id": "name",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Name the burial site."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "b"
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/stack",
+              "version": 1,
+              "arrangement": "stack"
+            }
+          }
+        }
+      },
+      "template-single": {
+        "id": "template-single",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf-ask",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "True or false?",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean"
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf-justify",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Justify your answer",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "b"
+            },
+            {
+              "id": "tf-reason",
+              "options": {
+                "variant": "single",
+                "options": [
+                  {
+                    "id": "r1",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "r2",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": "r2"
+              },
+              "part": "b"
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/stack",
+              "version": 1,
+              "arrangement": "stack"
+            }
+          }
+        }
+      },
+      "template-pair": {
+        "id": "template-pair",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf-ask",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "True or false?",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean"
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf-justify",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Justify your answer",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "b"
+            },
+            {
+              "id": "tf-reason",
+              "options": {
+                "variant": "single",
+                "options": [
+                  {
+                    "id": "r1",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "r2",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": "r1"
+              },
+              "part": "b"
+            },
+            {
+              "id": "source",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A source about Sutton Hoo."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/pair",
+              "version": 1,
+              "arrangement": "pair",
+              "params": {
+                "first": 4
+              }
+            }
+          }
+        }
+      },
+      "beats": {
+        "id": "beats",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "statement",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "There is evidence that warfare was important to the Anglo-Saxons."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tf-ask",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "True or false?",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean"
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              },
+              "part": "a"
+            },
+            {
+              "id": "tf-justify",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Justify your answer",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "part": "b"
+            },
+            {
+              "id": "tf-reason-2",
+              "options": {
+                "variant": "single",
+                "options": [
+                  {
+                    "id": "r1",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "A helmet and a sword with gold fittings were found at Sutton Hoo."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "r2",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "The king buried at Sutton Hoo held his sword in his left hand."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": "r1"
+              },
+              "part": "b"
+            },
+            {
+              "id": "tf-reason",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A note."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/stack",
+              "version": 1,
+              "arrangement": "stack"
+            }
+          },
+          "beats": [
+            [
+              {
+                "tile": "tf"
+              },
+              {
+                "tile": "tf-ask"
+              },
+              {
+                "tile": "tf-justify"
+              },
+              {
+                "tile": "tf-reason-2"
+              }
+            ],
+            [
+              {
+                "tile": "tf-reason"
+              }
+            ]
+          ]
+        }
+      },
+      "follow-up": {
+        "id": "follow-up",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "tf",
+              "options": {
+                "variant": "boolean"
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": true
+              }
+            },
+            {
+              "id": "reason",
+              "options": {
+                "variant": "single",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "One reason."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "b",
+                    "text": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "Another reason."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": "b"
+              }
+            }
+          ],
+          "layout": {
+            "template": {
+              "id": "layout/stack",
+              "version": 1,
+              "arrangement": "stack"
+            }
+          }
+        }
+      }
+    }
+  }
+}

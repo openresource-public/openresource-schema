@@ -1,0 +1,523 @@
+{
+  "ref": "text/annotator@1",
+  "family": "text",
+  "name": "annotator",
+  "version": 1,
+  "title": "Text annotator",
+  "responseModes": [
+    "select-region"
+  ],
+  "interface": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "passage"
+    ],
+    "$defs": {
+      "words": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "occurrence": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+      },
+      "part": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20
+      },
+      "line": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2000
+      },
+      "place": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "words": {
+            "$ref": "#/$defs/words"
+          },
+          "occurrence": {
+            "$ref": "#/$defs/occurrence"
+          },
+          "part": {
+            "$ref": "#/$defs/part"
+          },
+          "line": {
+            "$ref": "#/$defs/line"
+          }
+        }
+      }
+    },
+    "properties": {
+      "passage": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "form": {
+        "type": "string",
+        "enum": [
+          "prose",
+          "verse"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "source": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "textSize": {
+        "type": "string",
+        "enum": [
+          "standard",
+          "large"
+        ]
+      },
+      "spacing": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "wide"
+        ]
+      },
+      "margin": {
+        "type": "string",
+        "enum": [
+          "right",
+          "both",
+          "none"
+        ]
+      },
+      "lineNumbers": {
+        "type": "string",
+        "enum": [
+          "off",
+          "every",
+          "fives"
+        ]
+      },
+      "colourKey": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "colour",
+            "label"
+          ],
+          "properties": {
+            "colour": {
+              "type": "string",
+              "enum": [
+                "yellow",
+                "green",
+                "blue",
+                "pink",
+                "orange",
+                "purple"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          }
+        }
+      },
+      "labels": {
+        "type": "array",
+        "maxItems": 16,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "annotations": {
+        "type": "array",
+        "maxItems": 120,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "maxLength": 40
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "highlight",
+                "ring",
+                "box",
+                "underline",
+                "strike",
+                "bracket",
+                "arrow",
+                "line",
+                "note",
+                "label",
+                "stamp"
+              ]
+            },
+            "words": {
+              "$ref": "#/$defs/words"
+            },
+            "occurrence": {
+              "$ref": "#/$defs/occurrence"
+            },
+            "part": {
+              "$ref": "#/$defs/part"
+            },
+            "line": {
+              "$ref": "#/$defs/line"
+            },
+            "lines": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/line"
+              }
+            },
+            "colour": {
+              "type": "string",
+              "enum": [
+                "pencil",
+                "yellow",
+                "green",
+                "blue",
+                "pink",
+                "orange",
+                "purple"
+              ]
+            },
+            "side": {
+              "type": "string",
+              "enum": [
+                "left",
+                "right"
+              ]
+            },
+            "from": {
+              "$ref": "#/$defs/place"
+            },
+            "to": {
+              "$ref": "#/$defs/place"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "margin": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000
+            },
+            "arrowTo": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "$ref": "#/$defs/place"
+              }
+            },
+            "glyph": {
+              "type": "string",
+              "enum": [
+                "tick",
+                "cross",
+                "question",
+                "exclaim",
+                "star",
+                "heart"
+              ]
+            },
+            "frame": {
+              "type": "boolean"
+            },
+            "locked": {
+              "type": "boolean"
+            },
+            "movable": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "answer": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "unit": {
+            "type": "string",
+            "enum": [
+              "word",
+              "letter",
+              "digit"
+            ]
+          },
+          "colours": {
+            "type": "boolean"
+          }
+        }
+      },
+      "editable": {
+        "enum": [
+          true,
+          "data",
+          false
+        ]
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "grey",
+          "white",
+          "grey-bold",
+          "white-bold"
+        ]
+      },
+      "show": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "window": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "params": {
+        "title": "London",
+        "form": "verse",
+        "lineNumbers": "every",
+        "passage": "I wander thro' each charter'd street,\nNear where the charter'd Thames does flow.\nAnd mark in every face I meet\nMarks of weakness, marks of woe.\n\nIn every cry of every Man,\nIn every Infants cry of fear,\nIn every voice: in every ban,\nThe mind-forg'd manacles I hear",
+        "source": "William Blake, Songs of Experience (1794), lines 1 to 8"
+      }
+    },
+    {
+      "params": {
+        "title": "London",
+        "form": "verse",
+        "lineNumbers": "every",
+        "passage": "I wander thro' each charter'd street,\nNear where the charter'd Thames does flow.\nAnd mark in every face I meet\nMarks of weakness, marks of woe.\n\nIn every cry of every Man,\nIn every Infants cry of fear,\nIn every voice: in every ban,\nThe mind-forg'd manacles I hear",
+        "source": "William Blake, Songs of Experience (1794), lines 1 to 8",
+        "colourKey": [
+          {
+            "colour": "yellow",
+            "label": "control"
+          },
+          {
+            "colour": "pink",
+            "label": "suffering"
+          }
+        ],
+        "labels": [
+          "repetition",
+          "metaphor",
+          "alliteration",
+          "imagery",
+          "tone"
+        ],
+        "annotations": [
+          {
+            "id": "chartered-1",
+            "type": "highlight",
+            "words": "charter'd",
+            "colour": "yellow"
+          },
+          {
+            "id": "chartered-2",
+            "type": "highlight",
+            "words": "charter'd",
+            "occurrence": 2,
+            "colour": "yellow"
+          },
+          {
+            "id": "prompt",
+            "type": "note",
+            "text": "",
+            "margin": 4,
+            "arrowTo": [
+              {
+                "words": "Marks of weakness, marks of woe"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "passage": "The corridor was darker than Mara remembered. She edged forward, one hand pressed to the cold wall, and listened. Somewhere ahead a door creaked. Her breath caught and she froze. Then, slowly, she crept on, each step softer than the last, until a shape loomed out of the gloom and she stumbled back against the stair.",
+        "colourKey": [
+          {
+            "colour": "yellow",
+            "label": "movement"
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Ozymandias (lines 1 to 8)",
+        "form": "verse",
+        "lineNumbers": "fives",
+        "editable": "data",
+        "passage": "I met a traveller from an antique land,\nWho said—\"Two vast and trunkless legs of stone\nStand in the desert. . . . Near them, on the sand,\nHalf sunk a shattered visage lies, whose frown,\nAnd wrinkled lip, and sneer of cold command,\nTell that its sculptor well those passions read\nWhich yet survive, stamped on these lifeless things,\nThe hand that mocked them, and the heart that fed;",
+        "source": "Percy Bysshe Shelley, 1818",
+        "labels": [
+          "alliteration",
+          "sibilance",
+          "imagery",
+          "enjambment",
+          "rhyme",
+          "simile"
+        ],
+        "annotations": [
+          {
+            "type": "ring",
+            "words": "trunkless legs of stone",
+            "locked": true
+          },
+          {
+            "type": "ring",
+            "words": "sneer of cold command",
+            "locked": true
+          },
+          {
+            "type": "ring",
+            "words": "Half sunk a shattered visage",
+            "locked": true
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Le samedi",
+        "form": "verse",
+        "lineNumbers": "fives",
+        "passage": "Le samedi, je joue au foot avec mes copains.\nNous jouons dans le parc près de la gare.\nMon frère regarde le match et il crie fort.\nMes parents préparent un pique-nique.\nLe soir, nous rentrons à la maison,\nfatigués mais contents.",
+        "colourKey": [
+          {
+            "colour": "green",
+            "label": "verb"
+          }
+        ],
+        "annotations": [
+          {
+            "type": "highlight",
+            "words": "joue",
+            "colour": "green"
+          },
+          {
+            "type": "ring",
+            "words": "joue",
+            "part": "-e"
+          },
+          {
+            "type": "highlight",
+            "words": "jouons",
+            "colour": "green"
+          },
+          {
+            "type": "ring",
+            "words": "jouons",
+            "part": "-ons"
+          },
+          {
+            "type": "ring",
+            "words": "préparent",
+            "part": "-ent"
+          },
+          {
+            "type": "note",
+            "text": "friends",
+            "words": "copains"
+          },
+          {
+            "type": "note",
+            "text": "station",
+            "words": "gare"
+          },
+          {
+            "type": "note",
+            "text": "loudly",
+            "words": "fort"
+          },
+          {
+            "type": "bracket",
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "note",
+            "text": "il / ils: listen, no change",
+            "margin": 3,
+            "arrowTo": [
+              {
+                "words": "crie"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "title": "Source A",
+        "margin": "both",
+        "passage": "I am come amongst you, as you see, at this time, not for my recreation and disport, but being resolved, in the midst and heat of the battle, to live and die amongst you all; to lay down for my God, and for my kingdom, and for my people, my honour and my blood, even in the dust. I know I have the body but of a weak and feeble woman; but I have the heart and stomach of a king, and of a king of England too.",
+        "source": "Queen Elizabeth I, speech to the army at Tilbury, August 1588, as written down by Leonel Sharp",
+        "colourKey": [
+          {
+            "colour": "yellow",
+            "label": "loyalty"
+          },
+          {
+            "colour": "orange",
+            "label": "strength"
+          }
+        ],
+        "annotations": [
+          {
+            "type": "highlight",
+            "words": "to live and die amongst you all",
+            "colour": "yellow"
+          },
+          {
+            "type": "note",
+            "text": "she will share their danger",
+            "side": "left",
+            "arrowTo": [
+              {
+                "words": "live and die"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

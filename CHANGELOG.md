@@ -2,6 +2,20 @@
 
 Every schema version, newest first, with whether it breaks documents of the previous version ([VERSIONING.md](VERSIONING.md), OR-VER-010). The date is when the version became current in Open Resource. The same list is machine-readable in [versions.json](versions.json).
 
+## 0.16.0 (2026-12-08, tagged 2026-12-08) · breaking
+
+- Breaking: a true or false tile no longer carries `options.justification`, the reasons to choose from with `correctWhen` on each. A justification is a second part of the question: the true or false tile as part "a", then an `options` tile of variant `single` holding the reasons as part "b", keyed with the right reason like any other multiple choice. It was one question stored two ways, and readers drew and marked the two differently.
+- The 0.15 to 0.16 migration converts a document. The reasons become a `single` tile after the true or false tile, keyed with the one reason that was `correctWhen` its answer and left without a key where there was none or more than one. A text tile reading "True or false?" goes before the true or false tile and one reading "Justify your answer" before the reasons, each left out where the block already says so. The two are lettered "a" and "b" where the question had no parts and nothing else in it is marked. A pinned slide grid shares the tile's bands between the tiles, or is dropped for a stack where the tile is too short; a pair or over template counts the new tiles in the tile's group and any other template becomes a stack. Beats that reveal or hide the whole tile do the same to the new tiles, and `elements[].field` paths follow their tiles.
+- Model contracts updated in place, no version bump (OR-VER-064): the text annotator, `text/annotator@1`, is published; the area model draws and marks a multiplication grid of surds.
+- 0.15.2 was current in Open Resource and was never tagged (OR-VER-071): its schemas and its entry below are first published with this version, and describe what it adds to 0.15.1.
+
+## 0.15.2 (2026-12-07)
+
+- A model tile answered by selecting regions may carry `marking.runs`, the key of a search grid such as a number search: one entry for each thing to find, listing every run of region ids that spells it, `{ "correctAnswer": ["c0r0", "c1r0", "c2r0"], "runs": [[["c0r0", "c1r0", "c2r0"], ["c2r3", "c1r3", "c0r3"]]] }`. A selection is right when it is exactly one run for each entry and nothing else, so an answer that sits in the grid more than once is right at any place. `correctAnswer` stays one such selection, the one a reveal shows. Additive: a new optional marking field, with conformance documents for the key and for an answer shown that the runs refuse. blocks/tiles.md.
+- A group of math blanks, or one math blank, may carry `renameLetters: true` where the question names no letters: `{ "blanks": ["b1", "b2"], "anyOrder": true, "renameLetters": true }`. The answers are right when one one-to-one map of their letters onto the key's makes them right together. A `oneOf` beside it lists whole sets of LaTeX forms, a pair in pounds and a pair in pence, and the answers match one row. Additive: a new optional group field and a new optional blank field, with conformance documents for both and for keys that are no row. blocks/tiles.md.
+- A key that uses e or i as a letter, `7e+7f=0` or `i=2w`, is read as it is in any other letter: `7f+7e=0` is right for the first. No change to a document.
+- Model contracts updated in place, no version bump (OR-VER-064): number grid takes a decimal point alone in a cell of `values`, drawn and with no value, as a number search prints one.
+
 ## 0.15.1 (2026-12-07, tagged 2026-12-07)
 
 - A blank's key may be a list of precision keys, `[{ "values": ["49.5"], "sf": 3 }, { "values": ["49.495"], "sf": 5 }]`: an answer is right when it is right at any one of them, and the first is the one shown as the answer. A list with a precision key in it holds precision keys only. Additive: a new form of an existing key. blocks/tiles.md.

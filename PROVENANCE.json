@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "0.15.1",
+  "schemaVersion": "0.16.0",
   "source": "a private monorepo",
-  "sourceCommit": "0fc1ee455e3a71c6107d7e9f2dad5ab5e6331fde",
-  "sourceCommitDate": "2026-12-07T19:35:30Z",
+  "sourceCommit": "6a16e558d2903ba825c9f7f5653250cc71a484f8",
+  "sourceCommitDate": "2026-12-08T16:54:55Z",
   "sourceClean": true
 }

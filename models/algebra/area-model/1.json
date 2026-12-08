@@ -31,6 +31,13 @@
             "type": "integer",
             "minimum": 2
           },
+          "surdSymbol": {
+            "type": "string",
+            "pattern": "^[a-z]{1,3}$"
+          },
+          "ask": {
+            "type": "boolean"
+          },
           "occlude": {
             "type": "boolean"
           },
@@ -50,6 +57,14 @@
               "required": [
                 "symbol",
                 "surd"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "symbol",
+                "surdSymbol"
               ]
             }
           },
@@ -163,6 +178,9 @@
             "type": "boolean"
           },
           "cornerMark": {
+            "type": "boolean"
+          },
+          "headerCells": {
             "type": "boolean"
           }
         }
@@ -364,6 +382,85 @@
         },
         "total": {
           "expanded": false
+        }
+      }
+    },
+    {
+      "params": {
+        "factors": {
+          "top": [
+            {
+              "coeff": 1,
+              "surd": 14
+            },
+            {
+              "coeff": 1,
+              "surd": 2
+            }
+          ],
+          "side": [
+            {
+              "coeff": 1,
+              "surd": 2,
+              "ask": true
+            },
+            {
+              "coeff": 1,
+              "surd": 7
+            }
+          ]
+        },
+        "cells": [
+          {
+            "row": 1,
+            "col": 1,
+            "blank": true
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "blank": true
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "blank": true
+          }
+        ],
+        "sizing": "equal",
+        "show": {
+          "headerCells": true
+        }
+      }
+    },
+    {
+      "params": {
+        "factors": {
+          "top": [
+            {
+              "coeff": 1,
+              "surdSymbol": "m"
+            },
+            {
+              "coeff": 1,
+              "surd": 3,
+              "surdSymbol": "n"
+            }
+          ],
+          "side": [
+            {
+              "coeff": 1,
+              "surdSymbol": "n"
+            },
+            {
+              "coeff": 1,
+              "surd": 12
+            }
+          ]
+        },
+        "sizing": "equal",
+        "show": {
+          "headerCells": true
         }
       }
     },

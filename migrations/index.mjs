@@ -27,8 +27,9 @@ import { migrateLessonTo012 } from './migrate_0_12_projectionCollapse.mjs';
 import { migrateLessonTo013 } from './migrate_0_13_gapsDoc.mjs';
 import { migrateLessonTo014 } from './migrate_0_14_tilesLayout.mjs';
 import { migrateLessonTo015 } from './migrate_0_15_questionNames.mjs';
+import { migrateLessonTo016 } from './migrate_0_16_justificationFollowUp.mjs';
 
-export const CURRENT = '0.15.1';
+export const CURRENT = '0.16.0';
 
 export function parseVersion(value) {
   if (typeof value !== 'string') return null;
@@ -54,7 +55,8 @@ export const MIGRATIONS = [
   { from: '0.11', to: '0.12',   name: 'migrate_0_12_projectionCollapse', migrate: migrateLessonTo012 },
   { from: '0.12', to: '0.13',   name: 'migrate_0_13_gapsDoc',            migrate: migrateLessonTo013 },
   { from: '0.13', to: '0.14',   name: 'migrate_0_14_tilesLayout',        migrate: migrateLessonTo014 },
-  { from: '0.14', to: CURRENT,  name: 'migrate_0_15_questionNames',      migrate: migrateLessonTo015 },
+  { from: '0.14', to: '0.15',   name: 'migrate_0_15_questionNames',      migrate: migrateLessonTo015 },
+  { from: '0.15', to: CURRENT,  name: 'migrate_0_16_justificationFollowUp', migrate: migrateLessonTo016 },
 ];
 
 // A breaking change lands before the release that names it, so its step is

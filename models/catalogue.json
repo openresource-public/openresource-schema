@@ -1,6 +1,6 @@
 {
   "about": "Every published model, its current version and every version it has had. A pin on a superseded version keeps resolving through Open Resource where a snapshot exists; only the current version's interface is published here.",
-  "count": 180,
+  "count": 181,
   "models": [
     {
       "ref": "algebra/algebra-tiles@1",
@@ -28,7 +28,7 @@
           "version": 1,
           "status": "current",
           "interface": "models/algebra/area-model/1.json",
-          "sha256": "db0afcb3dc0debf412ddb75346a4eb0b71f81dfdfc991863efc49c939c94958a"
+          "sha256": "de1062a671ba8fb67977ee2c09967fa5ff4eb40093e30c92fbd86b32bd168880"
         }
       ]
     },
@@ -3227,6 +3227,21 @@
           "status": "current",
           "interface": "models/statistics/two-way-table/1.json",
           "sha256": "776a1ca72e1c4dc466541dcfeb54839843f23c39b64a3ca893dce81e21788418"
+        }
+      ]
+    },
+    {
+      "ref": "text/annotator@1",
+      "family": "text",
+      "name": "annotator",
+      "title": "Text annotator",
+      "current": 1,
+      "versions": [
+        {
+          "version": 1,
+          "status": "current",
+          "interface": "models/text/annotator/1.json",
+          "sha256": "d0eec6c300b70cddeb01c2fbab3412fa61223606706cc841ade1882f53fc0110"
         }
       ]
     },

@@ -1,0 +1,161 @@
+{
+  "clause": "blocks/tiles.md, marking: beside renameLetters the blanks' own keys are one row of oneOf",
+  "reason": "the keys pair an equation in pounds with one in pence, which no row holds together, so the answer shown would be one the marker rejects",
+  "schemaDetectable": false,
+  "path": "blocks.q1",
+  "document": {
+    "id": "res-1",
+    "type": "resource",
+    "title": "A resource",
+    "meta": {
+      "schemaVersion": "0.16.0"
+    },
+    "blocks": {
+      "q1": {
+        "id": "q1",
+        "type": "tiles",
+        "role": "question",
+        "content": {
+          "tiles": [
+            {
+              "id": "q1-t1",
+              "text": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Jun’s family bought 2 adult tickets and 1 child ticket for £14.50. Laura’s bought 2 child tickets and 1 adult ticket for £12.50. Write an equation for each."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "q1-t2",
+              "gaps": {
+                "blanks": [
+                  {
+                    "id": "b1",
+                    "input": "math",
+                    "intent": "equivalent"
+                  },
+                  {
+                    "id": "b2",
+                    "input": "math",
+                    "intent": "equivalent"
+                  }
+                ],
+                "template": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Jun: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b1"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Laura: "
+                        },
+                        {
+                          "type": "gap",
+                          "attrs": {
+                            "id": "b2"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "marking": {
+                "mode": "auto",
+                "correctAnswer": {
+                  "b1": "2a+c=14.5",
+                  "b2": "2c+a=1250"
+                },
+                "groups": [
+                  {
+                    "blanks": [
+                      "b1",
+                      "b2"
+                    ],
+                    "renameLetters": true,
+                    "oneOf": [
+                      [
+                        [
+                          "2a+c=14.5"
+                        ],
+                        [
+                          "2c+a=12.5"
+                        ]
+                      ],
+                      [
+                        [
+                          "2a+c=1450"
+                        ],
+                        [
+                          "2c+a=1250"
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "layout": {
+            "slide": {
+              "q1-t1": {
+                "col": 1,
+                "row": 1,
+                "w": 12,
+                "h": 2
+              },
+              "q1-t2": {
+                "col": 1,
+                "row": 3,
+                "w": 12,
+                "h": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "s1": {
+        "id": "s1",
+        "type": "learning-cycle",
+        "heading": "Teach",
+        "sequence": [
+          "q1"
+        ]
+      }
+    },
+    "sequence": [
+      "s1"
+    ],
+    "objectives": [],
+    "keywords": [],
+    "misconceptions": [],
+    "assumedKnowledge": []
+  }
+}

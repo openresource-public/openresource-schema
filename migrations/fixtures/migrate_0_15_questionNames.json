@@ -1,7 +1,7 @@
 {
   "step": "migrate_0_15_questionNames",
   "from": "0.14",
-  "to": "0.15.1",
+  "to": "0.15",
   "before": {
     "id": "lesson-names",
     "type": "resource",
@@ -310,7 +310,7 @@
     "type": "resource",
     "title": "The Great Reform Act",
     "meta": {
-      "schemaVersion": "0.15.1"
+      "schemaVersion": "0.15"
     },
     "sections": {
       "s1": {

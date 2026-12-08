@@ -5,7 +5,7 @@
     "type": "resource",
     "title": "A resource",
     "meta": {
-      "schemaVersion": "0.15.1",
+      "schemaVersion": "0.16.0",
       "x-imported-from": "deck-17.pptx"
     },
     "blocks": {
