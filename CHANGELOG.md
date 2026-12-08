@@ -2,6 +2,11 @@
 
 Every schema version, newest first, with whether it breaks documents of the previous version ([VERSIONING.md](VERSIONING.md), OR-VER-010). The date is when the version became current in Open Resource. The same list is machine-readable in [versions.json](versions.json).
 
+## 0.16.1 (2026-12-08, tagged 2026-12-08)
+
+- `renameLetters` may be a map in place of `true`, `{ "a": ["l"], "b": ["w"] }`, from letters of the key to the letters kept for each. A kept letter stands for that one only, in either case, so "the length is double the width" written `w=2l` is wrong for a length `a` and a width `b`. A letter on no list is free. Additive: a new form of an existing optional field, on a group and on a blank, with a conformance document. blocks/tiles.md.
+- Readers draw a picture's saved crop on the web, on the printed page and in Word, as slides did. No change to a document.
+
 ## 0.16.0 (2026-12-08, tagged 2026-12-08) · breaking
 
 - Breaking: a true or false tile no longer carries `options.justification`, the reasons to choose from with `correctWhen` on each. A justification is a second part of the question: the true or false tile as part "a", then an `options` tile of variant `single` holding the reasons as part "b", keyed with the right reason like any other multiple choice. It was one question stored two ways, and readers drew and marked the two differently.

@@ -1,11 +1,22 @@
 {
-  "current": "0.16.0",
+  "current": "0.16.1",
   "policy": "VERSIONING.md",
   "versions": [
     {
-      "version": "0.16.0",
+      "version": "0.16.1",
       "date": "2026-12-08",
       "status": "current",
+      "breaking": false,
+      "tag": "v0.16.1",
+      "schemas": "schemas/0.16.1/",
+      "migration": null,
+      "summary": "renameLetters may be a map that keeps a letter for one quantity",
+      "tagged": "2026-12-08"
+    },
+    {
+      "version": "0.16.0",
+      "date": "2026-12-08",
+      "status": "supported",
       "breaking": true,
       "tag": "v0.16.0",
       "schemas": "schemas/0.16.0/",

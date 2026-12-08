@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.16.0/tiles-content.schema.json",
+  "$id": "https://openresource-public.github.io/openresource-schema/schemas/0.16.1/tiles-content.schema.json",
   "title": "block content",
   "description": "The `content` object of a block (`type: 'tiles'`, the fixed discriminator): an optional stem, a list of tiles, the layout that arranges them, and an optional beat timeline. Generated from the runtime validator — regenerate rather than edit. Prose documentation: blocks/tiles.md.",
   "type": "object",
@@ -137,11 +137,26 @@
                           }
                         },
                         "renameLetters": {
-                          "type": "boolean"
+                          "anyOf": [
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "array",
+                                "minItems": 1,
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              }
+                            }
+                          ]
                         }
                       }
                     },
-                    "description": "Constraints across several typed answers, and the alternative sets of a multi-select. A group of blanks with anyOrder is marked by one-to-one assignment, so either order is accepted; distinct requires the entries to differ; sum requires them to total the given number. A group of pairs lists ordered tuples of blank ids and is marked tuple by tuple; with anyOrderWithin the entries of each tuple may also go in any order among its own blanks, as the three angles of a triangle, one blank each. A group of blanks may instead carry oneOf, rows of accepted words with one list per blank: the blanks must match one row together, as a way to split a population and one of its groups; each blank is marked on its own, a leading \"the\", \"a\" or \"by\" and a plural s are forgiven, and the keys of the blanks are the answer shown. A group of mathematics blanks may carry renameLetters: the question names no letters, so the answers are right when one one-to-one map of their letters onto the key's makes them right together; oneOf beside it lists whole sets of LaTeX forms, one list per blank, and the answers match one row. A group of blanks or of pairs may carry relations, equations over its blanks written {id}, each true exactly with the values the pupil gives, as ({b1}+{b2})={b3} or {r1}{t1}=100; sum is the relation {b1}+{b2}=n. A related blank is read once, as typed or without the unit the template prints after it, and its own key is marked on that reading. A relation may hold letters and is then true for every value of them, and a related blank keyed { open: true, exemplar } is marked by the relations alone. On a multi-select options tile the one group is oneOf alone, its rows sets of option ids: the answer is exactly one of them, and correctAnswer is the row shown. Any other group carries blanks or pairs, not both."
+                    "description": "Constraints across several typed answers, and the alternative sets of a multi-select. A group of blanks with anyOrder is marked by one-to-one assignment, so either order is accepted; distinct requires the entries to differ; sum requires them to total the given number. A group of pairs lists ordered tuples of blank ids and is marked tuple by tuple; with anyOrderWithin the entries of each tuple may also go in any order among its own blanks, as the three angles of a triangle, one blank each. A group of blanks may instead carry oneOf, rows of accepted words with one list per blank: the blanks must match one row together, as a way to split a population and one of its groups; each blank is marked on its own, a leading \"the\", \"a\" or \"by\" and a plural s are forgiven, and the keys of the blanks are the answer shown. A group of mathematics blanks may carry renameLetters: the question names no letters, so the answers are right when one one-to-one map of their letters onto the key's makes them right together, and a map in place of true, as { a: [\"l\"], b: [\"w\"] }, keeps letters for one letter of the key; oneOf beside it lists whole sets of LaTeX forms, one list per blank, and the answers match one row. A group of blanks or of pairs may carry relations, equations over its blanks written {id}, each true exactly with the values the pupil gives, as ({b1}+{b2})={b3} or {r1}{t1}=100; sum is the relation {b1}+{b2}=n. A related blank is read once, as typed or without the unit the template prints after it, and its own key is marked on that reading. A relation may hold letters and is then true for every value of them, and a related blank keyed { open: true, exemplar } is marked by the relations alone. On a multi-select options tile the one group is oneOf alone, its rows sets of option ids: the answer is exactly one of them, and correctAnswer is the row shown. Any other group carries blanks or pairs, not both."
                   },
                   "runs": {
                     "type": "array",
@@ -1637,8 +1652,23 @@
                       "description": "A unit the pupil may type with the answer that is printed elsewhere, as on a figure whose side is labelled \"e cm\" beside a blank \"e = \". Any other unit is wrong. A unit printed straight after the blank may be typed without this."
                     },
                     "renameLetters": {
-                      "type": "boolean",
-                      "description": "For mathematics blanks: true where the question names no letters, so an answer is right in any letters, as C = 28k + 54d for a key of c = 28a + 54b. Blanks whose letters must agree carry it on their group instead."
+                      "anyOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        }
+                      ],
+                      "description": "For mathematics blanks: true where the question names no letters, so an answer is right in any letters, as C = 28k + 54d for a key of c = 28a + 54b; a map in place of true keeps letters for one letter of the key, so that with { a: [\"k\"], b: [\"d\"] } c = 28d + 54k is wrong. Blanks whose letters must agree carry it on their group instead."
                     }
                   },
                   "required": [

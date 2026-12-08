@@ -1,7 +1,7 @@
 {
   "step": "migrate_0_16_justificationFollowUp",
   "from": "0.15",
-  "to": "0.16.0",
+  "to": "0.16.1",
   "before": {
     "id": "lesson-justification",
     "type": "resource",
@@ -867,7 +867,7 @@
     "type": "resource",
     "title": "Sutton Hoo",
     "meta": {
-      "schemaVersion": "0.16.0"
+      "schemaVersion": "0.16.1"
     },
     "sections": {
       "s1": {

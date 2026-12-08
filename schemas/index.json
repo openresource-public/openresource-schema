@@ -1,8 +1,25 @@
 {
   "base": "https://openresource-public.github.io/openresource-schema/schemas/",
-  "current": "0.16.0",
+  "current": "0.16.1",
   "digest": "sha256 over the file as served (LF line endings)",
   "versions": {
+    "0.16.1": {
+      "path": "0.16.1/",
+      "files": {
+        "resource.schema.json": {
+          "sha256": "12e81c2d8ce43892b9bc4ddd8b064559d1d47b07e2a927d4256f8ed3f5566b22",
+          "bytes": 11790
+        },
+        "tiles-content.schema.json": {
+          "sha256": "924f29f789259c347a82d57a2d4c81ee5d2c066d3af2fef3a0ede6491933f9d6",
+          "bytes": 106118
+        },
+        "tiptap-doc-schema.json": {
+          "sha256": "de20630547fd825adbb526a0d844ddb76ca0724dabeeda40a72b4b6896eff085",
+          "bytes": 3472
+        }
+      }
+    },
     "0.16.0": {
       "path": "0.16.0/",
       "files": {

@@ -1,11 +1,11 @@
 {
-  "reason": "equations whose letters the question does not name: a group of math blanks with renameLetters, its pair in pounds or in pence as whole rows, and one math blank that carries renameLetters itself",
+  "reason": "equations whose letters the question does not name: a group of math blanks with renameLetters, the letters a, c and k each kept for one kind of ticket, its pair in pounds or in pence as whole rows, and one math blank that carries renameLetters itself",
   "document": {
     "id": "res-1",
     "type": "resource",
     "title": "A resource",
     "meta": {
-      "schemaVersion": "0.16.0"
+      "schemaVersion": "0.16.1"
     },
     "blocks": {
       "q1": {
@@ -94,7 +94,15 @@
                       "b1",
                       "b2"
                     ],
-                    "renameLetters": true,
+                    "renameLetters": {
+                      "a": [
+                        "a"
+                      ],
+                      "c": [
+                        "c",
+                        "k"
+                      ]
+                    },
                     "oneOf": [
                       [
                         [

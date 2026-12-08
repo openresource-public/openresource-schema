@@ -29,7 +29,7 @@ import { migrateLessonTo014 } from './migrate_0_14_tilesLayout.mjs';
 import { migrateLessonTo015 } from './migrate_0_15_questionNames.mjs';
 import { migrateLessonTo016 } from './migrate_0_16_justificationFollowUp.mjs';
 
-export const CURRENT = '0.16.0';
+export const CURRENT = '0.16.1';
 
 export function parseVersion(value) {
   if (typeof value !== 'string') return null;

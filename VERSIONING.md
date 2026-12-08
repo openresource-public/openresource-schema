@@ -2,7 +2,7 @@
 
 What a version of the Open Resource schema promises. Each clause has a stable identifier (`OR-VER-nnn`); later versions add clauses and never renumber.
 
-The current schema version is **0.16.0**.
+The current schema version is **0.16.1**.
 
 ## Three version lines
 
